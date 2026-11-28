@@ -29,7 +29,7 @@
 
     5.3. Mensagens autodescritivas: cada mensagem deve incluir todas as informações necessárias para que seja compreendida e processada. Por exemplo, em uma mensagem HTTP, as informações estão contidas no corpo e nos cabeçalhos. 
 
-    5.4. Hipermídia como Motor do Estado da Aplicação (Hateoas): os clientes devem ser capazes de navegar em APIs Rest utilizando os hiperlinks presentes na resposta da API. De preferência, os clientes precisam conhecer apenas o ponto de entrada inicial e, a partir dele, explorar as interações disponíveis por meio de links de hipertexto ou hipermídia. E a parte que quase ninguém implementa na prática. 
+    5.4. Hipermídia como Motor do Estado da Aplicação (Hateoas): os clientes devem ser capazes de navegar em APIs Rest utilizando os hiperlinks presentes na resposta da API. De preferência, os clientes precisam conhecer apenas o ponto de entrada inicial e, a partir dele, explorar as interações disponíveis por meio de links de hipertexto ou hipermídia. E a parte que quase ninguém implementa na prática. Há diferentes formatos/especificações de hipermídia: [Hal](https://stateless.co/hal_specification.html), [Hydra](https://www.hydra-cg.com/spec/latest/core/), [Json-LD](https://json-ld.org/), [Json Hiper-Schema](https://json-schema.org/specification/json-hyper-schema) e [Siren](https://github.com/kevinswiber/siren). 
 
 6. **Sistema em Camadas**: o comportamento dos componentes pode ser encapsulado em uma hierarquia de camadas, na qual cada camada interage apenas com aquelas às quais está diretamente conectada. Como resultado dessa restrição, o conteúdo pode transitar, por exemplo, por gateways, proxies e proxies reversos, cada um atuando como uma camada. O cliente só conhece a camada com a qual conversa. Ele normalmente não consegue determinar se está conectado diretamente ao servidor A, B ou C ou a um intermediário no caminho. 
 
@@ -52,7 +52,7 @@ Modelos de maturidade são utilizados para medir e avaliar o nível de desenvolv
 
     2.4. Nível 3 - controles de hipermídia: herda todas as propriedades do nível 2, mas é enriquecida com controles de hipermídia. Esses controles em links autodescritivos que informam quais ações estão disponíveis no estado atual do recurso da API. O Hateoas possibilita que consumidores naveguem pelas APIs e reduz a dependência dos desenvolvedores em relação à documentação. 
 
-
+Obs: APIs Restful são as APIs em nível 3 de maturidade. E APIs Restless são as APIs em nível 2 e ou inferior. 
 
 
 
@@ -146,6 +146,7 @@ Os principais riscos de segurança listados pela OWASP podem ser agrupados em tr
 4. [Rest API tutorial](https://restapitutorial.com/);
 5. [Restful API tutorial](https://restfulapi.net/);
 6. [Modelo de Maturidade de Richardson - RMM](https://martinfowler.com/articles/richardsonMaturityModel.html);
-7. [Livro1: Dominando Estilos de APIs](https://m.media-amazon.com/images/I/71+n66Bbt3L.jpg);
+7. [Especificação Siren - Hateoas](https://github.com/kevinswiber/siren);
+8. [Livro1: Dominando Estilos de APIs](https://m.media-amazon.com/images/I/71+n66Bbt3L.jpg);
 
 
