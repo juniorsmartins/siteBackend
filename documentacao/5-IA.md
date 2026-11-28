@@ -60,6 +60,21 @@ npm start
 ```
 
 
+## IDEs IA First
+
+1. VsCode
+2. Cursor (baseado no VsCode)
+3. WindSurf (baseado no VsCode)
+4. Antigravity (baseado no VsCode): desenvolvida pela Google.
+5. Zed 
+
+
+## MCPs (Model Context Protocol)
+
+MCP é um protocolo para conectar LLMs a arquivos, bancos de dados, APIs e automações, entre outros. Pluga a IA em ferramentas e dados.
+
+
+
 ### Prompts 
 
 **Recomendação da Anthropic do que ter no prompt**: 

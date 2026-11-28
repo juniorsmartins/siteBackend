@@ -14,7 +14,9 @@ export const newsRepository = {
     },
 
     async findById(id: Types.ObjectId): Promise<NewsOutputLean | null> {
-        return await News.findById(id).lean<NewsOutputLean>();
+        return await News.findById(id)
+            .maxTimeMS(5000) // Define um tempo máximo de execução de 5 segundos para a consulta
+            .lean<NewsOutputLean>();
     },
 
     async updateById(id: Types.ObjectId, newsInput: Partial<NewsInputData>): Promise<NewsOutputLean | null> {
@@ -52,6 +54,7 @@ export const newsRepository = {
                 .sort({ createdAt: -1 })
                 .skip(skipPage)
                 .limit(numLimitItemsPerPage)
+                .maxTimeMS(10000) // Define um tempo máximo de execução de 10 segundos para a consulta
                 .lean() as Promise<NewsOutputLean[]>, // Garante que o TS entenda o tipo do resultado (lean)
 
             News.countDocuments(filters)

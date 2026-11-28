@@ -19,5 +19,7 @@ export function errorHandler(error: any, request: Request, response: Response, n
     }
 
     // Erros não tratados
-    return response.status(500).json({ HandlerError: MESSAGES_ERROR.GENERAL.INTERNAL_ERROR, error: error?.message });
+    console.log(error?.message);
+    console.error(error);
+    return response.status(500).json({ HandlerError: MESSAGES_ERROR.GENERAL.INTERNAL_ERROR });
 }
