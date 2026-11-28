@@ -298,28 +298,16 @@ describe('News Integration Tests', () => {
             expect(response.headers['content-type']).toMatch(/application\/json/);
         });
 
-        it('Deve lançar erro 400 por pesquisar editoria com valor acima do limite máximo.', async () => {
-            const sectionAboveMax = 'a'.repeat(NEWS_RULES.SECTION.MAX + 1);
+        it('Deve lançar erro 400 por pesquisar editoria com valor desconhecido.', async () => {
+            const unknownSection = 'unknown';
 
             const response = await request(app)
                 .get('/v1/news')
-                .query({ section: `${sectionAboveMax}`});
+                .query({ section: `${unknownSection}`});
             
             expect(response.status).toBe(400);
             expect(response.body.issues.properties["section"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_SECTION_MAX_CARACTERES(NEWS_RULES.SECTION.MAX));
-        });
-
-        it('Deve lançar erro 400 por pesquisar editoria com valor abaixo do limite mínimo.', async () => {
-            const sectionBelowMin = 'a'.repeat(NEWS_RULES.SECTION.MIN - 1);
-
-            const response = await request(app)
-                .get('/v1/news')
-                .query({ section: `${sectionBelowMin}`});
-            
-            expect(response.status).toBe(400);
-            expect(response.body.issues.properties["section"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_SECTION_MIN_CARACTERES(NEWS_RULES.SECTION.MIN));
+                .toContain(MESSAGES_ERROR.NEWS.FIELD_SECTION_INVALID);
         });
 
         it('Deve pesquisar notícias por título com sucesso.', async () => {

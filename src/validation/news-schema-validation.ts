@@ -2,6 +2,7 @@ import { z } from "zod";
 import { NEWS_RULES } from "../configs/constants-config.ts";
 import { MESSAGES_ERROR } from "../errors/messages-error.ts";
 import { Types } from 'mongoose';
+import { EDITORIAS } from "../configs/constants-config.ts";
 
 export const newsSchemaCreateValidation = z.object({
 
@@ -107,11 +108,7 @@ export const idParamValidation = z.object({
 });
 
 export const searchQueryValidation = z.object({
-    section: z.string()
-        .trim()
-        .min(NEWS_RULES.SECTION.MIN, MESSAGES_ERROR.NEWS.FIELD_SECTION_MIN_CARACTERES(NEWS_RULES.SECTION.MIN))
-        .max(NEWS_RULES.SECTION.MAX, MESSAGES_ERROR.NEWS.FIELD_SECTION_MAX_CARACTERES(NEWS_RULES.SECTION.MAX))
-        .optional(),
+    section: z.enum(EDITORIAS, { error: MESSAGES_ERROR.NEWS.FIELD_SECTION_INVALID }).optional(),
 
     title: z.string()
         .trim()

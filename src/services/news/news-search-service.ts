@@ -6,12 +6,12 @@ import type { EditoriaType } from '../../types/editoria-type.ts';
 export class NewsSearchService {
 
     public async searchOffsetBased({ section, title, subHeadLine, numPage, numLimitItemsPerPage }: 
-        { section?: string; title?: string; subHeadLine?: string; numPage: number; numLimitItemsPerPage: number }): Promise<any> {
+        { section?: EditoriaType; title?: string; subHeadLine?: string; numPage: number; numLimitItemsPerPage: number }): Promise<any> {
 
         const filters: QueryFilter<NewsSchemaType> = {};
 
-        if (section && section.trim() !== "") {
-            filters.editoria = section.trim() as EditoriaType; // Cast para o tipo EditoriaType
+        if (section) {
+            filters.editoria = section;
         }
 
         if (title && title.trim() !== "") {
