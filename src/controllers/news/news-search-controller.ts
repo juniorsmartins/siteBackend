@@ -7,6 +7,8 @@ export class NewsSearchController {
     public async searchOffsetBased(request: Request, response: Response, next: NextFunction): Promise<void> {
 
         try {
+            // Filtro montado com campos fixos (editoria, titulo, linhaFina); request.query nunca vai direto ao serviço e repositório.
+            // Zod valida request.query na borda. Entrada inválida vira 400.
             const { section, title, subHeadLine, numPage, numLimitItemsPerPage } = searchQueryValidation.parse(request.query);
 
             const newsPaginated = await new NewsSearchService().searchOffsetBased({
@@ -20,6 +22,7 @@ export class NewsSearchController {
             response.status(200).json(newsPaginated);
 
         } catch (error) {
+            // try/catch + next(error) e handler central. Erros não escapam sem tratamento
             next(error);
         }
     }

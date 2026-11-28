@@ -298,6 +298,30 @@ describe('News Integration Tests', () => {
             expect(response.headers['content-type']).toMatch(/application\/json/);
         });
 
+        it('Deve lançar erro 400 por pesquisar editoria com valor acima do limite máximo.', async () => {
+            const sectionAboveMax = 'a'.repeat(NEWS_RULES.SECTION.MAX + 1);
+
+            const response = await request(app)
+                .get('/v1/news')
+                .query({ section: `${sectionAboveMax}`});
+            
+            expect(response.status).toBe(400);
+            expect(response.body.issues.properties["section"].errors)
+                .toContain(MESSAGES_ERROR.NEWS.FIELD_SECTION_MAX_CARACTERES(NEWS_RULES.SECTION.MAX));
+        });
+
+        it('Deve lançar erro 400 por pesquisar editoria com valor abaixo do limite mínimo.', async () => {
+            const sectionBelowMin = 'a'.repeat(NEWS_RULES.SECTION.MIN - 1);
+
+            const response = await request(app)
+                .get('/v1/news')
+                .query({ section: `${sectionBelowMin}`});
+            
+            expect(response.status).toBe(400);
+            expect(response.body.issues.properties["section"].errors)
+                .toContain(MESSAGES_ERROR.NEWS.FIELD_SECTION_MIN_CARACTERES(NEWS_RULES.SECTION.MIN));
+        });
+
         it('Deve pesquisar notícias por título com sucesso.', async () => {
             const news1 = newsFactory({ titulo: 'Cuiabá Arsenal vence Crocodiles e sagra-se campeão brasileiro' });
             const news2 = newsFactory({ titulo: 'Luladrão morre por infarto do miocárdio' });
@@ -321,6 +345,30 @@ describe('News Integration Tests', () => {
                 ])
             );
             expect(response.headers['content-type']).toMatch(/application\/json/);
+        });
+
+        it('Deve lançar erro 400 por pesquisar título com valor acima do limite máximo.', async () => {
+            const titleAboveMax = 'a'.repeat(NEWS_RULES.TITLE.MAX + 1);
+
+            const response = await request(app)
+                .get('/v1/news')
+                .query({ title: `${titleAboveMax}`});
+            
+            expect(response.status).toBe(400);
+            expect(response.body.issues.properties["title"].errors)
+                .toContain(MESSAGES_ERROR.NEWS.FIELD_TITLE_MAX_CARACTERES(NEWS_RULES.TITLE.MAX));
+        });
+
+        it('Deve lançar erro 400 por pesquisar título com valor abaixo do limite mínimo.', async () => {
+            const titleBelowMin = 'a'.repeat(NEWS_RULES.TITLE.MIN - 1);
+
+            const response = await request(app)
+                .get('/v1/news')
+                .query({ title: `${titleBelowMin}`});
+            
+            expect(response.status).toBe(400);
+            expect(response.body.issues.properties["title"].errors)
+                .toContain(MESSAGES_ERROR.NEWS.FIELD_TITLE_MIN_CARACTERES(NEWS_RULES.TITLE.MIN));
         });
 
         it('Deve pesquisar notícias por linha fina com sucesso.', async () => {
@@ -348,6 +396,30 @@ describe('News Integration Tests', () => {
                 ])
             );
             expect(response.headers['content-type']).toMatch(/application\/json/);
+        });
+
+        it('Deve lançar erro 400 por pesquisar linha fina com valor acima do limite máximo.', async () => {
+            const subheadlineAboveMax = 'a'.repeat(NEWS_RULES.SUBHEADLINE.MAX + 1);
+
+            const response = await request(app)
+                .get('/v1/news')
+                .query({ subHeadLine: `${subheadlineAboveMax}`});
+            
+            expect(response.status).toBe(400);
+            expect(response.body.issues.properties["subHeadLine"].errors)
+                .toContain(MESSAGES_ERROR.NEWS.FIELD_SUBHEADLINE_MAX_CARACTERES(NEWS_RULES.SUBHEADLINE.MAX));
+        });
+
+        it('Deve lançar erro 400 por pesquisar linha fina com valor abaixo do limite mínimo.', async () => {
+            const subheadlineBelowMin = 'a'.repeat(NEWS_RULES.SUBHEADLINE.MIN - 1);
+
+            const response = await request(app)
+                .get('/v1/news')
+                .query({ subHeadLine: `${subheadlineBelowMin}`});
+            
+            expect(response.status).toBe(400);
+            expect(response.body.issues.properties["subHeadLine"].errors)
+                .toContain(MESSAGES_ERROR.NEWS.FIELD_SUBHEADLINE_MIN_CARACTERES(NEWS_RULES.SUBHEADLINE.MIN));
         });
 
         it('Deve pesquisar notícias com paginação e limite de itens com sucesso I.', async () => {

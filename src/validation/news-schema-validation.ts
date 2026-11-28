@@ -107,9 +107,23 @@ export const idParamValidation = z.object({
 });
 
 export const searchQueryValidation = z.object({
-    section: z.string().trim().optional(),
-    title: z.string().trim().optional(),
-    subHeadLine: z.string().trim().optional(),
+    section: z.string()
+        .trim()
+        .min(NEWS_RULES.SECTION.MIN, MESSAGES_ERROR.NEWS.FIELD_SECTION_MIN_CARACTERES(NEWS_RULES.SECTION.MIN))
+        .max(NEWS_RULES.SECTION.MAX, MESSAGES_ERROR.NEWS.FIELD_SECTION_MAX_CARACTERES(NEWS_RULES.SECTION.MAX))
+        .optional(),
+
+    title: z.string()
+        .trim()
+        .min(NEWS_RULES.TITLE.MIN, MESSAGES_ERROR.NEWS.FIELD_TITLE_MIN_CARACTERES(NEWS_RULES.TITLE.MIN))
+        .max(NEWS_RULES.TITLE.MAX, MESSAGES_ERROR.NEWS.FIELD_TITLE_MAX_CARACTERES(NEWS_RULES.TITLE.MAX))
+        .optional(),
+    
+    subHeadLine: z.string()
+        .trim()
+        .min(NEWS_RULES.SUBHEADLINE.MIN, MESSAGES_ERROR.NEWS.FIELD_SUBHEADLINE_MIN_CARACTERES(NEWS_RULES.SUBHEADLINE.MIN))
+        .max(NEWS_RULES.SUBHEADLINE.MAX, MESSAGES_ERROR.NEWS.FIELD_SUBHEADLINE_MAX_CARACTERES(NEWS_RULES.SUBHEADLINE.MAX))
+        .optional(),
 
     numPage: z.coerce.number()
         .int({ message: MESSAGES_ERROR.PAGINATION.NUM_PAGE_MUST_BE_INTEGER })
