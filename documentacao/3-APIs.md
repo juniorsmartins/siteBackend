@@ -15,25 +15,45 @@
 
 1. **Estilo Nulo**: o projetista começa com as necessidades do sistema como um todo, sem restrições, e então identifica e aplica restrições incrementalmente aos elementos do sistema, a fim de diferenciar o espaço de projeto e permitir que as forças que influenciam o comportamento do sistema fluam naturalmente, em harmonia com ele. Esse estilo enfatiza a contenção e a compreensão do contexto do sistema. Entendimento: é só o ponto de partida: um sistema sem nenhuma regra. As restrições abaixo são acrescentadas uma a uma.
 
-2. **Cliente-Servidor**: separar as responsabilidades de quem pede a informação (navegador/Frontend) de quem guarda e processa os dados (Backend/Node.js/MongoDB). Servidores e clientes podem ser desenvolvidos ou substituídos independentemente, desde que a interface entre eles não seja alterada.
+2. **Cliente-Servidor**: separa as responsabilidades entre cliente e servidor: o cliente (navegador/frontend) envia a requisição e o servidor (backend/database) fornece a resposta. Essa restrição fornece maior portabilidade entre plataformas, pois clientes e servidores podem evoluir de forma independente, desde que a interface entre eles não seja alterada.
 
-3. **Sem Estado**: torne todas as interações cliente-servidor sem estado. O servidor não armazenará nada sobre a última requisição HTTP feita pelo cliente. Ele tratará cada requisição como nova. Sem sessão, sem histórico. O cliente é responsável por gerenciar o estado da aplicação. Cada solicitação do cliente deverá conter todas as informações necessárias para atender à solicitação – incluindo detalhes de autenticação e autorização.
+3. **Interação sem estado (stateless)**: cada requisição do cliente deve conter todas as informações necessárias para que o servidor compreenda e execute a operação, sem depender de requisições anteriores. O servidor não mantém estado de sessão (sem histórico); caso a aplicação exija persistência de estado, essa responsabilidade recai sobre o cliente. O cliene, por exemplo, deve fornecer detalhes de autenticação e autorização. 
 
 4. **Cache**: para melhorar a eficiência da rede, adicionamos restrições de cache para formar o estilo cliente-cache-servidor sem estado. As restrições de cache exigem que os dados em uma resposta a uma solicitação sejam rotulados implícita ou explicitamente como armazenáveis ​​em cache ou não armazenáveis ​​em cache. Se uma resposta for armazenável em cache, o cache do cliente terá o direito de reutilizar esses dados de resposta para solicitações equivalentes posteriores. Um sistema de cache bem gerenciado elimina parcial ou totalmente algumas interações cliente-servidor, melhorando ainda mais a escalabilidade e o desempenho.
 
-5. **Interface Uniforme**: para obter uma interface uniforme, são necessárias múltiplas restrições arquitetônicas para orientar o comportamento dos componentes. REST é definido por quatro restrições de interface: 
+5. **Interface Uniforme**: uma interface padronizada simplifica e desacopla a comunicação entre componentes. Essa restrição se divide nos seguintes aspectos:
 
-    5.1. Identificação de recursos: os recursos individuais são identificados nas requisições usando URIs. Cada coisa tem o seu.
+    5.1. Identificação de recursos: cada recurso é identificado de forma única, geralmente por meio de um URI. 
 
-    5.2. Manipulação de recursos por meio de representações: você troca uma cópia do recurso, em um formato comum. Ex: json ou XML.
+    5.2. Manipulação de recursos por representações: os recursos podem ser representados em diferentes formatos (como HTML, JSON ou XML), de acordo com as necessidades dos clientes. 
 
-    5.3. Mensagens autodescritivas: a resposta explica o que aconteceu.
+    5.3. Mensagens autodescritivas: cada mensagem deve incluir todas as informações necessárias para que seja compreendida e processada. Por exemplo, em uma mensagem HTTP, as informações estão contidas no corpo e nos cabeçalhos. 
 
-    5.4. Hipermídia: a resposta traz links para os próximos passos. É a parte que quase ninguém implementa na prática.
+    5.4. Hipermídia como Motor do Estado da Aplicação (Hateoas): os clientes devem ser capazes de navegar em APIs Rest utilizando os hiperlinks presentes na resposta da API. De preferência, os clientes precisam conhecer apenas o ponto de entrada inicial e, a partir dele, explorar as interações disponíveis por meio de links de hipertexto ou hipermídia. E a parte que quase ninguém implementa na prática. 
 
-6. **Sistema em Camadas**: REST permite usar uma arquitetura de sistema em camadas, onde você implanta as APIs no servidor A, armazena os dados no servidor B e autentica as solicitações no servidor C, por exemplo. Um cliente normalmente não consegue determinar se está conectado diretamente ao servidor final ou a um intermediário no caminho. O cliente só conhece a camada com a qual conversa. 
+6. **Sistema em Camadas**: o comportamento dos componentes pode ser encapsulado em uma hierarquia de camadas, na qual cada camada interage apenas com aquelas às quais está diretamente conectada. Como resultado dessa restrição, o conteúdo pode transitar, por exemplo, por gateways, proxies e proxies reversos, cada um atuando como uma camada. O cliente só conhece a camada com a qual conversa. Ele normalmente não consegue determinar se está conectado diretamente ao servidor A, B ou C ou a um intermediário no caminho. 
 
-7. **Código sob demanda**: o servidor pode enviar código para o cliente executar. Bem, essa restrição é opcional. Na maioria das vezes, você enviará as representações estáticas dos recursos na forma de XML ou JSON. Mas, quando necessário, você pode permitir que "return executable code" uma parte da sua aplicação funcione dessa forma; por exemplo, os clientes podem chamar sua API para obter o código de renderização de um widget da interface do usuário ou um script. 
+7. **Código sob demanda (opcional)**: a funcionalidade do cliente pode ser expandida ao permitir que ele baixe e execute scripts provenientes do servidor. Esse recurso possibilita novos comportamentos no cliente sem a necessidade de redistribuição. Bem, essa restrição é opcional. Na maioria das vezes, você enviará as representações estáticas dos recursos na forma de XML ou JSON, mas, quando necessário, você pode permitir que "return executable code" uma parte da sua aplicação funcione dessa forma; por exemplo, os clientes podem chamar sua API para obter o código de renderização de um widget da interface do usuário ou um script. 
+
+
+## Modelos de maturidade de API
+
+Modelos de maturidade são utilizados para medir e avaliar o nível de desenvolvimento de processos ou tecnologias. No contexto de software, eles analisam quão bem uma aplicação é projetada e implementada. E existem dois modelos geralmente aplicados a APIs baseadas em HTTP: 
+
+1. **Classificação de APIs baseadas em HTTP (CohA)**
+
+2. **Modelo de Maturidade de Richardson (RMM)**: [mais informações aqui](https://martinfowler.com/articles/richardsonMaturityModel.html). Em 2008, Leonard Richardson propôs um framework para descrever a maturidade de serviços web (APIs web) de acordo com sua aderência aos princípios de design do estilo arquitetural REST. O RMM se apoia em três restrições: métodos do HTTP, uso de URI e controles de hipermídia (conhecidos como Hateoas). O RMM é dividido em quatro níveis que vão do menos maduro (nível 0) ao mais maduro (nível 3). 
+
+    2.1. Nível 0: uma API nesse nível utiliza um único URI e um único método HTTP. 
+
+    2.2. Nível 1 - recursos: uma API nesse nível utiliza URIs distintos para identificar os recursos do sistema, mas ainda depende de um único método HTTP (geralmente POST). 
+
+    2.3. Nível 2 - verbos HTTP: utiliza URIs distintos para identificar recursos do sistema e aplica múltiplos métodos HTTP a cada recurso, permitindo a execução das operações CRUD (Create, Read, Update e Delete). 
+
+    2.4. Nível 3 - controles de hipermídia: herda todas as propriedades do nível 2, mas é enriquecida com controles de hipermídia. Esses controles em links autodescritivos que informam quais ações estão disponíveis no estado atual do recurso da API. O Hateoas possibilita que consumidores naveguem pelas APIs e reduz a dependência dos desenvolvedores em relação à documentação. 
+
+
+
 
 
 ## Padrões de Design
@@ -125,6 +145,7 @@ Os principais riscos de segurança listados pela OWASP podem ser agrupados em tr
 3. [Diretrizes de design de APIs Rest da Microsoft](https://learn.microsoft.com/pt-br/azure/architecture/best-practices/api-design);
 4. [Rest API tutorial](https://restapitutorial.com/);
 5. [Restful API tutorial](https://restfulapi.net/);
-6. [Livro1: Dominando Estilos de APIs](https://m.media-amazon.com/images/I/71+n66Bbt3L.jpg);
+6. [Modelo de Maturidade de Richardson - RMM](https://martinfowler.com/articles/richardsonMaturityModel.html);
+7. [Livro1: Dominando Estilos de APIs](https://m.media-amazon.com/images/I/71+n66Bbt3L.jpg);
 
 
