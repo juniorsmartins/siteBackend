@@ -36,7 +36,7 @@ export const MESSAGES_ERROR = Object.freeze({
         FIELD_LINK_ORIGINAL_MIN_CARACTERES: (min = NEWS_RULES.LINK_ORIGINAL.MIN) => `O link original deve ter no mínimo ${min} caracteres.`,
         FIELD_SECTION_MIN_CARACTERES: (min = NEWS_RULES.SECTION.MIN) => `A editoria deve ter no mínimo ${min} caracteres.`,
         FIELD_SECTION_MAX_CARACTERES: (max = NEWS_RULES.SECTION.MAX) => `A editoria deve ter no máximo ${max} caracteres.`,
-        FIELD_SECTION_INVALID: "A editoria selecionada é inválida.",
+        FIELD_SECTION_INVALID: (valids: readonly string[]) =>  `A editoria selecionada é inválida. Valores válidos: ${valids.join(', ')}`,
     }
 });
 

@@ -108,7 +108,7 @@ export const idParamValidation = z.object({
 });
 
 export const searchQueryValidation = z.object({
-    section: z.enum(EDITORIAS, { error: MESSAGES_ERROR.NEWS.FIELD_SECTION_INVALID }).optional(),
+    section: z.enum(EDITORIAS, { error: MESSAGES_ERROR.NEWS.FIELD_SECTION_INVALID(EDITORIAS) }).optional(),
 
     title: z.string()
         .trim()
