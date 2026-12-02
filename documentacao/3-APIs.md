@@ -55,7 +55,6 @@ Modelos de maturidade são utilizados para medir e avaliar o nível de desenvolv
 Obs: APIs Restful são as APIs em nível 3 de maturidade. E APIs Restless são as APIs em nível 2 e ou inferior. 
 
 
-
 ## Padrões de Design
 
 1. **Idioma da API**: inglês

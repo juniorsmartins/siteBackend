@@ -1,4 +1,4 @@
-## TESTES
+# TESTES
 
 **vitest**: biblioteca para testes unitários - https://vitest.dev/guide/.
 

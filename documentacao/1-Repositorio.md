@@ -4,8 +4,8 @@
 2. Link repositório remoto;
 3. Comandos úteis de Git;
 
-## 1. Como iniciar repositório
 
+## 1. Como iniciar repositório
 
 ```bash
 # rode o comando no terminal dentro da pasta do projeto:
@@ -28,9 +28,11 @@ git remote add origin https://github.com/juniorsmartins/siteBackend.git
 git push -u origin master
 ```
 
+
 ## 2. Repositório remoto
 
 [Link](https://github.com/juniorsmartins/siteBackend.git)
+
 
 ## 3. Comandos úteis do Git
 
