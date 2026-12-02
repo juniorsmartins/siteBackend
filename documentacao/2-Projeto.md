@@ -111,7 +111,7 @@ npm install knex
 ```
 
 
-### Tratamento Global de Erros
+## Tratamento Global de Erros
 ```bash
 # tratador
 error-handler.ts
@@ -121,7 +121,7 @@ app-error.ts
 ```
 
 
-### Conexão com Mongo
+## Conexão com Mongo
 ```bash
 # arquivo de conexão
 connect-mongodb-config.ts
@@ -140,7 +140,7 @@ server.ts
 ```
 
 
-### Esquema de Validação
+## Esquema de Validação
 
 ```bash
 # instala o Zod
