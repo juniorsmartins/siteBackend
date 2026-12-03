@@ -57,7 +57,7 @@ Obs: APIs Restful são as APIs em nível 3 de maturidade. E APIs Restless são a
 
 ## Padrões de Design
 
-1. **Idioma da API**: inglês
+1. **Idioma da API**: inglês americano
 
 2. **Nomenclatura de APIs**: em uma API Rest, a norma é adotar nomes orientados a recursos (dados) e no plural. Ex: /orders/123. Por outro lado, APIs de GraphQL, gRPC ou Brokers normalmente seguem uma abordagem orientada à finalidade, o que possibilita maior flexibilidade permitindo o uso tanto de nomes no singular quanto no plural. 
 
@@ -100,6 +100,158 @@ Obs: APIs Restful são as APIs em nível 3 de maturidade. E APIs Restless são a
 12. **Cache**: é uma técnica que otimiza o ciclo de requisição-resposta ao reduzir a necessidade de o cliente buscar novamente os recursos no servidor. Ela melhora a capacidade de resposta do cliente e reduz a carga sobre o servidor. Há duas abordagens: cache do lado do cliente e cache do lado do servidor. (livro1: pág 83)
 
 13. **Exclusão**: de acordo com os princípios das APIs Rest, a exclusão de recursos pode ser feita de duas formas: soft delete (exclusão lógica) ou hard delete (exclusão física). O soft delete preserva o recurso, mas o marca como excluído. O hard delete remove o recurso do sistema. Importante: o soft delete não atende completamente aos requisitos de exclusão de dados exigidos por diversas regulamentações de proteção de dados pelo mundo. 
+
+
+### Nomenclatura dos recursos da API Rest
+
+[Referência aqui](oreil.ly/6wqnt)
+
+1. Regra n1: use substantivos no plural para coleções.
+
+```bash
+# GOOD
+GET /products              # get all the products
+GET /products/{product_id} # get one product
+
+# BAD
+GET /product/{product_id}
+```
+
+2. Regra n2: não adicione segmentos de caminho desnecessários.
+
+```bash
+# GOOD
+GET /v3/application/listings/{listing_id}
+GET /listings/{listing_id}/options/{option_id}
+
+# BAD
+PATCH /v3/application/shops/{shop_id}/listings/{listing_id}
+GET /v3/application/shops/{shop_id}/listings/{listing_id}/properties
+PUT /v3/application/shops/{shop_id}/listings/{listing_id}/properties/{property_id}
+```
+
+3. Regra n3: não adicione .json ou outras extensões à URL.
+
+* URLs são identificadores de recursos, não representações. Adicionar informações de representação à URL significa que não existe uma URL canônica para um "objeto". Os clientes podem ter dificuldade em identificar "objetos" de forma única por meio da URL.
+* "JSON" nem sequer é uma especificação completa da representação. Qual codificação de transferência, por exemplo?
+* O HTTP já oferece cabeçalhos ( Accept, Accept-Charset, Accept-Encoding, Accept-Language) para negociar representações.
+* Colocar textos genéricos no final dos URLs irrita as pessoas que escrevem para os clientes.
+* O JSON deveria ser o padrão de qualquer forma.
+
+4. Regra n4: não retorne arrays como respostas de nível superior. 
+
+A resposta de nível superior de um endpoint deve sempre ser um objeto, nunca uma matriz.
+```bash
+# GOOD
+GET /things returns:
+{ "data": [{ ...thing1...}, { ...thing2...}] }
+
+# BAD
+GET /things returns:
+[{ ...thing1...}, { ...thing2...}]
+```
+O problema é que é muito difícil fazer alterações retrocompatíveis quando você retorna arrays. Objetos permitem que você faça alterações aditivas.
+
+A evolução comum óbvia neste exemplo específico será a adição de paginação. Você sempre pode adicionar totalCountcampos hasMoree os clientes antigos continuarão funcionando. Se o seu endpoint retornar um array de nível superior, você precisará de um endpoint completamente novo.
+
+5. Regra n5: não retorne estruturas de mapa.
+
+Vejo com frequência estruturas de mapa sendo usadas para coleções em respostas JSON. Retorne um array de objetos em vez disso.
+```bash
+# BAD
+GET /things returns:
+{
+    "KEY1": { "id": "KEY1", "foo": "bar" },
+    "KEY2": { "id": "KEY2", "foo": "baz" },
+    "KEY3": { "id": "KEY3", "foo": "bat" }
+}
+
+# GOOD (also note application of Rule #4)
+GET /things returns:
+{
+    "data": [
+        { "id": "KEY1", "foo": "bar" },
+        { "id": "KEY2", "foo": "baz" },
+        { "id": "KEY3", "foo": "bat" }
+    ]   
+}
+```
+O pior aspecto de retornar estruturas de mapa é que suas chaves conceituais podem mudar com o tempo, e a única maneira de migrar é quebrar a compatibilidade com versões anteriores. O OpenAPI é um exemplo disso — a transição da versão 3 para a 4 está repleta de mudanças desnecessárias que quebram a compatibilidade, pois dependem muito de estruturas de mapa em vez de estruturas de array.
+
+Exceção à regra de não-mapeamento. A exceção à regra de não-mapeamento são os pares chave/valor simples:
+```bash
+# OK
+{ 
+    "key1": "value1",
+    "key2": "value2"
+}
+```
+
+6. Regra n6: use strings para todos os identificadores. 
+
+Use sempre strings para identificadores de objetos, mesmo que sua representação interna (ou seja, o tipo da coluna do banco de dados) seja numérica. Basta converter o número para string.
+```bash
+# BAD
+{ "id": 123 }
+
+# GOOD
+{ "id": "123" }
+```
+
+7. Regra n7: use prefixos nos seus indicadores.
+
+Se sua aplicação for minimamente complexa, você acabará com muitos tipos de objetos diferentes. Manter IDs opacos organizados é um desafio mental tanto para você quanto para os desenvolvedores do seu cliente. Você pode melhorar drasticamente a ergonomia da sua API tornando os diferentes tipos de IDs autodescritivos.
+
+Os identificadores do Stripe têm prefixos de duas letras mais um sublinhado:in_1MVpWEJVZPfyS2HyRgVDkwiZ
+Os identificadores GraphQL da Shopify parecem URLs (embora seus IDs da API REST sejam numéricos, que pena):gid://shopify/FulfillmentOrder/1469358604360
+Não importa o formato que você use, contanto que 1) sejam visualmente distintos e 2) não mudem.
+
+Todos irão apreciar a redução da carga de trabalho de suporte quando for possível diferenciar instantaneamente entre um "ID de item de linha de pedido", um "ID de item de linha de pedido de atendimento" e um "ID de item de linha de fatura".
+
+```bash
+const toPublicId = (prefix: string, id: string) => `${prefix}_${id}`;
+
+const fromPublicId = (prefix: string, publicId: string): string => {
+    if (!publicId.startsWith(`${prefix}_`)) throw new Error("ID inválido para este recurso");
+    return publicId.slice(prefix.length + 1);
+};
+```
+
+8. Regra n8: não use 404 para indicar "não encontrado".
+
+9. Regra n9: seja consistente. 
+
+Faça o possível para manter a consistência dos campos entre objetos com significados semelhantes.
+
+10. Regra n10: utilize um formato de erro estruturado.
+
+Se você estiver desenvolvendo o backend de um site simples, provavelmente pode ignorar esta seção. Mas se estiver construindo um sistema grande com várias camadas de serviços REST, você pode evitar muitos problemas definindo um formato de erro padrão desde o início.
+
+Meus formatos de erro geralmente se parecem com isto, mais ou menos com uma exceção (Java):
+```bash
+{
+  "message": "You do not have permission to access this resource",
+  "type": "Unauthorized",
+  "types": ["Unauthorized", "Security"],
+  "cause": { ...recurse for nested any exceptions... }
+}
+```
+
+11. Regra n11: forneça mecanismos de idempotência.
+
+12. Regra n12: use strings ISO8601 para registros de data e hora.
+
+Use strings para os registros de data e hora, não números como milissegundos desde a época. A legibilidade humana é importante! Alguém que olhar rapidamente para "2023-12-21T11:17:12.34Z" pode perceber que se trata de um mês no futuro; alguém que olhar para 1703157432340 não perceberá.
+
+Existe um formato padrão para registros de data e hora. Ele se parece com a string acima (incluindo o 'T'). Todos os seus clientes terão fácil acesso a rotinas de biblioteca que analisam e geram esse formato.
+
+Todos os registros de data e hora devem estar em UTC ("Z").
+
+Regra nº 12a: Use ISO8601 para todos os valores relacionados a data/hora.
+A norma ISO 8601 padroniza formatos para muitos outros conceitos relacionados a datas e horas, incluindo datas e horas locais (sem fuso horário), durações e intervalos. Utilize-os.
+
+Regra nº 12b: NÃO confie nas configurações padrão do seu idioma/plataforma.
+Muitas plataformas de desenvolvimento não geram formatos ISO8601 por padrão. Pior ainda, o formato padrão geralmente varia dependendo da localidade e/ou fuso horário da máquina! Sempre que você formatar um valor de data/hora em sua API, verifique a saída. Sempre há uma maneira de gerar ISO8601 (dica: o Javascript tem Date.toISOString()).
 
 
 ## Segurança em APIs
