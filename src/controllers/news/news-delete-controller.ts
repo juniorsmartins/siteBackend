@@ -12,10 +12,7 @@ export class NewsDeleteController {
 
             const idDeleted = await new NewsDeleteService().deleteById(id);
 
-            response.status(200).json({
-                message: MESSAGES_SUCCESS.NEWS.DELETED,
-                idDeleted: idDeleted
-            });
+            response.status(204).send();
 
         } catch (error) {
             next(error);
