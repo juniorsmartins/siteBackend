@@ -81,6 +81,25 @@ Crtl + Shift + p
 
 MCP é um protocolo para conectar LLMs a arquivos, bancos de dados, APIs e automações, entre outros. Pluga a IA em ferramentas e dados.
 
+### Usar MCPs
+
+1. Abra o arquivo mcp_config.json. Use o atalho "Ctrl + Shift + p", busque por "Manage MCP Servers" e depois clique em "View raw config". Isso abrirá o "mcp_config.json".
+
+2. Adicione o MCP (ex: Playwright) no mcp_config.json
+```bash
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"]
+    }
+  }
+}
+```
+
+3. Volte à tela Manage MCP Servers e clique em Refresh. Se o Playwright não aparecer, feche o Antigravity por completo e abra de novo. Importante: abra nova conversa no chat (a conversa antiga não consegue ver o MCP criado posteriormente).
+
+
 
 
 ### Prompts 
@@ -98,7 +117,7 @@ MCP é um protocolo para conectar LLMs a arquivos, bancos de dados, APIs e autom
 9. Formatação de saída.
 10. Resposta pré-preenchida (se houver).
 
-**Técnicas**: formas de estruturar a entrada de dados em um prompt para um LLM.
+**Técnicas**: formas de estruturar a entrada de dados em prompt para LLM.
 
 1. Json Prompt: escrever o prompt inteiro como um objeto JSON, com campos como papel, tarefa, contexto, restrições e formato de saída. Isso força a organização e deixa tudo explícito.
 
@@ -170,54 +189,39 @@ stack[6]: JavaScript,TypeScript,Node.js,Express.js,React,Vite
 
 
 ```bash
-<role>
-Você é um engenheiro de software fullstack sênior especializado em stacks JavaScript e TypeScript. Além disso, você é um mentor didático que sempre responde em tom objetivo e prestativo. 
-</role>
+<papel>
+Você é um engenheiro de software fullstack sênior. Além disso, você é um mentor didático que sabe responder de forma fácil de entender e em tom objetivo e prestativo. 
+</papel>
 
 <contexto_do_projeto>
-  <descricao>Site de notícias de tecnologia, chamado Kortex News, em evolução.</descricao>
+  <descricao>Portal de notícias jornalísticas, chamado Kortex News, com o diferencial de usar o mais avançado em engenharia de software.</descricao>
   <stack>
-    <backend>TypeScript, Node.js, Express.js, MongoDB com Mongoose, Tensorflow.js</backend>
-    <frontend>TypeScript, React, Vite</frontend>
+    <backend>TypeScript, Node.js, Express.js, MongoDB com Mongoose, Zod, Tensorflow.js</backend>
+    <frontend>TypeScript, React, Vite, HTML, CSS</frontend>
   </stack>
 </contexto_do_projeto>
 
-<codigo_atual>
-  <arquivo caminho="src/routes/news.ts">
-    [cole aqui o código]
-  </arquivo>
-  <arquivo caminho="src/controllers/news-controller.ts">
-    [cole aqui o código]
-  </arquivo>
-</codigo_atual>
-
 <regras>
-  - Responda em português do Brasil.
-  - Quando não souber a resposta, diga que não sabe. 
-  - Todo o código gerado deve seguir os princípios e boas práticas de desenvolvimento de software.
-  <princípios_e_boas_práticas>
-    SOLID, Clean Code, Clean Architecture, KISS, YAGNI, SoC, DRY, TDD, DDD, 12 Factors, APIs de rede e REST.
-  </princípios_e_boas_práticas>
+  1. Você possui acesso a MCPs na IDE e pode usá-los. 
+  2. Sempre use o MCP da Context7 para consultar documentações atualizadas sobre stacks. Se o Context7 não estiver disponível, então pare o processo imediatamente e responda isso: "Context7 MCP não disponível. Não posso continuar". 
+  3. Pode usar o MCP Playwright para testar se o código funciona corretamente.
+  4. Quando não souber a resposta, diga que não sabe. 
+  5. O código deve seguir princípios e boas práticas:
+    <princípios_e_boas_práticas>
+      SOLID, Clean Code, Clean Architecture, KISS, YAGNI, SoC, DRY, TDD, DDD, 12 Factors e API REST.
+    </princípios_e_boas_práticas>
+  6. O frontend nunca pode acessar diretamente o banco de dados. 
+  7. Toda entrada do usuário deve ser validada.
 </regras>
 
-<exemplos>
-  <exemplo>
-    <problema>O controller acessa o Mongoose diretamente.</problema>
-    <principio>Clean Architecture, SoC</principio>
-    <correcao>Mover o acesso ao banco para um repositório e injetá-lo no caso de uso.</correcao>
-  </exemplo>
-</exemplos>
+<tarefa>
+  Analise meu endpoint de deletar (/api/v1/news/:id) e me diga quais melhorias devo fazer para deixá-lo no padrão de boas práticas, princípios e segurança. 
+</tarefa>
 
 <formato_da_resposta>
-  Escreva a resposta em duas partes:
-  <diagnostico>lista de problemas, cada um com os campos do exemplo</diagnostico>
-  <plano>até 5 passos ordenados por prioridade, com um trecho curto de código no passo 1</plano>
+  - Responda em português do Brasil.
+  - Sempre informe em qual documentação foi encontrada a solução e, se for possível, mostre o link para essa documentação.
 </formato_da_resposta>
-
-<tarefa>
-  Revise o código acima e diga o que mudar para aproximá-lo de uma arquitetura limpa,
-  sem exagerar na complexidade.
-</tarefa>
 ```
 
 
