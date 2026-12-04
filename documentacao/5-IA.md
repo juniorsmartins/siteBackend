@@ -85,15 +85,25 @@ MCP é um protocolo para conectar LLMs a arquivos, bancos de dados, APIs e autom
 
 1. Abra o arquivo mcp_config.json. Use o atalho "Ctrl + Shift + p", busque por "Manage MCP Servers" e depois clique em "View raw config". Isso abrirá o "mcp_config.json".
 
-2. Adicione o MCP (ex: Playwright) no mcp_config.json
+2. Adicione o MCP (ex: Playwright e Context7) no mcp_config.json
 ```bash
 {
-  "mcpServers": {
-    "playwright": {
-      "command": "npx",
-      "args": ["-y", "@playwright/mcp@latest"]
+    "mcpServers": {
+        "playwright": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "@playwright/mcp@latest"
+            ]
+        },
+        "context7": {
+            "type": "http",
+            "url": "https://mcp.context7.com/mcp",
+            "headers": {
+                "CONTEXT7_API_KEY": "coloque_aqui_tua_api_key_da_context7"
+            }
+        }
     }
-  }
 }
 ```
 
@@ -204,7 +214,7 @@ Você é um engenheiro de software fullstack sênior. Além disso, você é um m
 <regras>
   1. Você possui acesso a MCPs na IDE e pode usá-los. 
   2. Sempre use o MCP da Context7 para consultar documentações atualizadas sobre stacks. Se o Context7 não estiver disponível, então pare o processo imediatamente e responda isso: "Context7 MCP não disponível. Não posso continuar". 
-  3. Pode usar o MCP Playwright para testar se o código funciona corretamente.
+  3. Pode usar o MCP Playwright para iniciar o projeto e testar se as tuas sugestões de código funcionam corretamente.
   4. Quando não souber a resposta, diga que não sabe. 
   5. O código deve seguir princípios e boas práticas:
     <princípios_e_boas_práticas>
