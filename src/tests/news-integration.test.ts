@@ -7,7 +7,7 @@ import { connectInMemoryMongoDB, clearInMemoryMongoDB, disconnectInMemoryMongoDB
 import { newsFactory } from './factories.ts';
 import { MESSAGES_ERROR } from '../errors/messages-error.ts';
 import { MESSAGES_SUCCESS } from '../configs/messages-success-config.ts';
-import { NEWS_RULES } from "../configs/constants-config.ts"; 
+import { EDITORIAS, NEWS_RULES } from "../configs/constants-config.ts"; 
 
 describe('News Integration Tests', () => {
 
@@ -23,7 +23,7 @@ describe('News Integration Tests', () => {
             const newsCreated = await newsRepository.create(newsInput);
 
             const response = await request(app)
-                .get(`/v1/news/${newsCreated._id}`);
+                .get(`/api/v1/news/${newsCreated._id}`);
 
             expect(response.status).toBe(200);
             expect(response.body).toMatchObject({
@@ -46,7 +46,7 @@ describe('News Integration Tests', () => {
         it('Deve lançar erro 400 por ID inválido.', async () => {
 
             const response = await request(app)
-                .get(`/v1/news/${'id-invalido'}`);
+                .get(`/api/v1/news/${'id-invalido'}`);
 
             expect(response.status).toBe(400);
             expect(response.body.issues.properties["id"].errors).toContain(MESSAGES_ERROR.GENERAL.INVALID_ID);
@@ -57,7 +57,7 @@ describe('News Integration Tests', () => {
             const idValidoInexistente = new mongoose.Types.ObjectId();
 
             const response = await request(app)
-                .get(`/v1/news/${idValidoInexistente}`);
+                .get(`/api/v1/news/${idValidoInexistente}`);
                 
             expect(response.status).toBe(404);
             expect(response.body).toContain(MESSAGES_ERROR.NEWS.NOT_FOUND);
@@ -71,17 +71,16 @@ describe('News Integration Tests', () => {
             const newsCreated = await newsRepository.create(newsInput);
 
             const response = await request(app)
-                .delete(`/v1/news/${newsCreated._id}`);
+                .delete(`/api/v1/news/${newsCreated._id}`);
 
-            expect(response.status).toBe(200);
-            expect(response.body.message).toContain(MESSAGES_SUCCESS.NEWS.DELETED);
-            expect(response.body.idDeleted).toContain(newsCreated._id);
+            expect(response.status).toBe(204);
+            expect(response.body).toEqual({});
         });
 
         it('Deve lançar erro 400 por ID inválido.', async () => {
 
             const response = await request(app)
-                .delete(`/v1/news/${'id-invalido'}`);
+                .delete(`/api/v1/news/${'id-invalido'}`);
 
             expect(response.status).toBe(400);
             expect(response.body.issues.properties["id"].errors).toContain(MESSAGES_ERROR.GENERAL.INVALID_ID);
@@ -91,7 +90,7 @@ describe('News Integration Tests', () => {
             const idValidoInexistente = new mongoose.Types.ObjectId();
 
             const response = await request(app)
-                .delete(`/v1/news/${idValidoInexistente}`);
+                .delete(`/api/v1/news/${idValidoInexistente}`);
 
             expect(response.status).toBe(404);
             expect(response.body).toContain(MESSAGES_ERROR.NEWS.NOT_FOUND);
@@ -104,7 +103,7 @@ describe('News Integration Tests', () => {
             const newsInput = newsFactory();
 
             const response = await request(app)
-                .post('/v1/news')
+                .post('/api/v1/news')
                 .send(newsInput);
 
             expect(response.status).toBe(201);
@@ -140,7 +139,7 @@ describe('News Integration Tests', () => {
             newsInput.linkOriginal = 'L';
 
             const response = await request(app)
-                .post('/v1/news')
+                .post('/api/v1/news')
                 .send(newsInput);
 
             expect(response.status).toBe(400);
@@ -185,7 +184,7 @@ describe('News Integration Tests', () => {
             });
 
             const response = await request(app)
-                .put(`/v1/news/${newsCreated._id}`)
+                .put(`/api/v1/news/${newsCreated._id}`)
                 .send(newsUpdate);
 
             expect(response.status).toBe(200);
@@ -225,7 +224,7 @@ describe('News Integration Tests', () => {
             });
 
             const response = await request(app)
-                .put(`/v1/news/${newsCreated._id}`)
+                .put(`/api/v1/news/${newsCreated._id}`)
                 .send(newsUpdate);
 
             expect(response.body.message).toBe(MESSAGES_ERROR.GENERAL.DATA_VALIDATION_ERRORS);
@@ -251,7 +250,7 @@ describe('News Integration Tests', () => {
             const newsInput = newsFactory();
 
             const response = await request(app)
-                .put(`/v1/news/${invalidId}`)
+                .put(`/api/v1/news/${invalidId}`)
                 .send(newsInput);
 
             expect(response.status).toBe(400);
@@ -263,7 +262,7 @@ describe('News Integration Tests', () => {
             const newsInput = newsFactory();
 
             const response = await request(app)
-                .put(`/v1/news/${notFoundId}`)
+                .put(`/api/v1/news/${notFoundId}`)
                 .send(newsInput);
 
             expect(response.status).toBe(404);
@@ -285,7 +284,7 @@ describe('News Integration Tests', () => {
             await newsRepository.create(news4);
 
             const response = await request(app)
-                .get('/v1/news')
+                .get('/api/v1/news')
                 .query({ section: `${news2.editoria}` });
 
             expect(response.status).toBe(200);
@@ -302,12 +301,12 @@ describe('News Integration Tests', () => {
             const unknownSection = 'unknown';
 
             const response = await request(app)
-                .get('/v1/news')
+                .get('/api/v1/news')
                 .query({ section: `${unknownSection}`});
             
             expect(response.status).toBe(400);
             expect(response.body.issues.properties["section"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_SECTION_INVALID);
+                .toContain(MESSAGES_ERROR.NEWS.FIELD_SECTION_INVALID(EDITORIAS));
         });
 
         it('Deve pesquisar notícias por título com sucesso.', async () => {
@@ -322,7 +321,7 @@ describe('News Integration Tests', () => {
             await newsRepository.create(news4);
 
             const response = await request(app)
-                .get('/v1/news')
+                .get('/api/v1/news')
                 .query({ title: `${news2.titulo}` });
 
             expect(response.status).toBe(200);
@@ -339,7 +338,7 @@ describe('News Integration Tests', () => {
             const titleAboveMax = 'a'.repeat(NEWS_RULES.TITLE.MAX + 1);
 
             const response = await request(app)
-                .get('/v1/news')
+                .get('/api/v1/news')
                 .query({ title: `${titleAboveMax}`});
             
             expect(response.status).toBe(400);
@@ -351,7 +350,7 @@ describe('News Integration Tests', () => {
             const titleBelowMin = 'a'.repeat(NEWS_RULES.TITLE.MIN - 1);
 
             const response = await request(app)
-                .get('/v1/news')
+                .get('/api/v1/news')
                 .query({ title: `${titleBelowMin}`});
             
             expect(response.status).toBe(400);
@@ -373,7 +372,7 @@ describe('News Integration Tests', () => {
             await newsRepository.create(news5);
 
             const response = await request(app)
-                .get('/v1/news')
+                .get('/api/v1/news')
                 .query({ subHeadLine: `${news1.linhaFina}` });
 
             expect(response.status).toBe(200);
@@ -390,7 +389,7 @@ describe('News Integration Tests', () => {
             const subheadlineAboveMax = 'a'.repeat(NEWS_RULES.SUBHEADLINE.MAX + 1);
 
             const response = await request(app)
-                .get('/v1/news')
+                .get('/api/v1/news')
                 .query({ subHeadLine: `${subheadlineAboveMax}`});
             
             expect(response.status).toBe(400);
@@ -402,7 +401,7 @@ describe('News Integration Tests', () => {
             const subheadlineBelowMin = 'a'.repeat(NEWS_RULES.SUBHEADLINE.MIN - 1);
 
             const response = await request(app)
-                .get('/v1/news')
+                .get('/api/v1/news')
                 .query({ subHeadLine: `${subheadlineBelowMin}`});
             
             expect(response.status).toBe(400);
@@ -424,7 +423,7 @@ describe('News Integration Tests', () => {
             await newsRepository.create(news5);
 
             const response = await request(app)
-                .get('/v1/news')
+                .get('/api/v1/news')
                 .query({ numPage: 1, numLimitItemsPerPage: 2 });
             
             expect(response.status).toBe(200);
@@ -446,7 +445,7 @@ describe('News Integration Tests', () => {
             await newsRepository.create(news5);
 
             const response = await request(app)
-                .get('/v1/news')
+                .get('/api/v1/news')
                 .query({ numPage: 2, numLimitItemsPerPage: 4 });
             
             expect(response.status).toBe(200);
@@ -457,7 +456,7 @@ describe('News Integration Tests', () => {
         it('Deve lançar erro 400 por numPage negativo.', async () => {
 
             const response = await request(app)
-                .get('/v1/news')
+                .get('/api/v1/news')
                 .query({ numPage: -1, numLimitItemsPerPage: 10 });
             
             expect(response.status).toBe(400);
@@ -468,7 +467,7 @@ describe('News Integration Tests', () => {
         it('Deve lançar erro 400 por numPage não inteiro.', async () => {
 
             const response = await request(app)
-                .get('/v1/news')
+                .get('/api/v1/news')
                 .query({ numPage: 1.5, numLimitItemsPerPage: 10 });
             
             expect(response.status).toBe(400);
@@ -479,7 +478,7 @@ describe('News Integration Tests', () => {
         it('Deve lançar erro 400 por numPage acima do limite máximo.', async () => {
 
             const response = await request(app)
-                .get('/v1/news')
+                .get('/api/v1/news')
                 .query({ numPage: NEWS_RULES.PAGINATION.NUM_PAGE_MAX + 1, numLimitItemsPerPage: 10 });
             
             expect(response.status).toBe(400);
@@ -490,7 +489,7 @@ describe('News Integration Tests', () => {
         it('Deve lançar erro 400 por numLimitItemsPerPage negativo.', async () => {
 
             const response = await request(app)
-                .get('/v1/news')
+                .get('/api/v1/news')
                 .query({ numPage: 1, numLimitItemsPerPage: -4 });
             
             expect(response.status).toBe(400);
@@ -501,7 +500,7 @@ describe('News Integration Tests', () => {
         it('Deve lançar erro 400 por numLimitItemsPerPage não inteiro.', async () => {
 
             const response = await request(app)
-                .get('/v1/news')
+                .get('/api/v1/news')
                 .query({ numPage: 1, numLimitItemsPerPage: 2.5 });
             
             expect(response.status).toBe(400);
@@ -512,7 +511,7 @@ describe('News Integration Tests', () => {
         it('Deve lançar erro 400 por numLimitItemsPerPage acima do limite máximo.', async () => {
 
             const response = await request(app)
-                .get('/v1/news')
+                .get('/api/v1/news')
                 .query({ numPage: 1, numLimitItemsPerPage: NEWS_RULES.PAGINATION.NUM_LIMIT_ITEMS_PER_PAGE_MAX + 1 });
             
             expect(response.status).toBe(400);
