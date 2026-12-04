@@ -133,10 +133,7 @@ PUT /v3/application/shops/{shop_id}/listings/{listing_id}/properties/{property_i
 3. Regra n3: não adicione .json ou outras extensões à URL.
 
 * URLs são identificadores de recursos, não representações. Adicionar informações de representação à URL significa que não existe uma URL canônica para um "objeto". Os clientes podem ter dificuldade em identificar "objetos" de forma única por meio da URL.
-* "JSON" nem sequer é uma especificação completa da representação. Qual codificação de transferência, por exemplo?
 * O HTTP já oferece cabeçalhos ( Accept, Accept-Charset, Accept-Encoding, Accept-Language) para negociar representações.
-* Colocar textos genéricos no final dos URLs irrita as pessoas que escrevem para os clientes.
-* O JSON deveria ser o padrão de qualquer forma.
 
 4. Regra n4: não retorne arrays como respostas de nível superior. 
 
@@ -152,7 +149,7 @@ GET /things returns:
 ```
 O problema é que é muito difícil fazer alterações retrocompatíveis quando você retorna arrays. Objetos permitem que você faça alterações aditivas.
 
-A evolução comum óbvia neste exemplo específico será a adição de paginação. Você sempre pode adicionar totalCountcampos hasMoree os clientes antigos continuarão funcionando. Se o seu endpoint retornar um array de nível superior, você precisará de um endpoint completamente novo.
+A evolução comum óbvia neste exemplo específico será a adição de paginação. Você sempre pode adicionar totalCountcampos hasMoree os clientes antigos continuarão funcionando. 
 
 5. Regra n5: não retorne estruturas de mapa.
 
@@ -166,7 +163,7 @@ GET /things returns:
     "KEY3": { "id": "KEY3", "foo": "bat" }
 }
 
-# GOOD (also note application of Rule #4)
+# GOOD 
 GET /things returns:
 {
     "data": [
@@ -176,7 +173,7 @@ GET /things returns:
     ]   
 }
 ```
-O pior aspecto de retornar estruturas de mapa é que suas chaves conceituais podem mudar com o tempo, e a única maneira de migrar é quebrar a compatibilidade com versões anteriores. O OpenAPI é um exemplo disso — a transição da versão 3 para a 4 está repleta de mudanças desnecessárias que quebram a compatibilidade, pois dependem muito de estruturas de mapa em vez de estruturas de array.
+O pior aspecto de retornar estruturas de mapa é que suas chaves conceituais podem mudar com o tempo, e a única maneira de migrar é quebrar a compatibilidade com versões anteriores. 
 
 Exceção à regra de não-mapeamento. A exceção à regra de não-mapeamento são os pares chave/valor simples:
 ```bash
@@ -203,8 +200,6 @@ Use sempre strings para identificadores de objetos, mesmo que sua representaçã
 Se sua aplicação for minimamente complexa, você acabará com muitos tipos de objetos diferentes. Manter IDs opacos organizados é um desafio mental tanto para você quanto para os desenvolvedores do seu cliente. Você pode melhorar drasticamente a ergonomia da sua API tornando os diferentes tipos de IDs autodescritivos.
 
 Os identificadores do Stripe têm prefixos de duas letras mais um sublinhado:in_1MVpWEJVZPfyS2HyRgVDkwiZ
-Os identificadores GraphQL da Shopify parecem URLs (embora seus IDs da API REST sejam numéricos, que pena):gid://shopify/FulfillmentOrder/1469358604360
-Não importa o formato que você use, contanto que 1) sejam visualmente distintos e 2) não mudem.
 
 Todos irão apreciar a redução da carga de trabalho de suporte quando for possível diferenciar instantaneamente entre um "ID de item de linha de pedido", um "ID de item de linha de pedido de atendimento" e um "ID de item de linha de fatura".
 
@@ -225,9 +220,7 @@ Faça o possível para manter a consistência dos campos entre objetos com signi
 
 10. Regra n10: utilize um formato de erro estruturado.
 
-Se você estiver desenvolvendo o backend de um site simples, provavelmente pode ignorar esta seção. Mas se estiver construindo um sistema grande com várias camadas de serviços REST, você pode evitar muitos problemas definindo um formato de erro padrão desde o início.
-
-Meus formatos de erro geralmente se parecem com isto, mais ou menos com uma exceção (Java):
+Meus formatos de erro se parecem com isto, mais ou menos com uma exceção (Java):
 ```bash
 {
   "message": "You do not have permission to access this resource",

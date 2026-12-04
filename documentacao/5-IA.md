@@ -29,6 +29,8 @@
 
 **Tensorflow.js**: é uma biblioteca JavaScript para treinamento e implantação de modelos de aprendizado de máquina no navegador da Web e no Node.js.
 
+**MCP**: O Model Context Protocol (MCP) é um padrão aberto que permite aos desenvolvedores criar conexões bidirecionais seguras entre suas fontes de dados e ferramentas de IA. A arquitetura é simples: os desenvolvedores podem expor seus dados por meio de servidores MCP ou criar aplicativos de IA (clientes MCP) que se conectam a esses servidores.
+
 
 ## Projeto
 
@@ -59,6 +61,10 @@ npm ci
 
 # rodar a aplicação
 npm start
+
+# abra a busca e digite MCP. Aparecem as opções
+Crtl + Shift + p
+
 ```
 
 
@@ -215,4 +221,10 @@ Você é um engenheiro de software fullstack sênior especializado em stacks Jav
 ```
 
 
+## Referências
 
+1. [Introdução ao Protocolo de Contexto do Modelo - MCP](https://www.anthropic.com/news/model-context-protocol);
+2. [Construa um servidor MCP](https://modelcontextprotocol.io/docs/2026-07-28/develop/build-server);
+3. []();
+4. []();
+5. []();
