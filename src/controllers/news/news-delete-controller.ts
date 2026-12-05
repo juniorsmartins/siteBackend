@@ -1,6 +1,5 @@
 import type { Request, Response, NextFunction } from "express";
 import { NewsDeleteService } from "../../services/news/news-delete-service.ts";
-import { MESSAGES_SUCCESS } from "../../configs/messages-success-config.ts";
 import { idParamValidation } from "../../validation/news-schema-validation.ts";
 
 export class NewsDeleteController {
@@ -10,7 +9,7 @@ export class NewsDeleteController {
         try {
             const { id } = idParamValidation.parse(request.params);
 
-            const idDeleted = await new NewsDeleteService().deleteById(id);
+            await new NewsDeleteService().deleteById(id);
 
             response.status(204).send();
 
