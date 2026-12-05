@@ -2,6 +2,10 @@ import { News } from '../schemas/news-schema.ts';
 import type { NewsOutputLean, NewsInputData, NewsSchemaType } from '../schemas/news-schema.ts';
 import type { QueryFilter, Types } from 'mongoose';
 
+export interface INewsDeleteRepository {
+    deleteById(id: Types.ObjectId): Promise<NewsOutputLean | null>;
+}
+
 export const newsRepository = {
 
     // ---------------------------------------------------------------------
