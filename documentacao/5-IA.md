@@ -31,6 +31,10 @@
 
 **MCP**: O Model Context Protocol (MCP) é um padrão aberto que permite aos desenvolvedores criar conexões bidirecionais seguras entre suas fontes de dados e ferramentas de IA. A arquitetura é simples: os desenvolvedores podem expor seus dados por meio de servidores MCP ou criar aplicativos de IA (clientes MCP) que se conectam a esses servidores.
 
+**MCP Playwright**: o Playwright Test é um framework de testes de ponta a ponta para aplicações web modernas. Permite a automação web para testes, criação de scripts e agentes de IA. E pode ser usado para navegar e fazer tarefas em sites (ex: preencher formulários, encontrar informações e etc). 
+
+**MCP Context7**: o Context7 traz documentação e exemplos de código atualizados e específicos da versão diretamente para o seu agente de codificação de IA. Isso significa que você não terá mais código desatualizado ou APIs confusas.
+
 
 ## Projeto
 
@@ -43,7 +47,6 @@
 # Passo 5 (ter usuários cadastrados) - captura esses dados 
 # Passo 6 (normalizador) - criar um normalizador dos dados de usuários
 # 
-
 ```
 
 
@@ -64,7 +67,6 @@ npm start
 
 # abra a busca e digite MCP. Aparecem as opções
 Crtl + Shift + p
-
 ```
 
 
@@ -81,11 +83,31 @@ Crtl + Shift + p
 
 MCP é um protocolo para conectar LLMs a arquivos, bancos de dados, APIs e automações, entre outros. Pluga a IA em ferramentas e dados.
 
-### Usar MCPs
+### MCPs Playwright e Context7
 
-1. Abra o arquivo mcp_config.json. Use o atalho "Ctrl + Shift + p", busque por "Manage MCP Servers" e depois clique em "View raw config". Isso abrirá o "mcp_config.json".
+1. Instalação do Playwright
 
-2. Adicione o MCP (ex: Playwright e Context7) no mcp_config.json
+```bash
+# O comando abaixo inicializa um novo projeto ou adiciona o Playwright a um projeto existente. (também pode ser instalado por extensão)
+npm init playwright@latest
+
+# Executa os testes
+npx playwright test
+
+# Executa os testes com interface do usuário
+npx playwright test --ui
+
+# Atualize o Playwright e baixe os novos binários do navegador e dependências
+npm install -D @playwright/test@latest
+npx playwright install --with-deps
+
+# Verificar versão
+npx playwright --version
+```
+
+2. Abra o arquivo mcp_config.json. Use o atalho "Ctrl + Shift + p", busque por "Manage MCP Servers" e depois clique em "View raw config". Isso abrirá o "mcp_config.json".
+
+3. Adicione o MCP (ex: Playwright e Context7) no mcp_config.json
 ```bash
 {
     "mcpServers": {
@@ -107,9 +129,17 @@ MCP é um protocolo para conectar LLMs a arquivos, bancos de dados, APIs e autom
 }
 ```
 
-3. Volte à tela Manage MCP Servers e clique em Refresh. Se o Playwright não aparecer, feche o Antigravity por completo e abra de novo. Importante: abra nova conversa no chat (a conversa antiga não consegue ver o MCP criado posteriormente).
+4. Volte à tela Manage MCP Servers e clique em Refresh. Se o Playwright não aparecer, feche o Antigravity por completo e abra de novo. Importante: abra nova conversa no chat (a conversa antiga não consegue ver o MCP criado posteriormente).
 
+5. Adicione webServer no arquivo playwright.config.ts. Precisa para os testes rodarem no CI/CD do GitHub/workflows.
 
+```bash
+webServer: {
+    command: 'npm run dev',
+    url: 'http://localhost:5173',
+    reuseExistingServer: !process.env.CI,
+  }
+```
 
 
 ### Prompts 
@@ -239,6 +269,6 @@ Você é um engenheiro de software fullstack sênior. Além disso, você é um m
 
 1. [Introdução ao Protocolo de Contexto do Modelo - MCP](https://www.anthropic.com/news/model-context-protocol);
 2. [Construa um servidor MCP](https://modelcontextprotocol.io/docs/2026-07-28/develop/build-server);
-3. []();
+3. [Playwright](https://playwright.dev/docs/intro);
 4. []();
 5. []();
