@@ -74,7 +74,11 @@ describe('News Integration Tests', () => {
                 .delete(`/api/v1/news/${newsCreated._id}`);
 
             expect(response.status).toBe(204);
-            expect(response.body).toEqual({});
+            expect(response.body).toEqual({}); // O corpo da resposta deve ser um objeto vazio após a exclusão bem-sucedida.
+            expect(response.text).toBe(''); // O texto da resposta deve estar vazio após a exclusão bem-sucedida.
+
+            const newsDeleted = await newsRepository.findById(newsCreated._id);
+            expect(newsDeleted).toBeNull(); // A notícia deve não existir mais no banco de dados após a exclusão.
         });
 
         it('Deve lançar erro 400 por ID inválido.', async () => {

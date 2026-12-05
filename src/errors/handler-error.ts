@@ -3,7 +3,7 @@ import { AppError } from "./app-error.ts";
 import { ZodError, z } from "zod";
 import { MESSAGES_ERROR } from "./messages-error.ts";
 
-export function errorHandler(error: any, request: Request, response: Response, next: NextFunction): any {
+export function handlerError(error: unknown, request: Request, response: Response, next: NextFunction): Response {
 
     // Erros do Zod (validação)
     if (error instanceof ZodError) {

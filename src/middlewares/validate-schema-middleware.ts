@@ -1,9 +1,10 @@
 import type { Request, Response, NextFunction } from "express";
+import type { ZodType } from "zod";
 
 // Tipo que permite escolher qual parte da requisição validar (padrão: body)
 type RequestLocation = "body" | "query" | "params";
 
-export const validateSchemaMiddleware = (schema: any, location: RequestLocation = "body") => {
+export const validateSchemaMiddleware = (schema: ZodType, location: RequestLocation = "body") => {
 
     return (request: Request, response: Response, next: NextFunction): void => {
 

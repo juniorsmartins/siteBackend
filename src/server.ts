@@ -1,6 +1,6 @@
 import express from "express";
 import { router } from "./routes/index.ts";
-import { errorHandler } from "./errors/handler-error.ts";
+import { handlerError } from "./errors/handler-error.ts";
 import { createDatabaseConnectionMiddleware } from "./middlewares/database-connection-middleware.ts";
 import { connectMongoDB } from "./configs/connect-mongodb-config.ts";
 
@@ -17,7 +17,7 @@ app.use(router);
 
 /* Middlewares Globais - tratamento de erros */
 // Deve ser registrado após todas as rotas e outros middlewares.
-app.use(errorHandler); 
+app.use(handlerError); 
 
 /* Inicializa o servidor */
 app.listen(PORT, () => {
