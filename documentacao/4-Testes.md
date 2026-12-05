@@ -1,6 +1,6 @@
 # TESTES
 
-**vitest**: biblioteca para testes unitários - https://vitest.dev/guide/.
+**vitest**: biblioteca para testes unitários.
 
 **supertest**: biblioteca pra simular requisições HTTP e validar códigos status, cabeçalhos e respostas JSON.
 
@@ -34,31 +34,13 @@ news-integration.test.ts
 
 ```
 
-### Comandos úteis
-
-```bash
-# O comando abaixo inicializa um novo projeto ou adiciona o Playwright a um projeto existente. (também pode ser instalado por extensão)
-npm init playwright@latest
-
-# Executa os testes
-npx playwright test
-
-# Executa os testes com interface do usuário
-npx playwright test --ui
-
-# Atualize o Playwright e baixe os novos binários do navegador e dependências
-npm install -D @playwright/test@latest
-npx playwright install --with-deps
-
-# Verificar versão
-npx playwright --version
-
-```
+### Playwright
 
 
 ## Referências
 
-1. [Playwright](https://playwright.dev/docs/intro)
-2. []()
+1. [Vitest](https://vitest.dev/guide/)
+2. [Playwright](https://playwright.dev/docs/intro)
 3. []()
 4. []()
+5. []()
