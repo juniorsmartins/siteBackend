@@ -5,13 +5,12 @@ import type { Types } from 'mongoose';
 
 export class NewsDeleteService {
 
-    public async deleteById(id: Types.ObjectId): Promise<Types.ObjectId> {
+    public async deleteById(id: Types.ObjectId): Promise<void> {
 
         const newsDeleted = await newsRepository.deleteById(id);
+        
         if(!newsDeleted) {
             throw new AppError(MESSAGES_ERROR.NEWS.NOT_FOUND, 404);
         }
-
-        return id;
     }
 }
