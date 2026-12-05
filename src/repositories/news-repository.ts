@@ -28,7 +28,9 @@ export const newsRepository = {
     },
 
     async deleteById(id: Types.ObjectId): Promise<NewsOutputLean | null> {
-        return await News.findByIdAndDelete(id).lean<NewsOutputLean>();
+        return await News.findByIdAndDelete(id)
+            .maxTimeMS(10000) // Limite de tempo à consulta. Evita uma operação permanecer bloqueada indefinidamente em caso de problema de conectividade ou de banco.
+            .lean<NewsOutputLean>();
     },
 
 
