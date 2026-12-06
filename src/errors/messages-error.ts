@@ -1,4 +1,5 @@
 import { NEWS_RULES } from "../configs/constants-config.ts"; 
+import { CONTACT_RULES } from "../configs/contact-constants-config.ts"; 
 
 export const MESSAGES_ERROR = Object.freeze({
 
@@ -37,6 +38,13 @@ export const MESSAGES_ERROR = Object.freeze({
         FIELD_SECTION_MIN_CARACTERES: (min = NEWS_RULES.SECTION.MIN) => `A editoria deve ter no mínimo ${min} caracteres.`,
         FIELD_SECTION_MAX_CARACTERES: (max = NEWS_RULES.SECTION.MAX) => `A editoria deve ter no máximo ${max} caracteres.`,
         FIELD_SECTION_INVALID: (valids: readonly string[]) =>  `A editoria selecionada é inválida. Valores válidos: ${valids.join(', ')}`,
+    },
+
+    CONTACT: {
+        FIELD_NAME_MIN_CARACTERES: (min = CONTACT_RULES.NAME.MIN_LENGTH) => `O nome deve ter no mínimo ${min} caracteres.`,
+        FIELD_NAME_MAX_CARACTERES: (max = CONTACT_RULES.NAME.MAX_LENGTH) => `O nome deve ter no máximo ${max} caracteres.`,
+        FIELD_MESSAGE_MIN_CARACTERES: (min = CONTACT_RULES.MESSAGE.MIN_LENGTH) => `A mensagem deve ter no mínimo ${min} caracteres.`,
+        FIELD_MESSAGE_MAX_CARACTERES: (max = CONTACT_RULES.MESSAGE.MAX_LENGTH) => `A mensagem deve ter no máximo ${max} caracteres.`
     }
 });
 

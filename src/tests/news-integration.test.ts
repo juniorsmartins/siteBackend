@@ -6,7 +6,6 @@ import { newsRepository } from '../repositories/news-repository.ts';
 import { connectInMemoryMongoDB, clearInMemoryMongoDB, disconnectInMemoryMongoDB } from './mongodb-in-memory.ts';
 import { newsFactory } from './factories.ts';
 import { MESSAGES_ERROR } from '../errors/messages-error.ts';
-import { MESSAGES_SUCCESS } from '../configs/messages-success-config.ts';
 import { EDITORIAS, NEWS_RULES } from "../configs/constants-config.ts"; 
 
 describe('News Integration Tests', () => {
@@ -15,7 +14,7 @@ describe('News Integration Tests', () => {
     afterEach(clearInMemoryMongoDB);
     afterAll(disconnectInMemoryMongoDB);
 
-    describe('FindById', () => {
+    describe('Read', () => {
 
         it('Deve buscar uma notícia com sucesso.', async () => {
 
@@ -128,7 +127,6 @@ describe('News Integration Tests', () => {
             expect(response.body).toHaveProperty('createdAt');
             expect(response.body).toHaveProperty('updatedAt');
             expect(response.headers['content-type']).toMatch(/application\/json/);
-
         });
 
         it('Deve lançar erro 400 por dados inválidos - Schema Validation.', async () => {

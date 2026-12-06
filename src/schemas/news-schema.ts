@@ -4,9 +4,9 @@ import { EDITORIAS } from '../configs/constants-config.ts';
 
 const noticiaSchema = new mongoose.Schema(
     {
-        chapeu: { type: String, required: true },
-        titulo: { type: String, required: true },
-        linhaFina: { type: String, required: true },
+        chapeu: { type: String, required: true, trim: true },
+        titulo: { type: String, required: true, trim: true },
+        linhaFina: { type: String, required: true, trim: true },
         conteudo: { type: String, required: true },
         autor: { type: String, required: true },
         imagemUrl: { type: String, required: true },
@@ -41,5 +41,4 @@ export type NewsInputData =
 
 // Cria o modelo de notícia a partir do schema
 const News = mongoose.model("Noticia", noticiaSchema);
-
 export { News };
