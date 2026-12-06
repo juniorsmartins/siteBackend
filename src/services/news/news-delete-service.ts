@@ -9,7 +9,7 @@ export interface INewsDeleteService {
 
 export class NewsDeleteService implements INewsDeleteService {
 
-    private readonly newsRepository: INewsDeleteRepository;
+    private newsRepository: INewsDeleteRepository;
 
     constructor(newsRepository: INewsDeleteRepository) {
         this.newsRepository = newsRepository;

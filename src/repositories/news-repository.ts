@@ -6,6 +6,18 @@ export interface INewsDeleteRepository {
     deleteById(id: Types.ObjectId): Promise<NewsOutputLean | null>;
 }
 
+export interface INewsReadRepository {
+    findById(id: Types.ObjectId): Promise<NewsOutputLean | null>;
+}
+
+export interface INewsUpdateRepository {
+    updateById(id: Types.ObjectId, newsInput: Partial<NewsInputData>): Promise<NewsOutputLean | null>;
+}
+
+export interface INewsCreateRepository {
+    create(newsInput: NewsInputData): Promise<NewsOutputLean>;
+}
+
 export const newsRepository = {
 
     // ---------------------------------------------------------------------

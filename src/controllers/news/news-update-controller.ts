@@ -1,8 +1,14 @@
 import type { Request, Response, NextFunction } from 'express';
-import { NewsUpdateService } from '../../services/news/news-update-service.ts';
+import type { INewsUpdateService } from '../../services/news/news-update-service.ts';
 import { idParamValidation } from '../../validation/news-schema-validation.ts';
 
 export class NewsUpdateController {
+
+    private newsUpdateService: INewsUpdateService;
+
+    constructor(newsUpdateService: INewsUpdateService) {
+        this.newsUpdateService = newsUpdateService;
+    }
 
     public async updateById(request: Request, response: Response, next: NextFunction): Promise<void> {
 
@@ -12,7 +18,7 @@ export class NewsUpdateController {
             const { chapeu, titulo, linhaFina, conteudo, autor, imagemUrl, imagemLegenda, linkOriginal, 
                 editoria, destaquePrincipal, destaqueSecundario } = request.body;
 
-            const updatedNews = await new NewsUpdateService().updateById(id, { 
+            const updatedNews = await this.newsUpdateService.updateById(id, { 
                 chapeu, titulo, linhaFina, conteudo, autor, imagemUrl, imagemLegenda, linkOriginal, 
                 editoria, destaquePrincipal, destaqueSecundario });
             
