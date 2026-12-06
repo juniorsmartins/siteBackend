@@ -1,3 +1,4 @@
+import { ContactInputData } from "../schemas/contact-schema";
 import { NewsInputData } from "../schemas/news-schema";
 
 export function newsFactory(override: Partial<NewsInputData> = {}): NewsInputData {
@@ -16,3 +17,13 @@ export function newsFactory(override: Partial<NewsInputData> = {}): NewsInputDat
         ...override // Sobrescreve os valores padrão com os fornecidos no override
     }
 }
+
+export function contactFactory(override: Partial<ContactInputData> = {}): ContactInputData {
+    return {
+        "name": "Nome do Contato",
+        "email": "email@contato.com",
+        "reason": "suggestion",
+        "message": "Mensagem do contato",
+        ...override // Sobrescreve os valores padrão com os fornecidos no override
+    }
+};

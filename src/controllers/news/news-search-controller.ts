@@ -1,8 +1,14 @@
 import type { Request, Response, NextFunction } from 'express';
-import { NewsSearchService } from '../../services/news/news-search-service.ts';
+import type { INewsSearchService } from '../../services/news/news-search-service.ts';
 import { searchQueryValidation } from '../../validation/news-schema-validation.ts';
 
 export class NewsSearchController {
+    
+    private newsSearchService: INewsSearchService;
+
+    constructor(newsSearchService: INewsSearchService) {
+        this.newsSearchService = newsSearchService;
+    }
 
     public async searchOffsetBased(request: Request, response: Response, next: NextFunction): Promise<void> {
 
@@ -11,7 +17,7 @@ export class NewsSearchController {
             // Zod valida request.query na borda. Entrada inválida vira 400.
             const { section, title, subHeadLine, numPage, numLimitItemsPerPage } = searchQueryValidation.parse(request.query);
 
-            const newsPaginated = await new NewsSearchService().searchOffsetBased({
+            const newsPaginated = await this.newsSearchService.searchOffsetBased({
                 section,
                 title,
                 subHeadLine,

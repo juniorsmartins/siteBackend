@@ -1,8 +1,8 @@
 import type { NewsInputData, NewsOutputLean } from '../../schemas/news-schema.ts';
-import { INewsUpdateRepository } from '../../repositories/news-repository.ts';
+import type { INewsUpdateRepository } from '../../repositories/news-repository.ts';
+import type { Types } from 'mongoose';
 import { AppError } from '../../errors/app-error.ts';
 import { MESSAGES_ERROR } from '../../errors/messages-error.ts';
-import type { Types } from 'mongoose';
 
 export interface INewsUpdateService {
     updateById(id: Types.ObjectId, newsInput: Partial<NewsInputData>): Promise<NewsOutputLean | null>;

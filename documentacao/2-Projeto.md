@@ -49,6 +49,9 @@ npm install mongoose
 npm install @tensorflow/tfjs-node
 npm install @tensorflow/tfjs-node@4.22
 
+# 
+npm install cors
+
 Obs: não esqueça de criar o .gitignore
 ```
 
