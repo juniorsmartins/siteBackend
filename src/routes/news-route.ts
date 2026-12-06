@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { newsRepository } from "../repositories/news-repository.ts";
-import { NewsReadService } from "../services/news/news-find-service.ts";
-import { NewsReadController } from "../controllers/news/news-find-controller.ts";
+import { NewsReadService } from "../services/news/news-read-service.ts";
+import { NewsReadController } from "../controllers/news/news-read-controller.ts";
 import { NewsDeleteService } from "../services/news/news-delete-service.ts";
 import { NewsDeleteController } from "../controllers/news/news-delete-controller.ts";
 import { NewsCreateController } from "../controllers/news/news-create-controller.ts";
