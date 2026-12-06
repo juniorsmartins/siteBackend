@@ -12,8 +12,16 @@ export class ContactCreateController {
     public async create(request: Request, response: Response, next: NextFunction): Promise<void> {
 
         try {
-            const contactInput = request.body;
-            const contactCreated = await this.contactCreateService.create(contactInput);
+            const { name, email, reason, message } = request.body;
+            const senderIpAddress = request.headers['x-forwarded-for'] || request.socket.remoteAddress;
+
+            const contactCreated = await this.contactCreateService.create({
+                name,
+                email,
+                reason,
+                message,
+                senderIpAddress: senderIpAddress ? String(senderIpAddress) : undefined
+            });
 
             response.status(201).json(contactCreated);
 
