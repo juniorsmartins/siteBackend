@@ -1,9 +1,19 @@
 import type { QueryFilter } from 'mongoose';
-import { newsRepository } from '../../repositories/news-repository.ts';
+import type { INewsSearchRepository } from '../../repositories/news-repository.ts';
 import type { NewsOutputLean, NewsSchemaType } from '../../schemas/news-schema.ts';
 import type { EditoriaType } from '../../types/editoria-type.ts';
 
-export class NewsSearchService {
+export interface INewsSearchService {
+    searchOffsetBased(params: { section?: EditoriaType; title?: string; subHeadLine?: string; numPage: number; numLimitItemsPerPage: number }): Promise<any>;
+}
+
+export class NewsSearchService implements INewsSearchService {
+
+    private newsRepository: INewsSearchRepository;
+
+    constructor(newsRepository: INewsSearchRepository) {
+        this.newsRepository = newsRepository;
+    }
 
     public async searchOffsetBased({ section, title, subHeadLine, numPage, numLimitItemsPerPage }: 
         { section?: EditoriaType; title?: string; subHeadLine?: string; numPage: number; numLimitItemsPerPage: number }): Promise<any> {
@@ -25,7 +35,7 @@ export class NewsSearchService {
         // Calcula o número de itens a pular com base na página atual e no limite por página
         const skipPage = (numPage - 1) * numLimitItemsPerPage;
 
-        const [newsPaginated, totalRecords] = await newsRepository.searchOffsetBased({
+        const [newsPaginated, totalRecords] = await this.newsRepository.searchOffsetBased({
             filters,
             skipPage,
             numLimitItemsPerPage

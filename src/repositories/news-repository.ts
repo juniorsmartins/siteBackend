@@ -18,6 +18,10 @@ export interface INewsCreateRepository {
     create(newsInput: NewsInputData): Promise<NewsOutputLean>;
 }
 
+export interface INewsSearchRepository {
+    searchOffsetBased(params: { filters: QueryFilter<NewsSchemaType>; skipPage: number; numLimitItemsPerPage: number }): Promise<[NewsOutputLean[], number]>;
+}
+
 export const newsRepository = {
 
     // ---------------------------------------------------------------------
