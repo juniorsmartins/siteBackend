@@ -5,6 +5,7 @@ import { NewsReadController } from "../controllers/news/news-read-controller.ts"
 import { NewsDeleteService } from "../services/news/news-delete-service.ts";
 import { NewsDeleteController } from "../controllers/news/news-delete-controller.ts";
 import { NewsCreateController } from "../controllers/news/news-create-controller.ts";
+import { NewsUpdateService } from "../services/news/news-update-service.ts";
 import { NewsUpdateController } from "../controllers/news/news-update-controller.ts";
 import { validateSchemaMiddleware } from "../middlewares/validate-schema-middleware.ts";
 import { newsSchemaUpdateValidation, newsSchemaCreateValidation, searchQueryValidation } from "../validation/news-schema-validation.ts";
@@ -18,13 +19,15 @@ const newsReadController = new NewsReadController(newsReadService);
 const newsDeleteService = new NewsDeleteService(newsRepository);
 const newsDeleteController = new NewsDeleteController(newsDeleteService);
 
-const newsUpdateController = new NewsUpdateController();
+const newsUpdateService = new NewsUpdateService(newsRepository);
+const newsUpdateController = new NewsUpdateController(newsUpdateService);
+
 const newsCreateController = new NewsCreateController();
 const newsSearchController = new NewsSearchController();
 
 newsRouter.get("/:id", newsReadController.findById.bind(newsReadController));
 newsRouter.delete("/:id", newsDeleteController.deleteById.bind(newsDeleteController));
-newsRouter.put("/:id", validateSchemaMiddleware(newsSchemaUpdateValidation), newsUpdateController.updateById);
+newsRouter.put("/:id", validateSchemaMiddleware(newsSchemaUpdateValidation), newsUpdateController.updateById.bind(newsUpdateController));
 newsRouter.post("/", validateSchemaMiddleware(newsSchemaCreateValidation), newsCreateController.create);
 newsRouter.get("/", validateSchemaMiddleware(searchQueryValidation, "query"), newsSearchController.searchOffsetBased);
 

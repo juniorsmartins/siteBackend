@@ -10,6 +10,10 @@ export interface INewsReadRepository {
     findById(id: Types.ObjectId): Promise<NewsOutputLean | null>;
 }
 
+export interface INewsUpdateRepository {
+    updateById(id: Types.ObjectId, newsInput: Partial<NewsInputData>): Promise<NewsOutputLean | null>;
+}
+
 export const newsRepository = {
 
     // ---------------------------------------------------------------------
