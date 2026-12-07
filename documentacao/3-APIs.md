@@ -247,15 +247,25 @@ Regra nº 12b: NÃO confie nas configurações padrão do seu idioma/plataforma.
 Muitas plataformas de desenvolvimento não geram formatos ISO8601 por padrão. Pior ainda, o formato padrão geralmente varia dependendo da localidade e/ou fuso horário da máquina! Sempre que você formatar um valor de data/hora em sua API, verifique a saída. Sempre há uma maneira de gerar ISO8601 (dica: o Javascript tem Date.toISOString()).
 
 
+## Documentação
+
+A Especificação OpenAPI ou OAS, anteriormente conhecida como Swagger, é a ferramenta mais popular para documentar APIs que utilizam HTTP. A OAS utiliza formatos legíveis por humanos, como [YAML](https://yaml.org/) ou [JSON](https://www.json.org/json-en.html), para definir um documento textual que contém a especificação da API.
+
+O documento OAS pode ser transformado em uma interface interativa com o uso de ferramentas como [ReDoc](https://redocly.com/), [Postman](https://www.postman.com/) e [Swagger UI](https://swagger.io/open-source/swagger-ui/). 
+
+Embora a OAS seja uma opção muito utilizada para descrever APIs síncronas, ela apresenta suporte limitado para APIs assíncronas. Se suas APIs operam de forma assíncrona, considere utilizar o [AsyncAPI](https://www.asyncapi.com/en).
+
+
 ## Referências
 
-1. [Guia de design de APIs do Google](https://google.aip.dev/1); 
-2. [Guia de projeto da API do Google](https://docs.cloud.google.com/apis/design?hl=pt-br);
-3. [Diretrizes de design de APIs Rest da Microsoft](https://learn.microsoft.com/pt-br/azure/architecture/best-practices/api-design);
-4. [Rest API tutorial](https://restapitutorial.com/);
-5. [Restful API tutorial](https://restfulapi.net/);
-6. [Modelo de Maturidade de Richardson - RMM](https://martinfowler.com/articles/richardsonMaturityModel.html);
-7. [Especificação Siren - Hateoas](https://github.com/kevinswiber/siren);
-8. [Livro1: Dominando Estilos de APIs](https://m.media-amazon.com/images/I/71+n66Bbt3L.jpg);
+1. [Livro1: Dominando Estilos de APIs](https://m.media-amazon.com/images/I/71+n66Bbt3L.jpg);
+2. [Guia de design de APIs do Google](https://google.aip.dev/1); 
+3. [Guia de projeto da API do Google](https://docs.cloud.google.com/apis/design?hl=pt-br);
+4. [Diretrizes de design de APIs Rest da Microsoft](https://learn.microsoft.com/pt-br/azure/architecture/best-practices/api-design);
+5. [Rest API tutorial](https://restapitutorial.com/);
+6. [Restful API tutorial](https://restfulapi.net/);
+7. [Modelo de Maturidade de Richardson - RMM](https://martinfowler.com/articles/richardsonMaturityModel.html);
+8. [Especificação Siren - Hateoas](https://github.com/kevinswiber/siren);
+9. [Documentação - OpenAPI Specification](https://swagger.io/specification/).
 
 
