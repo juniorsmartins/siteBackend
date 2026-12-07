@@ -247,50 +247,25 @@ Regra nº 12b: NÃO confie nas configurações padrão do seu idioma/plataforma.
 Muitas plataformas de desenvolvimento não geram formatos ISO8601 por padrão. Pior ainda, o formato padrão geralmente varia dependendo da localidade e/ou fuso horário da máquina! Sempre que você formatar um valor de data/hora em sua API, verifique a saída. Sempre há uma maneira de gerar ISO8601 (dica: o Javascript tem Date.toISOString()).
 
 
-## Segurança em APIs
+## Documentação
 
-Os principais riscos de segurança listados pela OWASP podem ser agrupados em três categorias: autenticação e autorização, gerenciamento de inventário e gerenciamento de recursos. 
+A Especificação OpenAPI ou OAS, anteriormente conhecida como Swagger, é a ferramenta mais popular para documentar APIs que utilizam HTTP. A OAS utiliza formatos legíveis por humanos, como [YAML](https://yaml.org/) ou [JSON](https://www.json.org/json-en.html), para definir um documento textual que contém a especificação da API.
 
-1. **Criptografia, autenticação e autorização**: a criptografia é o meio mais comum de proteger o tráfego de uma API. Trata-se do processo de converter os dados de seu formato original, texto simples, em um texto cifrado, por meio de algoritmo e chave de criptografia. O texto cifrado não pode ser lido sem a chave de descriptografia. A criptografia do tráfego de APIs normalmente utiliza TLS, que também permite ao cliente autenticar o servidor por meio de um certificado digital emitido por uma autoridade certificadora. Em alguns casos, utiliza-se a autenticação mútua TLS (mTLS), em que cliente e servidor se autenticam mutuamente. Por fim, o TLS assegura a integridade dos dados ao verificar se não foram alterados durante a transmissão. Essa tarefa é feita com o uso de códigos de autenticação de mensagens (Message Authentication Codes - MACs). A autenticação verifica a identidade da entidade e a autorização verifica se essa entidade possui permissão de acesso aos recursos solicitados. (livro1: pág 87)
+O documento OAS pode ser transformado em uma interface interativa com o uso de ferramentas como [ReDoc](https://redocly.com/), [Postman](https://www.postman.com/) e [Swagger UI](https://swagger.io/open-source/swagger-ui/). 
 
-2. **Use HTTPS**: o HTTPS aparece no URL quando um site é protegido por um certificado [SSL/TLS](https://www.digicert.com/what-is-an-ssl-certificate). O Secure Sockets Layer (SSL) é uma tecnologia de segurança padrão para estabelecer uma conexão criptografada entre um servidor e um cliente — normalmente um servidor web (site) e um navegador, ou um servidor de e-mail e um cliente de e-mail (por exemplo, o Outlook). É mais conhecido do que o Transport Layer Security (TLS), a tecnologia sucessora do SSL. O TLS é uma versão atualizada e mais segura do SSL. 
-
-3. **Menor privilégio**: uma entidade deve ter apenas o conjunto de permissões necessárias para executar as ações para as quais está autorizada e nada mais. Permissões podem ser adicionadas conforme necessário e devem ser revogadas quando não forem mais utilizadas. [Mais informações](https://en.wikipedia.org/wiki/Principle_of_least_privilege) 
-
-4. **Negar por padrão**: o nivel de acesso padrão de um usuário a qualquer recurso do sistema deve ser "negado", a menos que tenha recebido uma "permissão" explícita. 
-
-5. **Hash de senha**: senhas devem sempre ser criptografadas para proteger o sistema (bcrypt, argon2).
-
-6. **OAuth**: delegue acesso sem compartilhar senha, com tokens de expiração curta.
-
-7. **API sem estado (stateless)**: evita ataque de 'session fixation' por não ter armazenado tabelas de sessões. Porém, a segurança depende de como você guarda e revoga os tokens.
-
-8. **Métodos seguros**: GET, HEAD e OPTIONS. São seguros por não modificar recursos no servidor. Mantenha assim. 
-
-9. **Não divulgue informações em URLs**: nomes de usuário, senhas, tokens de sessão e chaves de API não devem aparecer na URL, pois podem ser capturados nos logs do servidor web e históricos. Ex: https://api.domain.com/user-management/users/{id}/someAction?apiKey=abcd123456789. Prefira usar cabeçalhos.
-
-10. **Adicione carimbo de data/hora à solicitação**: juntamente com outros parâmetros de solicitação, você pode adicionar um carimbo de data/hora da solicitação como um cabeçalho HTTP personalizado em solicitações de API. O servidor comparará o carimbo de data/hora atual com o carimbo de data/hora da solicitação e só aceitará a solicitação se tiver ocorrido após um período razoável (30 segundos, por exemplo). Isso impedirá ataques de repetição (Replay attack) que não alterem esse registro de data e hora. 
-
-11. **Segredos fora do código e do repositório**: coloque segredos no arquivo .env e avise o .gitignore. 
-
-12. **Rate limiting**: limite as requisições por cliente para barrar força bruta e abuso.
-
-13. **Responda só o necessário**; não responda requisições com o documento inteiro do banco. E não mostre o stack trace nos erros e nas mensagens genéricas.
-
-14. **Sanitização e Validação**: a sanitização garante que os dados estejam em um formato seguro para processamento. Significa remover entradas indesejadas, como caracteres inesperados, ou eliminar espaços em branco no início e no fim da string de entrada. Já a validação buscar garantir que a entrada respeite as restrições e políticas definidas. Por exemplo: espera-se que os dados validados estejam dentro de um intervalo aceitável e que strings sigam o formato correto, como um CEP válido. 
-
-15. **Mitigação de Scraping**: o scraping de dados permite que um programa extraia dados de outro programa. A forma mais comum de scraping é o web scraping, que extrai dados de sites. Outras variações envolvem a extração de dados de APIs, aplicativos de desktop ou bancos de dados. Para proteger seu site dos web crawlers mais conhecidos e "bem-comportados", você pode disponibilizar o arquivo robots.txt na raiz do servidor da API. Vale observar que o robots.txt é um padrão voluntário e nem todos os bots o respeitam. Outro padrão utilizado para proteger endpoins públicos de API consiste em evitar o uso de sequências previsíveis para identificadores de recursos. Se estes foram números inteiros, como o 1 em /api/v1/books/1, scrapers podem capturar todos os recursos apenas incrementando o identificador. Se, em vez de números inteiros, utilizarmos identificadores UUIDv4 no formato, os demais scrapers levariam muito tempo para tentar advinhar. (livro1: pág 89) 
+Embora a OAS seja uma opção muito utilizada para descrever APIs síncronas, ela apresenta suporte limitado para APIs assíncronas. Se suas APIs operam de forma assíncrona, considere utilizar o [AsyncAPI](https://www.asyncapi.com/en).
 
 
 ## Referências
 
-1. [Guia de design de APIs do Google](https://google.aip.dev/1); 
-2. [Guia de projeto da API do Google](https://docs.cloud.google.com/apis/design?hl=pt-br);
-3. [Diretrizes de design de APIs Rest da Microsoft](https://learn.microsoft.com/pt-br/azure/architecture/best-practices/api-design);
-4. [Rest API tutorial](https://restapitutorial.com/);
-5. [Restful API tutorial](https://restfulapi.net/);
-6. [Modelo de Maturidade de Richardson - RMM](https://martinfowler.com/articles/richardsonMaturityModel.html);
-7. [Especificação Siren - Hateoas](https://github.com/kevinswiber/siren);
-8. [Livro1: Dominando Estilos de APIs](https://m.media-amazon.com/images/I/71+n66Bbt3L.jpg);
+1. [Livro1: Dominando Estilos de APIs](https://m.media-amazon.com/images/I/71+n66Bbt3L.jpg);
+2. [Guia de design de APIs do Google](https://google.aip.dev/1); 
+3. [Guia de projeto da API do Google](https://docs.cloud.google.com/apis/design?hl=pt-br);
+4. [Diretrizes de design de APIs Rest da Microsoft](https://learn.microsoft.com/pt-br/azure/architecture/best-practices/api-design);
+5. [Rest API tutorial](https://restapitutorial.com/);
+6. [Restful API tutorial](https://restfulapi.net/);
+7. [Modelo de Maturidade de Richardson - RMM](https://martinfowler.com/articles/richardsonMaturityModel.html);
+8. [Especificação Siren - Hateoas](https://github.com/kevinswiber/siren);
+9. [Documentação - OpenAPI Specification](https://swagger.io/specification/).
 
 

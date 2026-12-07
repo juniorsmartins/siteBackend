@@ -2,6 +2,7 @@
 
 **Descrição**:
 
+MCPs, modelos locais de IA, treinamento com Tensorflow.js, RAG, Transformers.js
 
 ## Conceitos
 
@@ -15,25 +16,33 @@
 
 **Tokenização**: 
 
-**Embeddings**: capturam similaridade e relacionamento. Embeddings representam palavras como vetores, e a posição desses vetores é moldada pelo contexto semântico: palavras que aparecem em contextos parecidos, ficam próximas. Os Embeddings colocam palavras/tokens no espaço numérico com semântica. 
+**Embeddings**: é transformar um texto em um vetor numérico (um array de floats). Embeddings representam palavras como vetores, e a posição desses vetores é moldada pelo contexto semântico: palavras que aparecem em contextos parecidos, ficam próximas. Os Embeddings capturam similaridade e relacionamento, assim textos com significados parecidos ficam próximos. Os Embeddings colocam palavras/tokens no espaço numérico com semântica. 
 
 **Transformer**: processa contexto. É o cérebro do LLM. Transformer pega os vetores e cria versões contextualizadas.
 
 **Temperature**: controla o grau de aleatoriedade na seleção de tokens. Temperaturas mais altas podem levar a resultados mais aleatórios e temperaturas mais baixas para resultados mais determinísticos (método Greedy - escolhe sempre o token mais provável). O temperature ajusta o grau de aleatoriedade (não pode ser confundido com criatividade humana) ou variação estatística.
 
-**TopK**: limita a quantidade de resultados.
+**Top-K**: limita a quantidade de resultados.
 
-**TopP**: 
+**Top-P**: 
 
 **Sampling**: 
-
-**Tensorflow.js**: é uma biblioteca JavaScript para treinamento e implantação de modelos de aprendizado de máquina no navegador da Web e no Node.js.
 
 **MCP**: O Model Context Protocol (MCP) é um padrão aberto que permite aos desenvolvedores criar conexões bidirecionais seguras entre suas fontes de dados e ferramentas de IA. A arquitetura é simples: os desenvolvedores podem expor seus dados por meio de servidores MCP ou criar aplicativos de IA (clientes MCP) que se conectam a esses servidores.
 
 **MCP Playwright**: o Playwright Test é um framework de testes de ponta a ponta para aplicações web modernas. Permite a automação web para testes, criação de scripts e agentes de IA. E pode ser usado para navegar e fazer tarefas em sites (ex: preencher formulários, encontrar informações e etc). 
 
 **MCP Context7**: o Context7 traz documentação e exemplos de código atualizados e específicos da versão diretamente para o seu agente de codificação de IA. Isso significa que você não terá mais código desatualizado ou APIs confusas.
+
+**Open Router**: o OpenRouter oferece acesso a centenas de modelos de IA por meio de um único endpoint de API. Ele lida automaticamente com alternativas e escolhe a opção mais econômica para cada solicitação.
+
+**RAG (Retrieval-Augmented Generation)**: é uma técnica de Inteligência Artificial que combina a busca de informações em fontes de dados externas com o poder de geração de texto de modelos de linguagem (LLMs). Em vez de depender apenas do conhecimento prévio no qual o modelo foi treinado, o RAG primeiro busca dados relevantes ou atualizados (em documentos, bancos de dados ou na web) e os fornece como contexto para a IA gerar uma resposta mais precisa, correta e fundamentada.
+
+**Fine-tuning**: é quando você pega um modelo já treinado e faz um treinamento adicional nele, usando exemplos do seu domínio, para ajustar os pesos do modelo. 
+
+**Tensorflow.js**: é uma biblioteca JavaScript para treinamento e implantação de modelos de aprendizado de máquina no navegador da Web e no Node.js.
+
+**Transformers.js**: foi projetado para ser funcionalmente equivalente à biblioteca Transformers do Hugging Face em Python, o que significa que você pode executar os mesmos modelos pré-treinados usando uma API muito semelhante. Esses modelos suportam tarefas comuns em diferentes modalidades.
 
 
 ## Projeto
@@ -270,5 +279,15 @@ Você é um engenheiro de software fullstack sênior. Além disso, você é um m
 1. [Introdução ao Protocolo de Contexto do Modelo - MCP](https://www.anthropic.com/news/model-context-protocol);
 2. [Construa um servidor MCP](https://modelcontextprotocol.io/docs/2026-07-28/develop/build-server);
 3. [Playwright](https://playwright.dev/docs/intro);
-4. []();
-5. []();
+4. [Context7](https://context7.com/);
+5. [Hugging Face](https://huggingface.co/);
+6. [Ollama](https://ollama.com/);
+7. [Machine Learning Compilation](https://mlc.ai/);
+8. [Open Router](https://openrouter.ai/);
+9. [Tensorflow.js](https://www.tensorflow.org/js?hl=pt-br);
+10. [Transformers.js](https://huggingface.co/docs/transformers.js/index);
+11. []();
+12. []();
+13. []();
+14. []();
+15. []().
