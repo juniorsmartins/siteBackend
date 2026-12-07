@@ -2,6 +2,7 @@
 
 **Descrição**:
 
+MCPs, modelos locais de IA, treinamento com Tensorflow.js
 
 ## Conceitos
 
@@ -34,6 +35,8 @@
 **MCP Playwright**: o Playwright Test é um framework de testes de ponta a ponta para aplicações web modernas. Permite a automação web para testes, criação de scripts e agentes de IA. E pode ser usado para navegar e fazer tarefas em sites (ex: preencher formulários, encontrar informações e etc). 
 
 **MCP Context7**: o Context7 traz documentação e exemplos de código atualizados e específicos da versão diretamente para o seu agente de codificação de IA. Isso significa que você não terá mais código desatualizado ou APIs confusas.
+
+**Open Router**: o OpenRouter oferece acesso a centenas de modelos de IA por meio de um único endpoint de API. Ele lida automaticamente com alternativas e escolhe a opção mais econômica para cada solicitação.
 
 
 ## Projeto
@@ -270,5 +273,10 @@ Você é um engenheiro de software fullstack sênior. Além disso, você é um m
 1. [Introdução ao Protocolo de Contexto do Modelo - MCP](https://www.anthropic.com/news/model-context-protocol);
 2. [Construa um servidor MCP](https://modelcontextprotocol.io/docs/2026-07-28/develop/build-server);
 3. [Playwright](https://playwright.dev/docs/intro);
-4. []();
-5. []();
+4. [Context7](https://context7.com/);
+5. [Hugging Face](https://huggingface.co/);
+6. [Ollama](https://ollama.com/);
+7. [Machine Learning Compilation](https://mlc.ai/);
+8. [Open Router](https://openrouter.ai/);
+9. []();
+10. []().
