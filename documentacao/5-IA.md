@@ -82,7 +82,6 @@
 # 
 ```
 
-
 ### Comandos úteis
 
 ```bash
@@ -175,7 +174,7 @@ webServer: {
 ```
 
 
-### Prompts 
+## Prompts 
 
 **Recomendação da Anthropic do que ter no prompt**: 
 
