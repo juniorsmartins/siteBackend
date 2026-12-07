@@ -43,3 +43,16 @@ Os principais riscos de segurança listados pela OWASP podem ser agrupados em tr
 1. [Rest API tutorial](https://restapitutorial.com/);
 2. [Restful API tutorial](https://restfulapi.net/);
 3. [Livro1: Dominando Estilos de APIs](https://m.media-amazon.com/images/I/71+n66Bbt3L.jpg);
+4. [RFC do Json Web Token - JWT](https://datatracker.ietf.org/doc/html/rfc7519);
+5. [Json Web Token - JWT](https://www.jwt.io/);
+6. [HMAC](https://en.wikipedia.org/wiki/HMAC);
+7. [RSA](https://en.wikipedia.org/wiki/RSA_cryptosystem);
+8. [ECDSA](https://en.wikipedia.org/wiki/Elliptic_Curve_Digital_Signature_Algorithm);
+9. [RFC do OAuth 2.0](https://datatracker.ietf.org/doc/html/rfc6749);
+10. [OAuth 2.0](https://oauth.net/2/);
+11. [RFC do OAuth 2.1](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1);
+12. [OAuth 2.1](https://oauth.net/2.1/);
+13. [OpenID Connect - OIDC](https://openid.net/developers/how-connect-works/);
+14. [Certificado TLS gratuito](https://letsencrypt.org/);
+15. []();
+16. []();
