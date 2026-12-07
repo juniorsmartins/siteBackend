@@ -2,49 +2,71 @@
 
 **Descrição**:
 
-MCPs, modelos locais de IA, treinamento com Tensorflow.js, RAG, Transformers.js, LongChain.js
 
 ## Conceitos
 
-**LLMs (Large Language Model)**:
+### 1. Arquitetura e Modelos de Linguagem
 
-**GPT (Generative Pre-Trained Transformer)**:
++ LLMs (Large Language Model): Modelos de inteligência artificial baseados em redes neurais profundas, treinados com enormes volumes de texto para compreender, processar, resumir e gerar linguagem natural de forma contextualizada.
 
-    **Generative (gerador)**: gera texto token por token.
-    **Pre-trained (pré-treinado)**: treinado com quantidade enorme de texto para aprender padrões da linguagem. 
-    **Transformer**: é a arquitetura famosa por conseguir prestar atenção em partes importantes do texto (attention).
++ GPT (Generative Pre-Trained Transformer):
+  - Generative (gerador): Gera texto de forma autorregressiva, isto é, token por token.
+  - Pre-trained (pré-treinado): Treinado previamente em uma quantidade massiva de dados textuais para aprender os padrões e estruturas da linguagem.
+  - Transformer: A arquitetura subjacente que permite ao modelo focar em partes relevantes do texto através do mecanismo de atenção (attention).
 
-**Tokenização**: 
++ Transformer: Processa o contexto. É o "cérebro" das LLMs modernas; pega nos vetores de representação e constrói versões contextualizadas deles.
 
-**Embeddings**: é transformar um texto em um vetor numérico (um array de floats). Embeddings representam palavras como vetores, e a posição desses vetores é moldada pelo contexto semântico: palavras que aparecem em contextos parecidos, ficam próximas. Os Embeddings capturam similaridade e relacionamento, assim textos com significados parecidos ficam próximos. Os Embeddings colocam palavras/tokens no espaço numérico com semântica. 
++ Self-attention (Autoatenção): Mecanismo central do Transformer responsável por calcular a relevância e a relação entre diferentes palavras/tokens dentro da própria sequência de texto (ex.: resolver a qual entidade um pronome como "ela" se refere com base no contexto antecedente).
 
-**Transformer**: processa contexto. É o cérebro do LLM. Transformer pega os vetores e cria versões contextualizadas.
+### 2. Processamento de Texto e Representação Vetorial
 
-**Temperature**: controla o grau de aleatoriedade na seleção de tokens. Temperaturas mais altas podem levar a resultados mais aleatórios e temperaturas mais baixas para resultados mais determinísticos (método Greedy - escolhe sempre o token mais provável). O temperature ajusta o grau de aleatoriedade (não pode ser confundido com criatividade humana) ou variação estatística.
++ Tokenização: Processo de divisão do texto de entrada em unidades menores chamadas tokens (que podem ser palavras inteiras, subpalavras, caracteres ou pontuações), convertendo a linguagem humana em códigos numéricos legíveis pelo modelo.
 
-**Top-K**: limita a quantidade de resultados.
++ Embeddings: Transformação de textos ou tokens em vetores numéricos de ponto flutuante (arrays de floats). Os embeddings mapeiam os tokens num espaço multidimensional onde a posição reflete a semântica: palavras com significados ou contextos semelhantes ficam próximas umas das outras.
 
-**Top-P**: 
++ One-hot encoding: Técnica de pré-processamento usada em Aprendizado de Máquina para converter variáveis categóricas discretas (ex.: cores como "azul", "vermelho", "verde") em vetores binários numéricos contendo apenas 0s e 1s (ex.: [1, 0, 0]), permitindo o processamento matemático dessas categorias.
 
-**Sampling**: 
+### 3. Geração e Parâmetros de Decodificação (Decoding)
 
-**MCP**: O Model Context Protocol (MCP) é um padrão aberto que permite aos desenvolvedores criar conexões bidirecionais seguras entre suas fontes de dados e ferramentas de IA. A arquitetura é simples: os desenvolvedores podem expor seus dados por meio de servidores MCP ou criar aplicativos de IA (clientes MCP) que se conectam a esses servidores.
++ Sampling (Amostragem): Processo pelo qual o modelo seleciona o próximo token a partir da distribuição de probabilidades gerada na camada de saída. Em vez de escolher sempre o token com maior probabilidade, a amostragem introduz técnicas para selecionar opções dentro da distribuição.
 
-**MCP Playwright**: o Playwright Test é um framework de testes de ponta a ponta para aplicações web modernas. Permite a automação web para testes, criação de scripts e agentes de IA. E pode ser usado para navegar e fazer tarefas em sites (ex: preencher formulários, encontrar informações e etc). 
++ Top-K: Técnica de filtragem na amostragem que restringe a escolha do próximo token apenas aos K tokens mais prováveis, descartando todas as outras opções menos prováveis.
 
-**MCP Context7**: o Context7 traz documentação e exemplos de código atualizados e específicos da versão diretamente para o seu agente de codificação de IA. Isso significa que você não terá mais código desatualizado ou APIs confusas.
++ Top-P (Nucleus Sampling): Técnica de filtragem que seleciona o menor conjunto de tokens cuja probabilidade acumulada atinja um limite P determinado (ex.: 0.9 ou 90%). Diferente do Top-K, o número de tokens considerados varia dinamicamente de acordo com a certeza do modelo.
 
-**Open Router**: o OpenRouter oferece acesso a centenas de modelos de IA por meio de um único endpoint de API. Ele lida automaticamente com alternativas e escolhe a opção mais econômica para cada solicitação.
++ Temperature: Parâmetro que ajusta o grau de variação estatística/aleatoriedade na seleção dos tokens. Valores mais baixos tornam as respostas mais determinísticas (como no método Greedy), enquanto valores mais altos aumentam a diversidade das escolhas.
 
-**RAG (Retrieval-Augmented Generation)**: é uma técnica de Inteligência Artificial que combina a busca de informações em fontes de dados externas com o poder de geração de texto de modelos de linguagem (LLMs). Em vez de depender apenas do conhecimento prévio no qual o modelo foi treinado, o RAG primeiro busca dados relevantes ou atualizados (em documentos, bancos de dados ou na web) e os fornece como contexto para a IA gerar uma resposta mais precisa, correta e fundamentada.
+### 4. Redes Neurais e Aprendizado de Máquina
 
-**Fine-tuning**: é quando você pega um modelo já treinado e faz um treinamento adicional nele, usando exemplos do seu domínio, para ajustar os pesos do modelo. 
++ Camada Oculta (Hidden Layer): Camada intermediária de uma rede neuronal situada entre a entrada (input) e a saída (output). Realiza transformações matemáticas (combinações ponderadas de pesos e vícios com funções de ativação) para extrair padrões e representações complexas dos dados antes da decisão final.
 
-**Tensorflow.js**: é uma biblioteca JavaScript para treinamento e implantação de modelos de aprendizado de máquina no navegador da Web e no Node.js.
++ Fine-tuning: Processo de ajuste de um modelo pré-treinado através de um treinamento adicional em um conjunto de dados específico de um domínio, alterando ligeiramente os seus pesos internos para especializá-lo em tarefas específicas.
 
-**Transformers.js**: foi projetado para ser funcionalmente equivalente à biblioteca Transformers do Hugging Face em Python, o que significa que você pode executar os mesmos modelos pré-treinados usando uma API muito semelhante. Esses modelos suportam tarefas comuns em diferentes modalidades.
++ Algoritmos Genéticos: Algoritmos de otimização inspirados na evolução natural que funcionam em ciclo iterativo:
+  - Seleção: Escolha dos melhores indivíduos com base numa função de aptidão (fitness).
+  - Cruzamento (Crossover): Combinação de características dos pais para gerar descendentes.
+  - Mutação: Alterações aleatórias para manter diversidade e evitar mínimos locais.
+  - Reavaliação: Medição da aptidão da nova geração para repetição do ciclo.
 
-**LangChain.js**: é a versão em JavaScript/TypeScript do framework LangChain. Trata-se de uma biblioteca open-source voltada para facilitar a construção de aplicações baseadas em Inteligência Artificial e Modelos de Linguagem (LLMs), permitindo integrar modelos (como os da OpenAI, Google, Anthropic), conectar fontes de dados externas (bancos vetoriais, documentos, APIs) e encadear ações complexas em ambientes web e Node.js.
+### 5. Bancos de Dados e Recuperação de Informação
+
++ RAG (Retrieval-Augmented Generation): Técnica de IA que combina a busca de dados em fontes externas (bancos vetoriais, documentos, web) com a capacidade de geração de texto de uma LLM, fornecendo esse contexto recuperado para gerar respostas mais precisas e atualizadas.
+
++ Neo4j (Grafo + Vetores): Banco de dados em grafo onde trechos de texto (chunks) são armazenados como nós (nodes) e os seus embeddings como propriedades dos nós. Suporta índices de busca vetorial (como k-NN ou distância de cosseno), permitindo combinar o contexto relacional do grafo com a busca semântica.
+
+### 6. Ecossistema, Frameworks e Protocolos
+
++ MCP (Model Context Protocol): Padrão aberto para conexões bidirecionais seguras entre fontes de dados/ferramentas e aplicações de IA através de uma arquitetura cliente-servidor.
+  - MCP Playwright: Integração do framework Playwright para automação e testes web, permitindo que agentes de IA naveguem, preencham formulários e interajam com sites.
+  - MCP Context7: Ferramenta que fornece documentação e exemplos de código atualizados e específicos por versão diretamente aos agentes de codificação.
+
++ OpenRouter: Serviço unificado que oferece acesso a centenas de LLMs por meio de uma única API, gerenciando fallbacks e otimizando custos por requisição.
+
++ TensorFlow.js: Biblioteca JavaScript para treinar e executar modelos de Aprendizado de Máquina no navegador web e em Node.js.
+
++ Transformers.js: Versão em JavaScript/TypeScript equivalente à biblioteca Transformers da Hugging Face, permitindo executar modelos pré-treinados diretamente no ecossistema JS.
+
++ LangChain.js: Framework em JS/TS para a construção de aplicações com LLMs, facilitando a integração de modelos, fontes de dados externas e o encadeamento de fluxos complexos.
 
 
 ## Projeto
@@ -267,8 +289,8 @@ Você é um engenheiro de software fullstack sênior. Além disso, você é um p
     <principles-and-best-practices>
       SOLID, Clean Code, Clean Architecture, KISS, YAGNI, SoC, DRY, TDD, DDD, 12 Factors e API REST.
     </principles-and-best-practices>
-  6. O frontend nunca pode acessar diretamente o banco de dados. 
-  7. Toda entrada do usuário deve ser sanitizada e validada.
+  6. O frontend não pode acessar diretamente o banco de dados. 
+  7. Toda entrada de dados deve ser sanitizada e validada.
 </constraints>
 
 <task>
@@ -276,10 +298,10 @@ Você é um engenheiro de software fullstack sênior. Além disso, você é um p
 </task>
 
 <response-format>
-  - Responda em português do Brasil (pt-br).
-  - Sempre informe em qual documentação foi encontrada a solução e, se for possível, mostre o link para essa documentação.
+  - Língua: português do Brasil (pt-br).
+  - Tom: educacional e amigável.
+  - Sempre informe links da documentação base para a solução. 
   - Sempre explique o código e acrescente comentários para facilitar a compreensão.
-  - Responda em tom objetivo e prestativo.
 </response-format>
 ```
 
