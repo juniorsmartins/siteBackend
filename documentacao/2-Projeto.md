@@ -20,6 +20,8 @@
 
 - **Mongoose**: biblioteca de ODM (Object Data Modeling) para interagir com o MongoDB.
 
+- **CORS (Cross-Origin Resource Sharing)**: biblioteca para liberar ou restringir a comunicação entre origens diferentes. Por padrão, navegadores bloqueiam requisições HTTP feitas por um front-end (ex: localhost:5173 ou meusite.com) para um back-end hospedado em um domínio ou porta diferente (ex: localhost:3000 ou api.meusite.com).
+
 
 ### Criar projeto
 
@@ -49,8 +51,12 @@ npm install mongoose
 npm install @tensorflow/tfjs-node
 npm install @tensorflow/tfjs-node@4.22
 
-# 
+# instala biblioteca para liberar ou restringir comunicação HTTP
 npm install cors
+
+# instala tipos typescript da biblioteca Cors
+npm install --save-dev @types/cors
+
 
 Obs: não esqueça de criar o .gitignore
 ```
