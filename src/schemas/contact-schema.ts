@@ -30,9 +30,9 @@ const contactSchema = new mongoose.Schema(
 );
 
 export type ContactSchemaType = InferSchemaType<typeof contactSchema>;
-export type ContactOutputLean = ContactSchemaType & { _id: Types.ObjectId };
 export type ContactInputData = Pick<ContactSchemaType, 'name' | 'email' | 'reason' | 'message'> & 
     Partial<Pick<ContactSchemaType, 'senderIpAddress'>>;
+export type ContactOutputLean = ContactSchemaType & { _id: Types.ObjectId };
 
 const Contact = mongoose.model("Contact", contactSchema);
 export { Contact };
