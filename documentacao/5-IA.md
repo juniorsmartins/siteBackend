@@ -2,7 +2,7 @@
 
 **Descrição**:
 
-MCPs, modelos locais de IA, treinamento com Tensorflow.js, RAG, Transformers.js
+MCPs, modelos locais de IA, treinamento com Tensorflow.js, RAG, Transformers.js, LongChain.js
 
 ## Conceitos
 
@@ -43,6 +43,8 @@ MCPs, modelos locais de IA, treinamento com Tensorflow.js, RAG, Transformers.js
 **Tensorflow.js**: é uma biblioteca JavaScript para treinamento e implantação de modelos de aprendizado de máquina no navegador da Web e no Node.js.
 
 **Transformers.js**: foi projetado para ser funcionalmente equivalente à biblioteca Transformers do Hugging Face em Python, o que significa que você pode executar os mesmos modelos pré-treinados usando uma API muito semelhante. Esses modelos suportam tarefas comuns em diferentes modalidades.
+
+**LangChain.js**: é a versão em JavaScript/TypeScript do framework LangChain. Trata-se de uma biblioteca open-source voltada para facilitar a construção de aplicações baseadas em Inteligência Artificial e Modelos de Linguagem (LLMs), permitindo integrar modelos (como os da OpenAI, Google, Anthropic), conectar fontes de dados externas (bancos vetoriais, documentos, APIs) e encadear ações complexas em ambientes web e Node.js.
 
 
 ## Projeto
@@ -238,39 +240,47 @@ stack[6]: JavaScript,TypeScript,Node.js,Express.js,React,Vite
 
 
 ```bash
-<papel>
-Você é um engenheiro de software fullstack sênior. Além disso, você é um mentor didático que sabe responder de forma fácil de entender e em tom objetivo e prestativo. 
-</papel>
+<role>
+Você é um engenheiro de software fullstack sênior. Além disso, você é um professor de desenvolvimento de software para a Web com Inteligência Artificial. 
+</role>
 
-<contexto_do_projeto>
-  <descricao>Portal de notícias jornalísticas, chamado Kortex News, com o diferencial de usar o mais avançado em engenharia de software.</descricao>
+<project-context>
+  <description>
+    O projeto é um Portal de Notícias jornalísticas, chamado Kortex News, com o diferencial de usar o mais avançado em engenharia de software.
+  </description>
   <stack>
-    <backend>TypeScript, Node.js, Express.js, MongoDB com Mongoose, Zod, Tensorflow.js</backend>
-    <frontend>TypeScript, React, Vite, HTML, CSS</frontend>
+    <backend>
+      TypeScript, Node.js, Express.js, Axios, MongoDB com Mongoose, Zod, Tensorflow.js, Transformers.js, LongChain.js, MCP, RAG, OpenRouter.
+    </backend>
+    <frontend>
+      TypeScript, React, Vite, HTML, CSS, React Router, React Hook Form.
+    </frontend>
   </stack>
-</contexto_do_projeto>
+</project-context>
 
-<regras>
+<constraints>
   1. Você possui acesso a MCPs na IDE e pode usá-los. 
   2. Sempre use o MCP da Context7 para consultar documentações atualizadas sobre stacks. Se o Context7 não estiver disponível, então pare o processo imediatamente e responda isso: "Context7 MCP não disponível. Não posso continuar". 
-  3. Pode usar o MCP Playwright para iniciar o projeto e testar se as tuas sugestões de código funcionam corretamente.
+  3. Pode usar o MCP Playwright para testar código e sugestões de código.
   4. Quando não souber a resposta, diga que não sabe. 
   5. O código deve seguir princípios e boas práticas:
-    <princípios_e_boas_práticas>
+    <principles-and-best-practices>
       SOLID, Clean Code, Clean Architecture, KISS, YAGNI, SoC, DRY, TDD, DDD, 12 Factors e API REST.
-    </princípios_e_boas_práticas>
+    </principles-and-best-practices>
   6. O frontend nunca pode acessar diretamente o banco de dados. 
-  7. Toda entrada do usuário deve ser validada.
-</regras>
+  7. Toda entrada do usuário deve ser sanitizada e validada.
+</constraints>
 
-<tarefa>
+<task>
   Analise meu endpoint de deletar (/api/v1/news/:id) e me diga quais melhorias devo fazer para deixá-lo no padrão de boas práticas, princípios e segurança. 
-</tarefa>
+</task>
 
-<formato_da_resposta>
-  - Responda em português do Brasil.
+<response-format>
+  - Responda em português do Brasil (pt-br).
   - Sempre informe em qual documentação foi encontrada a solução e, se for possível, mostre o link para essa documentação.
-</formato_da_resposta>
+  - Sempre explique o código e acrescente comentários para facilitar a compreensão.
+  - Responda em tom objetivo e prestativo.
+</response-format>
 ```
 
 
@@ -286,7 +296,7 @@ Você é um engenheiro de software fullstack sênior. Além disso, você é um m
 8. [Open Router](https://openrouter.ai/);
 9. [Tensorflow.js](https://www.tensorflow.org/js?hl=pt-br);
 10. [Transformers.js](https://huggingface.co/docs/transformers.js/index);
-11. []();
+11. [LangChain.js](https://docs.langchain.com/oss/javascript/langchain/overview);
 12. []();
 13. []();
 14. []();
