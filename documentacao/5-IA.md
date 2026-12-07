@@ -305,6 +305,17 @@ Você é um engenheiro de software fullstack sênior. Além disso, você é um p
 ```
 
 
+## Exemplos de empresas 'Wrappers' de IA
+
++ [Stack AI](https://www.stackai.com/): Criado para que as equipes de TI orquestrem, implementem, governem e dimensionem a IA em toda a empresa.
+
++ [Julius AI](https://julius.ai/): Laboratório de IA em estágio inicial, sediado em São Francisco, com a missão de construir as ferramentas de IA mais poderosas para profissionais do conhecimento.
+
++ [Otter AI](https://otter.ai/): transcreve todas as reuniões, transformando-as em conhecimento pesquisável que otimiza seu fluxo de trabalho.
+
++ [Jasper AI](https://www.jasper.ai/): Inteligência Artificial Aplicada ao Marketing Empresarial. Aumente a visibilidade da sua marca. Amplie o impacto da sua equipe. Mantenha cada ação alinhada à sua marca. Jasper combina especialistas alocados em campo, contexto, governança e agentes em um único sistema, para que cada mensagem que você coloque no mercado fortaleça sua marca, e não gere ruído.
+
+
 ## Referências
 
 1. [Introdução ao Protocolo de Contexto do Modelo - MCP](https://www.anthropic.com/news/model-context-protocol);
