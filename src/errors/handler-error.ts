@@ -3,23 +3,34 @@ import { AppError } from "./app-error.ts";
 import { ZodError, z } from "zod";
 import { MESSAGES_ERROR } from "./messages-error.ts";
 
-export function handlerError(error: unknown, request: Request, response: Response, next: NextFunction): Response {
+export function handlerError(
+    error: unknown, _request: Request, response: Response, next: NextFunction
+): Response | void {
+
+    // Se a resposta já começou, delega para o handler padrão do Express.
+    if (response.headersSent) {
+        return next(error);
+    }
 
     // Erros do Zod (validação)
     if (error instanceof ZodError) {
-        return response.status(400).json({ 
+        response.status(400).json({ 
             message: MESSAGES_ERROR.GENERAL.DATA_VALIDATION_ERRORS,
-            issues: z.treeifyError(error)
+            issues: z.treeifyError(error) // error.format()
         });
-    }
+        return 
+    };
 
     // Erros personalizados
     if (error instanceof AppError) {
-        return response.status(error.statusCode).json(error.message);
-    }
+        response.status(error.statusCode).json(error.message);
+        return 
+    };
 
     // Erros não tratados
-    console.log(error?.message);
     console.error(error);
-    return response.status(500).json({ HandlerError: MESSAGES_ERROR.GENERAL.INTERNAL_ERROR });
+    response.status(500).json({ 
+        HandlerError: MESSAGES_ERROR.GENERAL.INTERNAL_ERROR 
+    });
+    return 
 }

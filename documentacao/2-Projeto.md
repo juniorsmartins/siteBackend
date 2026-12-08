@@ -47,15 +47,18 @@ npm install -D @types/node@22
 
 # instala o Zod para Schema Validation
 npm install zod
+npm install zod@4.6.7
 
 # instala o Mongoose para camada de conexão com banco de dados MongoDB
 npm install mongoose 
 
-# instala biblioteca para liberar ou restringir comunicação HTTP
+# instala Cors (Cross-Origin Resource Sharing). Funcionalidade de segurança que permite que uma página web acesse recursos de outra origem. Libera ou restringe comunicação HTTP entre Servidor A (Frontend) e Servidor B (Backend) - cross-origin.
 npm install cors
+npm install cors@2.8.6
 
 # instala tipagem do Cors
 npm install -D @types/cors
+npm install -D @types/cors@2.8.19
 npm install --save-dev @types/cors
 
 # instala a biblioteca do TensorFlow (pode precisar ter dependência aprovada no allowScripts do package.json)
@@ -65,7 +68,6 @@ npm install @tensorflow/tfjs-node@4.22
 
 Obs: não esqueça de criar o .gitignore
 ```
-
 
 ### Comandos úteis
 
@@ -127,13 +129,17 @@ npx tsc --init
 
 # instala o Knex (é um SQL Query Builder - construtor de consultas SQL. Funciona como camada de abstração)
 npm install knex
+
+# instala tratamento de erros para funções async. Necessário apenas para versões 4 ou anteriores do Express. Já vem nativo no Express 5.
+npm install express-async-errors
+npm install express-async-errors@3.1.1
 ```
 
 
 ## Tratamento Global de Erros
 ```bash
 # tratador
-error-handler.ts
+handler-error.ts
 
 # invólucro de erros
 app-error.ts
