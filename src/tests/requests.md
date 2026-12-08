@@ -15,3 +15,4 @@ curl -X POST http://localhost:3333/api/v1/customers \
     "email": "mario@example.com",
     "password": "12"
   }'
+

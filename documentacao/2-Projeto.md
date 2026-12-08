@@ -61,6 +61,17 @@ npm install -D @types/cors
 npm install -D @types/cors@2.8.19
 npm install --save-dev @types/cors
 
+# instala uma biblioteca usada para criptografar senhas (gerar hashes seguros) antes de salvá-las no banco de dados e para comparar a senha digitada pelo usuário no login com a senha salva.
+npm install bcrypt
+npm install bcrypt@5.1.1
+npm install-scripts approve bcrypt
+npm install
+# ou 
+npm install-scripts approve bcrypt && npm install bcrypt
+# mais tipagem
+npm install -D @types/bcrypt
+npm install -D @types/bcrypt@5.0.2
+
 # instala a biblioteca do TensorFlow (pode precisar ter dependência aprovada no allowScripts do package.json)
 npm install @tensorflow/tfjs-node
 npm install @tensorflow/tfjs-node@4.22
