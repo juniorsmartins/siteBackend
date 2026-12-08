@@ -54,5 +54,21 @@ describe('Customer Integration Tests', () => {
             expect(response.body.issues.properties["password"].errors)
                 .toContain(MESSAGES_ERROR.CUSTOMER.FIELD_PASSWORD_MIN_CARACTERES(CUSTOMER_RULES.PASSWORD.MIN_LENGTH));
         });
+
+        it('Deve lançar erro 400 por email duplicado.', async () => {
+            const customerInput1 = customerFactory();
+            const customerInput2 = customerFactory();
+
+            await request(app)
+                .post('/api/v1/customers')
+                .send(customerInput1);
+
+            const response = await request(app)
+                .post('/api/v1/customers')
+                .send(customerInput2);
+
+            expect(response.status).toBe(400);
+            expect(response.body).toBe(MESSAGES_ERROR.CUSTOMER.FIELD_EMAIL_ALREADY_EXISTS);
+        });
     });
 });
