@@ -47,15 +47,18 @@ npm install -D @types/node@22
 
 # instala o Zod para Schema Validation
 npm install zod
+npm install zod@4.6.7
 
 # instala o Mongoose para camada de conexão com banco de dados MongoDB
 npm install mongoose 
 
-# instala biblioteca para liberar ou restringir comunicação HTTP
+# instala Cors (Cross-Origin Resource Sharing). Funcionalidade de segurança que permite que uma página web acesse recursos de outra origem. Libera ou restringe comunicação HTTP entre Servidor A (Frontend) e Servidor B (Backend) - cross-origin.
 npm install cors
+npm install cors@2.8.6
 
 # instala tipagem do Cors
 npm install -D @types/cors
+npm install -D @types/cors@2.8.19
 npm install --save-dev @types/cors
 
 # instala a biblioteca do TensorFlow (pode precisar ter dependência aprovada no allowScripts do package.json)
@@ -65,7 +68,6 @@ npm install @tensorflow/tfjs-node@4.22
 
 Obs: não esqueça de criar o .gitignore
 ```
-
 
 ### Comandos úteis
 
@@ -127,13 +129,30 @@ npx tsc --init
 
 # instala o Knex (é um SQL Query Builder - construtor de consultas SQL. Funciona como camada de abstração)
 npm install knex
+
+# instala tratamento de erros para funções async. Necessário apenas para versões 4 ou anteriores do Express. Já vem nativo no Express 5.
+npm install express-async-errors
+npm install express-async-errors@3.1.1
+
+# instala a CLI (ferramenta de linha de comando) do Prisma. Serve para criar migrações (prisma migrate), abrir o painel visual (prisma studio) e gerar os tipos com base no seu esquema (prisma generate). Fica em -D porque só é usada durante o desenvolvimento.
+npm install -D prisma
+npm install -D prisma@6.2.1
+
+# instala a biblioteca que você importa no código da aplicação (import { PrismaClient } from '@prisma/client') para fazer as consultas, inserções e atualizações no banco de dados. Fica nas dependências de produção porque o servidor precisa dela rodando em tempo de execução.
+npm install @prisma/client@6.2.1
+
+# esse comando inicializa o Prisma no seu projeto configurando-o para usar o banco de dados SQLite. Cria a pasta prisma/ com o arquivo schema.prisma dentro dela, pré-configurado com o provedor sqlite. Cria (ou atualiza) o arquivo .env na raiz do projeto com a variável de conexão para o arquivo local do SQLite (DATABASE_URL="file:./dev.db"). Dá para substituir o sqlite por postgresql, mysql, mongodb, sqlserver e outros. O Prisma ajusta automaticamente a DATABASE_URL no seu arquivo .env para a estrutura de conexão padrão do banco escolhido.
+npx prisma init --datasource-provider sqlite
+
+# comando para abrir a interface do banco de dados
+npx prisma studio
 ```
 
 
 ## Tratamento Global de Erros
 ```bash
 # tratador
-error-handler.ts
+handler-error.ts
 
 # invólucro de erros
 app-error.ts
