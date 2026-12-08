@@ -4,6 +4,8 @@ import { customerFactory } from './factories.ts';
 import request from 'supertest';
 import { app } from '../server.ts';
 import { customerRepository } from '../repositories/customer-repository.ts';
+import { MESSAGES_ERROR } from '../errors/messages-error.ts';
+import { CUSTOMER_RULES } from '../configs/customer-constants-config.ts';
 
 describe('Customer Integration Tests', () => {
 
@@ -32,6 +34,25 @@ describe('Customer Integration Tests', () => {
 
             const customerInDb = await customerRepository.findById(response.body._id);
             expect(customerInDb).not.toBeNull();
+        });
+
+        it('Deve lançar erro 400 por dados inválidos - Schema Validation.', async () => {
+            const customerInput = customerFactory({ 
+                name: 'N', email: 'invalid-email', password: '12' 
+            });
+
+            const response = await request(app)
+                .post('/api/v1/customers')
+                .send(customerInput);
+
+            expect(response.status).toBe(400);
+            expect(response.body.message).toBe(MESSAGES_ERROR.GENERAL.DATA_VALIDATION_ERRORS);
+            expect(response.body.issues.properties["name"].errors)
+                .toContain(MESSAGES_ERROR.CUSTOMER.FIELD_NAME_MIN_CARACTERES(CUSTOMER_RULES.NAME.MIN_LENGTH));
+            expect(response.body.issues.properties["email"].errors)
+                .toContain(MESSAGES_ERROR.CUSTOMER.FIELD_EMAIL_INVALID);
+            expect(response.body.issues.properties["password"].errors)
+                .toContain(MESSAGES_ERROR.CUSTOMER.FIELD_PASSWORD_MIN_CARACTERES(CUSTOMER_RULES.PASSWORD.MIN_LENGTH));
         });
     });
 });

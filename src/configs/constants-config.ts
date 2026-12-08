@@ -25,38 +25,38 @@ export const NEWS_RULES = Object.freeze({
         NUM_LIMIT_ITEMS_PER_PAGE_MAX: 50,
     },
     HAT: {
-        MIN: 2,
-        MAX: 20
+        MIN_LENGTH: 2,
+        MAX_LENGTH: 20
     },
     TITLE: {
-        MIN: 30,
-        MAX: 100
+        MIN_LENGTH: 30,
+        MAX_LENGTH: 100
     },
     SUBHEADLINE: {
-        MIN: 100,
-        MAX: 200
+        MIN_LENGTH: 100,
+        MAX_LENGTH: 200
     },
     CONTENT: {
-        MIN: 500,
-        MAX: 3000
+        MIN_LENGTH: 500,
+        MAX_LENGTH: 3000
     },
     AUTHOR: {
-        MIN: 2,
-        MAX: 50
+        MIN_LENGTH: 2,
+        MAX_LENGTH: 50
     },
     IMAGE_URL: {
-        MIN: 5
+        MIN_LENGTH: 5
     },
     IMAGE_CAPTION: {
-        MIN: 5,
-        MAX: 80
+        MIN_LENGTH: 5,
+        MAX_LENGTH: 80
     },
     LINK_ORIGINAL: {
-        MIN: 5
+        MIN_LENGTH: 5
     },
     SECTION: {
-        MIN: 2,
-        MAX: 20
+        MIN_LENGTH: 2,
+        MAX_LENGTH: 20
     }
 });
 

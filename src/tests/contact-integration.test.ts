@@ -5,6 +5,7 @@ import { app } from '../server.ts';
 import { contactRepository } from '../repositories/contact-repository.ts';
 import { CONTACT_REASONS, CONTACT_STATUSES, CONTACT_RULES } from '../configs/contact-constants-config.ts';
 import { contactFactory } from './factories.ts';
+import { MESSAGES_ERROR } from '../errors/messages-error.ts';
 
 describe('Contact Integration Tests', () => {
 
@@ -37,6 +38,25 @@ describe('Contact Integration Tests', () => {
 
             const contactInDb = await contactRepository.findById(response.body._id);
             expect(contactInDb).not.toBeNull();
+        });
+
+        it('Deve lançar erro 400 por dados inválidos.', async () => {
+            const contactInput = contactFactory({ 
+                name: 'B', email: 'invalid-email', message: 'M' 
+            });
+
+            const response = await request(app)
+                .post('/api/v1/contacts')
+                .send(contactInput);
+
+            expect(response.status).toBe(400);
+            expect(response.body.message).toBe(MESSAGES_ERROR.GENERAL.DATA_VALIDATION_ERRORS);
+            expect(response.body.issues.properties["name"].errors)
+                .toContain(MESSAGES_ERROR.CONTACT.FIELD_NAME_MIN_CARACTERES(CONTACT_RULES.NAME.MIN_LENGTH));
+            expect(response.body.issues.properties["email"].errors)
+                .toContain(MESSAGES_ERROR.CONTACT.FIELD_EMAIL_INVALID);
+            expect(response.body.issues.properties["message"].errors)
+                .toContain(MESSAGES_ERROR.CONTACT.FIELD_MESSAGE_MIN_CARACTERES(CONTACT_RULES.MESSAGE.MIN_LENGTH));
         });
     });
 });
