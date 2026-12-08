@@ -44,9 +44,11 @@ export const newsSchemaCreateValidation = z.object({
         .trim(),
 
     editoria: z.string()
-        .min(NEWS_RULES.SECTION.MIN_LENGTH, MESSAGES_ERROR.NEWS.FIELD_SECTION_MIN_CARACTERES(NEWS_RULES.SECTION.MIN_LENGTH))
-        .max(NEWS_RULES.SECTION.MAX_LENGTH, MESSAGES_ERROR.NEWS.FIELD_SECTION_MAX_CARACTERES(NEWS_RULES.SECTION.MAX_LENGTH))
         .trim()
+        .toLowerCase()
+        .pipe(z.enum(EDITORIAS, {
+            error: MESSAGES_ERROR.NEWS.FIELD_SECTION_INVALID(EDITORIAS)
+    }))
 });
 
 export const newsSchemaUpdateValidation = z.object({

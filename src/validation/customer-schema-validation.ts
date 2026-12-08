@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { CUSTOMER_RULES } from '../configs/customer-constants-config.ts';
 import { MESSAGES_ERROR } from '../errors/messages-error.ts';
 
-export const customerSchemaValidation = z.object({
+export const customerSchemaCreateValidation = z.object({
 
     name: z.string()
             .min(CUSTOMER_RULES.NAME.MIN_LENGTH, MESSAGES_ERROR.CUSTOMER.FIELD_NAME_MIN_CARACTERES(CUSTOMER_RULES.NAME.MIN_LENGTH))
@@ -10,7 +10,8 @@ export const customerSchemaValidation = z.object({
             .trim(),
 
         email: z.email(MESSAGES_ERROR.CUSTOMER.FIELD_EMAIL_INVALID)
-            .trim(),
+            .trim()
+            .toLowerCase(),
 
         password: z.string()
             .min(CUSTOMER_RULES.PASSWORD.MIN_LENGTH, MESSAGES_ERROR.CUSTOMER.FIELD_PASSWORD_MIN_CARACTERES(CUSTOMER_RULES.PASSWORD.MIN_LENGTH))

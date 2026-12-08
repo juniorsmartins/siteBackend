@@ -21,7 +21,8 @@ const customerSchema = new mongoose.Schema(
 );
 
 export type CustomerSchemaType = InferSchemaType<typeof customerSchema>;
-export type CustomerInputData = Pick<CustomerSchemaType, "name" | "email" | "password" | "roles">;
+export type CustomerInputData = Pick<CustomerSchemaType, "name" | "email" | "password">;
+export type CustomerData = Pick<CustomerSchemaType, "name" | "email" | "password" | "roles">;
 export type CustomerOutputLean = CustomerSchemaType & { _id: Types.ObjectId;};
 
 const Customer = mongoose.model("Customer", customerSchema);

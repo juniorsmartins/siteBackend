@@ -1,6 +1,8 @@
 import type { ICustomerCreateRepository } from "../../repositories/customer-repository";
 import type { CustomerInputData, CustomerOutputLean } from "../../schemas/customer-schema";
 import { CUSTOMER_ROLES } from "../../configs/customer-constants-config.ts";
+import { AppError } from "../../errors/app-error.ts";
+import { MESSAGES_ERROR } from "../../errors/messages-error.ts";
 
 export interface ICustomerCreateService {
     create(customerInput: CustomerInputData): Promise<CustomerOutputLean>;
@@ -21,7 +23,17 @@ export class CustomerCreateService implements ICustomerCreateService {
             roles: [CUSTOMER_ROLES.USER]
         };
 
+        await this.checkForDuplicateEmail(customerInput.email);
+
         const customerCreated = await this.customerCreateRepository.create(customerToCreate);
         return customerCreated;
     }
+
+    private async checkForDuplicateEmail(email: string): Promise<void> {
+        const exist = await this.customerCreateRepository.existByEmail({ email });
+        if (exist) {
+            throw new AppError(MESSAGES_ERROR.CUSTOMER.FIELD_EMAIL_ALREADY_EXISTS, 400);
+        }
+    }
 }
+
