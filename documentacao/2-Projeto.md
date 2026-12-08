@@ -133,6 +133,19 @@ npm install knex
 # instala tratamento de erros para funções async. Necessário apenas para versões 4 ou anteriores do Express. Já vem nativo no Express 5.
 npm install express-async-errors
 npm install express-async-errors@3.1.1
+
+# instala a CLI (ferramenta de linha de comando) do Prisma. Serve para criar migrações (prisma migrate), abrir o painel visual (prisma studio) e gerar os tipos com base no seu esquema (prisma generate). Fica em -D porque só é usada durante o desenvolvimento.
+npm install -D prisma
+npm install -D prisma@6.2.1
+
+# instala a biblioteca que você importa no código da aplicação (import { PrismaClient } from '@prisma/client') para fazer as consultas, inserções e atualizações no banco de dados. Fica nas dependências de produção porque o servidor precisa dela rodando em tempo de execução.
+npm install @prisma/client@6.2.1
+
+# esse comando inicializa o Prisma no seu projeto configurando-o para usar o banco de dados SQLite. Cria a pasta prisma/ com o arquivo schema.prisma dentro dela, pré-configurado com o provedor sqlite. Cria (ou atualiza) o arquivo .env na raiz do projeto com a variável de conexão para o arquivo local do SQLite (DATABASE_URL="file:./dev.db"). Dá para substituir o sqlite por postgresql, mysql, mongodb, sqlserver e outros. O Prisma ajusta automaticamente a DATABASE_URL no seu arquivo .env para a estrutura de conexão padrão do banco escolhido.
+npx prisma init --datasource-provider sqlite
+
+# comando para abrir a interface do banco de dados
+npx prisma studio
 ```
 
 

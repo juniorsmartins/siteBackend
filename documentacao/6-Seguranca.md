@@ -1,6 +1,6 @@
 # Segurança
 
-**Descrição**:
+**Descrição**: resumo de estudos sobre segurança em aplicações web.
 
 
 ## Segurança em APIs
@@ -27,7 +27,7 @@ Os principais riscos de segurança listados pela OWASP podem ser agrupados em tr
 
 10. **Adicione carimbo de data/hora à solicitação**: juntamente com outros parâmetros de solicitação, você pode adicionar um carimbo de data/hora da solicitação como um cabeçalho HTTP personalizado em solicitações de API. O servidor comparará o carimbo de data/hora atual com o carimbo de data/hora da solicitação e só aceitará a solicitação se tiver ocorrido após um período razoável (30 segundos, por exemplo). Isso impedirá ataques de repetição (Replay attack) que não alterem esse registro de data e hora. 
 
-11. **Segredos fora do código e do repositório**: coloque segredos no arquivo .env e avise o .gitignore. 
+11. **Segredos fora do código e do repositório**: coloque segredos em variáveis de ambiente ou no arquivo .env e avise o .gitignore. 
 
 12. **Rate limiting**: limite as requisições por cliente para barrar força bruta e abuso.
 

@@ -8,3 +8,9 @@ export const CUSTOMER_RULES = Object.freeze({
         MAX_LENGTH: 100
     }
 });
+
+export const CUSTOMER_ROLES = Object.freeze({
+    ADMIN: "admin",
+    USER: "user",
+    EDITOR: "editor"
+});
