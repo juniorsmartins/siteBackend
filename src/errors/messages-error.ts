@@ -1,4 +1,4 @@
-import { NEWS_RULES } from "../configs/constants-config.ts"; 
+import { NEWS_RULES } from "../configs/news-constants-config.ts"; 
 import { CONTACT_RULES } from "../configs/contact-constants-config.ts"; 
 import { CUSTOMER_RULES } from "../configs/customer-constants-config.ts"; 
 

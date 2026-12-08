@@ -6,7 +6,7 @@ import { newsRepository } from '../repositories/news-repository.ts';
 import { connectInMemoryMongoDB, clearInMemoryMongoDB, disconnectInMemoryMongoDB } from './mongodb-in-memory.ts';
 import { newsFactory } from './factories.ts';
 import { MESSAGES_ERROR } from '../errors/messages-error.ts';
-import { EDITORIAS, NEWS_RULES } from "../configs/constants-config.ts"; 
+import { EDITORIAS, NEWS_RULES } from "../configs/news-constants-config.ts"; 
 
 describe('News Integration Tests', () => {
 

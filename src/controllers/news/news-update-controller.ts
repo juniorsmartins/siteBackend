@@ -1,6 +1,6 @@
 import type { Request, Response, NextFunction } from 'express';
 import type { INewsUpdateService } from '../../services/news/news-update-service.ts';
-import { idParamValidation } from '../../validation/news-schema-validation.ts';
+import { idParamValidation } from '../../validation/schema-validation.ts';
 
 export class NewsUpdateController {
 
