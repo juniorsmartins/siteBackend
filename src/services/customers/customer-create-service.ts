@@ -18,12 +18,12 @@ export class CustomerCreateService implements ICustomerCreateService {
 
     public async create(customerInput: CustomerInputData): Promise<CustomerOutputLean> {
 
+        await this.checkForDuplicateEmail(customerInput.email);
+
         const customerToCreate = {
             ...customerInput,
             roles: [CUSTOMER_ROLES.USER]
         };
-
-        await this.checkForDuplicateEmail(customerInput.email);
 
         const customerCreated = await this.customerCreateRepository.create(customerToCreate);
         return customerCreated;
