@@ -9,6 +9,7 @@ export interface ICustomerCreateRepository {
 
 export interface ICustomerReadRepository {
     findById(id: Types.ObjectId): Promise<CustomerOutputLean | null>;
+    findByEmail(email: string): Promise<CustomerOutputLean | null>;
 }
 
 export const customerRepository = {
@@ -24,6 +25,12 @@ export const customerRepository = {
 
     async findById(id: Types.ObjectId): Promise<CustomerOutputLean | null> {
         return await Customer.findById(id)
+            .maxTimeMS(10000)
+            .lean<CustomerOutputLean>();
+    },
+
+    async findByEmail(email: string): Promise<CustomerOutputLean | null> {
+        return await Customer.findOne({ email: email })
             .maxTimeMS(10000)
             .lean<CustomerOutputLean>();
     },

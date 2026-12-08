@@ -50,12 +50,17 @@ export const MESSAGES_ERROR = Object.freeze({
     },
 
     CUSTOMER: {
+        NOT_FOUND: "Cliente não encontrado.", 
         FIELD_NAME_MIN_CARACTERES: (min = CUSTOMER_RULES.NAME.MIN_LENGTH) => `O nome deve ter no mínimo ${min} caracteres.`,
         FIELD_NAME_MAX_CARACTERES: (max = CUSTOMER_RULES.NAME.MAX_LENGTH) => `O nome deve ter no máximo ${max} caracteres.`,
         FIELD_EMAIL_INVALID: "O e-mail fornecido é inválido.",
         FIELD_EMAIL_ALREADY_EXISTS: "O e-mail fornecido já está em uso.",
         FIELD_PASSWORD_MIN_CARACTERES: (min = CUSTOMER_RULES.PASSWORD.MIN_LENGTH) => `A senha deve ter no mínimo ${min} caracteres.`,
         FIELD_PASSWORD_MAX_CARACTERES: (max = CUSTOMER_RULES.PASSWORD.MAX_LENGTH) => `A senha deve ter no máximo ${max} caracteres.`
+    },
+
+    LOGIN: {
+        INVALID_CREDENTIALS: "Não autorizado! Credenciais inválidas."
     }
 });
 

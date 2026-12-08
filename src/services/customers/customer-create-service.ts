@@ -20,7 +20,7 @@ export class CustomerCreateService implements ICustomerCreateService {
     public async create(customerInput: CustomerInputData): Promise<CustomerOutputLean> {
 
         await this.checkForDuplicateEmail(customerInput.email);
-        customerInput.password = await this.hashPassword(customerInput.password);
+        customerInput.password = await this.hashedPassword(customerInput.password);
 
         const customerToCreate = {
             ...customerInput,
@@ -38,7 +38,7 @@ export class CustomerCreateService implements ICustomerCreateService {
         }
     }
 
-    private async hashPassword(password: string): Promise<string> {
+    private async hashedPassword(password: string): Promise<string> {
         const hashedPassword = await hash(password, 10);
         return hashedPassword;
     }

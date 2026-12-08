@@ -72,6 +72,14 @@ npm install-scripts approve bcrypt && npm install bcrypt
 npm install -D @types/bcrypt
 npm install -D @types/bcrypt@5.0.2
 
+# instala JWT
+npm install jsonwebtoken
+npm install jsonwebtoken@9.0.3
+
+# instala tipagem do JWT
+npm install -D @types/jsonwebtoken
+npm install -D @types/jsonwebtoken@9.0.10
+
 # instala a biblioteca do TensorFlow (pode precisar ter dependência aprovada no allowScripts do package.json)
 npm install @tensorflow/tfjs-node
 npm install @tensorflow/tfjs-node@4.22

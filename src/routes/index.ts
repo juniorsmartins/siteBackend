@@ -2,11 +2,13 @@ import { Router } from "express";
 import { newsRouter } from "./news-route.ts";
 import { contactRouter } from "./contact-route.ts";
 import { customerRouter } from "./customer-route.ts";
+import { loginRouter } from "./login-route.ts";
 
 const router = Router();
 
 router.use("/api/v1/news", newsRouter);
 router.use("/api/v1/contacts", contactRouter);
 router.use("/api/v1/customers", customerRouter);
+router.use("/api/v1/login", loginRouter);
 
 export { router };
