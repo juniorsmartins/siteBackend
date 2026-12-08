@@ -10,7 +10,8 @@ export const contactSchemaCreateValidation = z.object({
         .trim(),
 
     email: z.email(MESSAGES_ERROR.CONTACT.FIELD_EMAIL_INVALID)
-        .trim(),
+        .trim()
+        .toLowerCase(),
 
     reason: z.enum(CONTACT_REASONS),
 

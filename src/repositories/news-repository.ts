@@ -69,7 +69,8 @@ export const newsRepository = {
     // ---------------------------------------------------------------------
 
     async searchOffsetBased({ filters, skipPage, numLimitItemsPerPage }: 
-        { filters: QueryFilter<NewsSchemaType>; skipPage: number; numLimitItemsPerPage: number }): Promise<[NewsOutputLean[], number]> {
+        { filters: QueryFilter<NewsSchemaType>; skipPage: number; numLimitItemsPerPage: number }
+    ): Promise<[NewsOutputLean[], number]> {
 
         return await Promise.all([
             News.find(filters)

@@ -14,92 +14,6 @@ describe('News Integration Tests', () => {
     afterEach(clearInMemoryMongoDB);
     afterAll(disconnectInMemoryMongoDB);
 
-    describe('Read', () => {
-
-        it('Deve buscar uma notícia com sucesso.', async () => {
-
-            const newsInput = newsFactory();
-            const newsCreated = await newsRepository.create(newsInput);
-
-            const response = await request(app)
-                .get(`/api/v1/news/${newsCreated._id}`);
-
-            expect(response.status).toBe(200);
-            expect(response.body).toMatchObject({
-                _id: String(newsCreated._id),
-                chapeu: newsInput.chapeu,
-                titulo: newsInput.titulo,
-                linhaFina: newsInput.linhaFina,
-                conteudo: newsInput.conteudo,
-                autor: newsInput.autor,
-                imagemUrl: newsInput.imagemUrl,
-                imagemLegenda: newsInput.imagemLegenda,
-                linkOriginal: newsInput.linkOriginal,
-                destaquePrincipal: newsInput.destaquePrincipal,
-                destaqueSecundario: newsInput.destaqueSecundario,
-                editoria: newsInput.editoria
-            });
-            expect(response.headers['content-type']).toMatch(/application\/json/);
-        });
-        
-        it('Deve lançar erro 400 por ID inválido.', async () => {
-
-            const response = await request(app)
-                .get(`/api/v1/news/${'id-invalido'}`);
-
-            expect(response.status).toBe(400);
-            expect(response.body.issues.properties["id"].errors).toContain(MESSAGES_ERROR.GENERAL.INVALID_ID);
-
-        });
-
-        it('Deve lançar erro 404 por ID não encontrado.', async () => {
-            const idValidoInexistente = new mongoose.Types.ObjectId();
-
-            const response = await request(app)
-                .get(`/api/v1/news/${idValidoInexistente}`);
-                
-            expect(response.status).toBe(404);
-            expect(response.body).toContain(MESSAGES_ERROR.NEWS.NOT_FOUND);
-        });
-    });
-
-    describe('DeleteById', () => {
-
-        it('Deve deletar uma notícia com sucesso.', async () => {
-            const newsInput = newsFactory();
-            const newsCreated = await newsRepository.create(newsInput);
-
-            const response = await request(app)
-                .delete(`/api/v1/news/${newsCreated._id}`);
-
-            expect(response.status).toBe(204);
-            expect(response.body).toEqual({}); // O corpo da resposta deve ser um objeto vazio após a exclusão bem-sucedida.
-            expect(response.text).toBe(''); // O texto da resposta deve estar vazio após a exclusão bem-sucedida.
-
-            const newsDeleted = await newsRepository.findById(newsCreated._id);
-            expect(newsDeleted).toBeNull(); // A notícia deve não existir mais no banco de dados após a exclusão.
-        });
-
-        it('Deve lançar erro 400 por ID inválido.', async () => {
-
-            const response = await request(app)
-                .delete(`/api/v1/news/${'id-invalido'}`);
-
-            expect(response.status).toBe(400);
-            expect(response.body.issues.properties["id"].errors).toContain(MESSAGES_ERROR.GENERAL.INVALID_ID);
-        });
-
-        it('Deve lançar erro 404 por ID não encontrado.', async () => {
-            const idValidoInexistente = new mongoose.Types.ObjectId();
-
-            const response = await request(app)
-                .delete(`/api/v1/news/${idValidoInexistente}`);
-
-            expect(response.status).toBe(404);
-            expect(response.body).toContain(MESSAGES_ERROR.NEWS.NOT_FOUND);
-        });
-    });
-
     describe('Create', () => {
 
         it('Deve criar uma notícia com sucesso.', async () => {
@@ -160,6 +74,55 @@ describe('News Integration Tests', () => {
                 .toContain(MESSAGES_ERROR.NEWS.FIELD_IMAGE_CAPTION_MIN_CARACTERES(NEWS_RULES.IMAGE_CAPTION.MIN_LENGTH));
             expect(response.body.issues.properties["linkOriginal"].errors)
                 .toContain(MESSAGES_ERROR.NEWS.FIELD_LINK_ORIGINAL_MIN_CARACTERES(NEWS_RULES.LINK_ORIGINAL.MIN_LENGTH));
+        });
+    });
+
+    describe('Read', () => {
+
+        it('Deve buscar uma notícia com sucesso.', async () => {
+
+            const newsInput = newsFactory();
+            const newsCreated = await newsRepository.create(newsInput);
+
+            const response = await request(app)
+                .get(`/api/v1/news/${newsCreated._id}`);
+
+            expect(response.status).toBe(200);
+            expect(response.body).toMatchObject({
+                _id: String(newsCreated._id),
+                chapeu: newsInput.chapeu,
+                titulo: newsInput.titulo,
+                linhaFina: newsInput.linhaFina,
+                conteudo: newsInput.conteudo,
+                autor: newsInput.autor,
+                imagemUrl: newsInput.imagemUrl,
+                imagemLegenda: newsInput.imagemLegenda,
+                linkOriginal: newsInput.linkOriginal,
+                destaquePrincipal: newsInput.destaquePrincipal,
+                destaqueSecundario: newsInput.destaqueSecundario,
+                editoria: newsInput.editoria
+            });
+            expect(response.headers['content-type']).toMatch(/application\/json/);
+        });
+        
+        it('Deve lançar erro 400 por ID inválido.', async () => {
+
+            const response = await request(app)
+                .get(`/api/v1/news/${'id-invalido'}`);
+
+            expect(response.status).toBe(400);
+            expect(response.body.issues.properties["id"].errors).toContain(MESSAGES_ERROR.GENERAL.INVALID_ID);
+
+        });
+
+        it('Deve lançar erro 404 por ID não encontrado.', async () => {
+            const idValidoInexistente = new mongoose.Types.ObjectId();
+
+            const response = await request(app)
+                .get(`/api/v1/news/${idValidoInexistente}`);
+                
+            expect(response.status).toBe(404);
+            expect(response.body).toContain(MESSAGES_ERROR.NEWS.NOT_FOUND);
         });
     });
 
@@ -264,6 +227,43 @@ describe('News Integration Tests', () => {
             const response = await request(app)
                 .put(`/api/v1/news/${notFoundId}`)
                 .send(newsInput);
+
+            expect(response.status).toBe(404);
+            expect(response.body).toContain(MESSAGES_ERROR.NEWS.NOT_FOUND);
+        });
+    });
+
+    describe('DeleteById', () => {
+
+        it('Deve deletar uma notícia com sucesso.', async () => {
+            const newsInput = newsFactory();
+            const newsCreated = await newsRepository.create(newsInput);
+
+            const response = await request(app)
+                .delete(`/api/v1/news/${newsCreated._id}`);
+
+            expect(response.status).toBe(204);
+            expect(response.body).toEqual({}); // O corpo da resposta deve ser um objeto vazio após a exclusão bem-sucedida.
+            expect(response.text).toBe(''); // O texto da resposta deve estar vazio após a exclusão bem-sucedida.
+
+            const newsDeleted = await newsRepository.findById(newsCreated._id);
+            expect(newsDeleted).toBeNull(); // A notícia deve não existir mais no banco de dados após a exclusão.
+        });
+
+        it('Deve lançar erro 400 por ID inválido.', async () => {
+
+            const response = await request(app)
+                .delete(`/api/v1/news/${'id-invalido'}`);
+
+            expect(response.status).toBe(400);
+            expect(response.body.issues.properties["id"].errors).toContain(MESSAGES_ERROR.GENERAL.INVALID_ID);
+        });
+
+        it('Deve lançar erro 404 por ID não encontrado.', async () => {
+            const idValidoInexistente = new mongoose.Types.ObjectId();
+
+            const response = await request(app)
+                .delete(`/api/v1/news/${idValidoInexistente}`);
 
             expect(response.status).toBe(404);
             expect(response.body).toContain(MESSAGES_ERROR.NEWS.NOT_FOUND);
