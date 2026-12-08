@@ -40,9 +40,9 @@ Os principais riscos de segurança listados pela OWASP podem ser agrupados em tr
 
 ## Referências
 
-1. [Rest API tutorial](https://restapitutorial.com/);
-2. [Restful API tutorial](https://restfulapi.net/);
-3. [Livro1: Dominando Estilos de APIs](https://m.media-amazon.com/images/I/71+n66Bbt3L.jpg);
+1. [Livro1: Dominando Estilos de APIs](https://m.media-amazon.com/images/I/71+n66Bbt3L.jpg);
+2. [Rest API tutorial](https://restapitutorial.com/);
+3. [Restful API tutorial](https://restfulapi.net/);
 4. [RFC do Json Web Token - JWT](https://datatracker.ietf.org/doc/html/rfc7519);
 5. [Json Web Token - JWT](https://www.jwt.io/);
 6. [HMAC](https://en.wikipedia.org/wiki/HMAC);
