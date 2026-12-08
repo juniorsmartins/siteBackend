@@ -1,5 +1,6 @@
-import { ContactInputData } from "../schemas/contact-schema";
 import { NewsInputData } from "../schemas/news-schema";
+import { ContactInputData } from "../schemas/contact-schema";
+import { CustomerInputData } from "../schemas/customer-schema";
 
 export function newsFactory(override: Partial<NewsInputData> = {}): NewsInputData {
     return {
@@ -24,6 +25,15 @@ export function contactFactory(override: Partial<ContactInputData> = {}): Contac
         "email": "email@contato.com",
         "reason": "suggestion",
         "message": "Mensagem do contato",
+        ...override // Sobrescreve os valores padrão com os fornecidos no override
+    }
+};
+
+export function customerFactory(override: Partial<CustomerInputData> = {}): CustomerInputData {
+    return {
+        "name": "Nome do Cliente",
+        "email": "email@cliente.com",
+        "password": "senha123",
         ...override // Sobrescreve os valores padrão com os fornecidos no override
     }
 };

@@ -1,10 +1,8 @@
-import request from 'supertest';
-import mongoose from 'mongoose';
-import { app } from '../server.ts';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { connectInMemoryMongoDB, clearInMemoryMongoDB, disconnectInMemoryMongoDB } from './mongodb-in-memory.ts';
+import request from 'supertest';
+import { app } from '../server.ts';
 import { contactRepository } from '../repositories/contact-repository.ts';
-import { MESSAGES_ERROR } from '../errors/messages-error.ts';
 import { CONTACT_REASONS, CONTACT_STATUSES, CONTACT_RULES } from '../configs/contact-constants-config.ts';
 import { contactFactory } from './factories.ts';
 
@@ -36,6 +34,9 @@ describe('Contact Integration Tests', () => {
             expect(response.body).toHaveProperty('createdAt');
             expect(response.body).toHaveProperty('updatedAt');
             expect(response.headers['content-type']).toMatch(/application\/json/);
+
+            const contactInDb = await contactRepository.findById(response.body._id);
+            expect(contactInDb).not.toBeNull();
         });
     });
 });

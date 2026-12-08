@@ -35,7 +35,7 @@ export const newsRepository = {
 
     async findById(id: Types.ObjectId): Promise<NewsOutputLean | null> {
         return await News.findById(id)
-            .maxTimeMS(5000) // Define um tempo máximo de execução de 5 segundos para a consulta
+            .maxTimeMS(10000) // Define um tempo máximo de execução em segundos para a consulta
             .lean<NewsOutputLean>();
     },
 
