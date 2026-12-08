@@ -1,6 +1,6 @@
 import { Types } from "mongoose";
-import { Customer } from "../schemas/customer-schema";
-import type { CustomerInputData, CustomerOutputLean } from "../schemas/customer-schema";
+import { Customer } from "../schemas/customer-schema.ts";
+import type { CustomerInputData, CustomerOutputLean } from "../schemas/customer-schema.ts";
 
 export interface ICustomerCreateRepository {
     create(customerInput: CustomerInputData): Promise<CustomerOutputLean>;

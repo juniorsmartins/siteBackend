@@ -9,7 +9,8 @@ export const contactSchemaCreateValidation = z.object({
         .max(CONTACT_RULES.NAME.MAX_LENGTH, MESSAGES_ERROR.CONTACT.FIELD_NAME_MAX_CARACTERES(CONTACT_RULES.NAME.MAX_LENGTH))
         .trim(),
 
-    email: z.email(),
+    email: z.email(MESSAGES_ERROR.CONTACT.FIELD_EMAIL_INVALID)
+        .trim(),
 
     reason: z.enum(CONTACT_REASONS),
 
