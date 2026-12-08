@@ -5,7 +5,7 @@ export interface IContactCreateService {
     create(contactInput: ContactInputData): Promise<ContactOutputLean>;
 }
 
-export class ContactCreateService {
+export class ContactCreateService implements IContactCreateService {
 
     private contactRepository: IContactCreateRepository;
 

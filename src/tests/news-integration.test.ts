@@ -6,7 +6,7 @@ import { newsRepository } from '../repositories/news-repository.ts';
 import { connectInMemoryMongoDB, clearInMemoryMongoDB, disconnectInMemoryMongoDB } from './mongodb-in-memory.ts';
 import { newsFactory } from './factories.ts';
 import { MESSAGES_ERROR } from '../errors/messages-error.ts';
-import { EDITORIAS, NEWS_RULES } from "../configs/constants-config.ts"; 
+import { EDITORIAS, NEWS_RULES } from "../configs/news-constants-config.ts"; 
 
 describe('News Integration Tests', () => {
 
@@ -127,18 +127,16 @@ describe('News Integration Tests', () => {
             expect(response.body).toHaveProperty('createdAt');
             expect(response.body).toHaveProperty('updatedAt');
             expect(response.headers['content-type']).toMatch(/application\/json/);
+
+            const newsInDb = await newsRepository.findById(response.body._id);
+            expect(newsInDb).not.toBeNull();
         });
 
         it('Deve lançar erro 400 por dados inválidos - Schema Validation.', async () => {
-            const newsInput = newsFactory();
-            newsInput.chapeu = 'C'; 
-            newsInput.titulo = 'T'; 
-            newsInput.linhaFina = 'L'; 
-            newsInput.conteudo = 'C'; 
-            newsInput.autor = "A";
-            newsInput.imagemUrl = 'I';
-            newsInput.imagemLegenda = 'L';
-            newsInput.linkOriginal = 'L';
+            const newsInput = newsFactory({
+                chapeu: 'C', titulo: 'T', linhaFina: 'L', conteudo: 'C',
+                autor: 'A', imagemUrl: 'I', imagemLegenda: 'L', linkOriginal: 'L'
+            });
 
             const response = await request(app)
                 .post('/api/v1/news')
@@ -147,21 +145,21 @@ describe('News Integration Tests', () => {
             expect(response.status).toBe(400);
             expect(response.body.message).toBe(MESSAGES_ERROR.GENERAL.DATA_VALIDATION_ERRORS);
             expect(response.body.issues.properties["chapeu"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_HAT_MIN_CARACTERES(NEWS_RULES.HAT.MIN));
+                .toContain(MESSAGES_ERROR.NEWS.FIELD_HAT_MIN_CARACTERES(NEWS_RULES.HAT.MIN_LENGTH));
             expect(response.body.issues.properties["titulo"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_TITLE_MIN_CARACTERES(NEWS_RULES.TITLE.MIN));
+                .toContain(MESSAGES_ERROR.NEWS.FIELD_TITLE_MIN_CARACTERES(NEWS_RULES.TITLE.MIN_LENGTH));
             expect(response.body.issues.properties["linhaFina"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_SUBHEADLINE_MIN_CARACTERES(NEWS_RULES.SUBHEADLINE.MIN));
+                .toContain(MESSAGES_ERROR.NEWS.FIELD_SUBHEADLINE_MIN_CARACTERES(NEWS_RULES.SUBHEADLINE.MIN_LENGTH));
             expect(response.body.issues.properties["conteudo"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_CONTENT_MIN_CARACTERES(NEWS_RULES.CONTENT.MIN));
+                .toContain(MESSAGES_ERROR.NEWS.FIELD_CONTENT_MIN_CARACTERES(NEWS_RULES.CONTENT.MIN_LENGTH));
             expect(response.body.issues.properties["autor"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_AUTHOR_MIN_CARACTERES(NEWS_RULES.AUTHOR.MIN));
+                .toContain(MESSAGES_ERROR.NEWS.FIELD_AUTHOR_MIN_CARACTERES(NEWS_RULES.AUTHOR.MIN_LENGTH));
             expect(response.body.issues.properties["imagemUrl"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_IMAGE_URL_MIN_CARACTERES(NEWS_RULES.IMAGE_URL.MIN));
+                .toContain(MESSAGES_ERROR.NEWS.FIELD_IMAGE_URL_MIN_CARACTERES(NEWS_RULES.IMAGE_URL.MIN_LENGTH));
             expect(response.body.issues.properties["imagemLegenda"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_IMAGE_CAPTION_MIN_CARACTERES(NEWS_RULES.IMAGE_CAPTION.MIN));
+                .toContain(MESSAGES_ERROR.NEWS.FIELD_IMAGE_CAPTION_MIN_CARACTERES(NEWS_RULES.IMAGE_CAPTION.MIN_LENGTH));
             expect(response.body.issues.properties["linkOriginal"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_LINK_ORIGINAL_MIN_CARACTERES(NEWS_RULES.LINK_ORIGINAL.MIN));
+                .toContain(MESSAGES_ERROR.NEWS.FIELD_LINK_ORIGINAL_MIN_CARACTERES(NEWS_RULES.LINK_ORIGINAL.MIN_LENGTH));
         });
     });
 
@@ -231,19 +229,19 @@ describe('News Integration Tests', () => {
 
             expect(response.body.message).toBe(MESSAGES_ERROR.GENERAL.DATA_VALIDATION_ERRORS);
             expect(response.body.issues.properties["chapeu"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_HAT_MAX_CARACTERES(NEWS_RULES.HAT.MAX));
+                .toContain(MESSAGES_ERROR.NEWS.FIELD_HAT_MAX_CARACTERES(NEWS_RULES.HAT.MAX_LENGTH));
             expect(response.body.issues.properties["titulo"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_TITLE_MAX_CARACTERES(NEWS_RULES.TITLE.MAX));
+                .toContain(MESSAGES_ERROR.NEWS.FIELD_TITLE_MAX_CARACTERES(NEWS_RULES.TITLE.MAX_LENGTH));
             expect(response.body.issues.properties["linhaFina"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_SUBHEADLINE_MAX_CARACTERES(NEWS_RULES.SUBHEADLINE.MAX));
+                .toContain(MESSAGES_ERROR.NEWS.FIELD_SUBHEADLINE_MAX_CARACTERES(NEWS_RULES.SUBHEADLINE.MAX_LENGTH));
             expect(response.body.issues.properties["autor"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_AUTHOR_MAX_CARACTERES(NEWS_RULES.AUTHOR.MAX));
+                .toContain(MESSAGES_ERROR.NEWS.FIELD_AUTHOR_MAX_CARACTERES(NEWS_RULES.AUTHOR.MAX_LENGTH));
             expect(response.body.issues.properties["imagemUrl"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_IMAGE_URL_MIN_CARACTERES(NEWS_RULES.IMAGE_URL.MIN));
+                .toContain(MESSAGES_ERROR.NEWS.FIELD_IMAGE_URL_MIN_CARACTERES(NEWS_RULES.IMAGE_URL.MIN_LENGTH));
             expect(response.body.issues.properties["imagemLegenda"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_IMAGE_CAPTION_MAX_CARACTERES(NEWS_RULES.IMAGE_CAPTION.MAX));
+                .toContain(MESSAGES_ERROR.NEWS.FIELD_IMAGE_CAPTION_MAX_CARACTERES(NEWS_RULES.IMAGE_CAPTION.MAX_LENGTH));
             expect(response.body.issues.properties["linkOriginal"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_LINK_ORIGINAL_MIN_CARACTERES(NEWS_RULES.LINK_ORIGINAL.MIN));
+                .toContain(MESSAGES_ERROR.NEWS.FIELD_LINK_ORIGINAL_MIN_CARACTERES(NEWS_RULES.LINK_ORIGINAL.MIN_LENGTH));
             expect(response.headers['content-type']).toMatch(/application\/json/);
         });
 
@@ -337,7 +335,7 @@ describe('News Integration Tests', () => {
         });
 
         it('Deve lançar erro 400 por pesquisar título com valor acima do limite máximo.', async () => {
-            const titleAboveMax = 'a'.repeat(NEWS_RULES.TITLE.MAX + 1);
+            const titleAboveMax = 'a'.repeat(NEWS_RULES.TITLE.MAX_LENGTH + 1);
 
             const response = await request(app)
                 .get('/api/v1/news')
@@ -345,11 +343,11 @@ describe('News Integration Tests', () => {
             
             expect(response.status).toBe(400);
             expect(response.body.issues.properties["title"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_TITLE_MAX_CARACTERES(NEWS_RULES.TITLE.MAX));
+                .toContain(MESSAGES_ERROR.NEWS.FIELD_TITLE_MAX_CARACTERES(NEWS_RULES.TITLE.MAX_LENGTH));
         });
 
         it('Deve lançar erro 400 por pesquisar título com valor abaixo do limite mínimo.', async () => {
-            const titleBelowMin = 'a'.repeat(NEWS_RULES.TITLE.MIN - 1);
+            const titleBelowMin = 'a'.repeat(NEWS_RULES.TITLE.MIN_LENGTH - 1);
 
             const response = await request(app)
                 .get('/api/v1/news')
@@ -357,7 +355,7 @@ describe('News Integration Tests', () => {
             
             expect(response.status).toBe(400);
             expect(response.body.issues.properties["title"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_TITLE_MIN_CARACTERES(NEWS_RULES.TITLE.MIN));
+                .toContain(MESSAGES_ERROR.NEWS.FIELD_TITLE_MIN_CARACTERES(NEWS_RULES.TITLE.MIN_LENGTH));
         });
 
         it('Deve pesquisar notícias por linha fina com sucesso.', async () => {
@@ -388,7 +386,7 @@ describe('News Integration Tests', () => {
         });
 
         it('Deve lançar erro 400 por pesquisar linha fina com valor acima do limite máximo.', async () => {
-            const subheadlineAboveMax = 'a'.repeat(NEWS_RULES.SUBHEADLINE.MAX + 1);
+            const subheadlineAboveMax = 'a'.repeat(NEWS_RULES.SUBHEADLINE.MAX_LENGTH + 1);
 
             const response = await request(app)
                 .get('/api/v1/news')
@@ -396,11 +394,11 @@ describe('News Integration Tests', () => {
             
             expect(response.status).toBe(400);
             expect(response.body.issues.properties["subHeadLine"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_SUBHEADLINE_MAX_CARACTERES(NEWS_RULES.SUBHEADLINE.MAX));
+                .toContain(MESSAGES_ERROR.NEWS.FIELD_SUBHEADLINE_MAX_CARACTERES(NEWS_RULES.SUBHEADLINE.MAX_LENGTH));
         });
 
         it('Deve lançar erro 400 por pesquisar linha fina com valor abaixo do limite mínimo.', async () => {
-            const subheadlineBelowMin = 'a'.repeat(NEWS_RULES.SUBHEADLINE.MIN - 1);
+            const subheadlineBelowMin = 'a'.repeat(NEWS_RULES.SUBHEADLINE.MIN_LENGTH - 1);
 
             const response = await request(app)
                 .get('/api/v1/news')
@@ -408,7 +406,7 @@ describe('News Integration Tests', () => {
             
             expect(response.status).toBe(400);
             expect(response.body.issues.properties["subHeadLine"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_SUBHEADLINE_MIN_CARACTERES(NEWS_RULES.SUBHEADLINE.MIN));
+                .toContain(MESSAGES_ERROR.NEWS.FIELD_SUBHEADLINE_MIN_CARACTERES(NEWS_RULES.SUBHEADLINE.MIN_LENGTH));
         });
 
         it('Deve pesquisar notícias com paginação e limite de itens com sucesso I.', async () => {

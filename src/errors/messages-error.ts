@@ -1,5 +1,6 @@
-import { NEWS_RULES } from "../configs/constants-config.ts"; 
+import { NEWS_RULES } from "../configs/news-constants-config.ts"; 
 import { CONTACT_RULES } from "../configs/contact-constants-config.ts"; 
+import { CUSTOMER_RULES } from "../configs/customer-constants-config.ts"; 
 
 export const MESSAGES_ERROR = Object.freeze({
 
@@ -43,8 +44,17 @@ export const MESSAGES_ERROR = Object.freeze({
     CONTACT: {
         FIELD_NAME_MIN_CARACTERES: (min = CONTACT_RULES.NAME.MIN_LENGTH) => `O nome deve ter no mínimo ${min} caracteres.`,
         FIELD_NAME_MAX_CARACTERES: (max = CONTACT_RULES.NAME.MAX_LENGTH) => `O nome deve ter no máximo ${max} caracteres.`,
+        FIELD_EMAIL_INVALID: "O e-mail fornecido é inválido.",
         FIELD_MESSAGE_MIN_CARACTERES: (min = CONTACT_RULES.MESSAGE.MIN_LENGTH) => `A mensagem deve ter no mínimo ${min} caracteres.`,
         FIELD_MESSAGE_MAX_CARACTERES: (max = CONTACT_RULES.MESSAGE.MAX_LENGTH) => `A mensagem deve ter no máximo ${max} caracteres.`
+    },
+
+    CUSTOMER: {
+        FIELD_NAME_MIN_CARACTERES: (min = CUSTOMER_RULES.NAME.MIN_LENGTH) => `O nome deve ter no mínimo ${min} caracteres.`,
+        FIELD_NAME_MAX_CARACTERES: (max = CUSTOMER_RULES.NAME.MAX_LENGTH) => `O nome deve ter no máximo ${max} caracteres.`,
+        FIELD_EMAIL_INVALID: "O e-mail fornecido é inválido.",
+        FIELD_PASSWORD_MIN_CARACTERES: (min = CUSTOMER_RULES.PASSWORD.MIN_LENGTH) => `A senha deve ter no mínimo ${min} caracteres.`,
+        FIELD_PASSWORD_MAX_CARACTERES: (max = CUSTOMER_RULES.PASSWORD.MAX_LENGTH) => `A senha deve ter no máximo ${max} caracteres.`
     }
 });
 

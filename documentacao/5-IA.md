@@ -82,7 +82,6 @@
 # 
 ```
 
-
 ### Comandos úteis
 
 ```bash
@@ -175,7 +174,7 @@ webServer: {
 ```
 
 
-### Prompts 
+## Prompts 
 
 **Recomendação da Anthropic do que ter no prompt**: 
 
@@ -304,6 +303,33 @@ Você é um engenheiro de software fullstack sênior. Além disso, você é um p
   - Sempre explique o código e acrescente comentários para facilitar a compreensão.
 </response-format>
 ```
+
+
+## Exemplos de empresas 'Wrappers' de IA
+
++ [Stack AI](https://www.stackai.com/): Criado para que as equipes de TI orquestrem, implementem, governem e dimensionem a IA em toda a empresa.
+
++ [Julius AI](https://julius.ai/): Laboratório de IA em estágio inicial, sediado em São Francisco, com a missão de construir as ferramentas de IA mais poderosas para profissionais do conhecimento.
+
++ [Otter AI](https://otter.ai/): transcreve todas as reuniões, transformando-as em conhecimento pesquisável que otimiza seu fluxo de trabalho.
+
++ [Jasper AI](https://www.jasper.ai/): Inteligência Artificial Aplicada ao Marketing Empresarial. Aumente a visibilidade da sua marca. Amplie o impacto da sua equipe. Mantenha cada ação alinhada à sua marca. Jasper combina especialistas alocados em campo, contexto, governança e agentes em um único sistema, para que cada mensagem que você coloque no mercado fortaleça sua marca, e não gere ruído.
+
+### Nomenclaturas de funções em alta
+
++ Full Stack Engineer: desenvolvedor que constrói a aplicação de ponta a ponta. Domina a interface e experiência do usuário no Frontend (React) e a lógica de negócios, regras, APIs e banco de dados no Backend (Node.js).
+
++ Applied AI Engineer: engenheiro focado em integrar modelos de linguagem (LLMs) e IA em software de produção. Não cria os modelos do zero (como um pesquisador), mas constrói a infraestrutura ao redor deles: integração via APIs (OpenAI, Anthropic, Gemini), pipelines de RAG (busca vetorial), agentes de automação, chamadas de ferramentas (Tool Use/MCP) e otimização de custo/latência dos prompts.
+
++ Founding Engineer: o primeiro engenheiro de software contratado em uma startup no estágio inicial (seed/pré-seed). Além de codar em alta velocidade no stack inteiro, atua com mentalidade de sócio: toma decisões de arquitetura do zero, define processos de engenharia e ajuda a validar o produto diretamente com o negócio.
+
++ AI Solutions Architect: projetista que desenha a arquitetura técnica de sistemas complexos baseados em IA. Define como os serviços tradicionais de backend vão se conectar com microsserviços de IA, bancos vetoriais, fluxos de validação de segurança e governança de dados.
+
++ LLM Ops / AI Infrastructure Engineer: especialista na infraestrutura de produção para IA. Cuida do deploy, monitoramento de desempenho (latência/alucinações), versionamento de prompts/datasets, gerenciamento de cache de contexto e controle de custos de inferência de APIs de IA.
+
++ Agentic Workflow Engineer: focado em projetar e implementar Agentes de IA autônomos. Desenvolve sistemas onde a IA não apenas responde texto, mas executa ações encadeadas (ler arquivos, rodar scripts, consultar APIs externas e validar resultados) usando protocolos como MCP.
+
++ Product Engineer: um desenvolvedor Full Stack com forte visão de produto e foco no usuário. Diferente do engenheiro focado puramente em infraestrutura, o Product Engineer usa IA e o stack web para prototipar, testar hipóteses e entregar recursos de ponta a ponta com extrema agilidade.
 
 
 ## Referências

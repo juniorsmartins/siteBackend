@@ -255,6 +255,8 @@ O documento OAS pode ser transformado em uma interface interativa com o uso de f
 
 Embora a OAS seja uma opção muito utilizada para descrever APIs síncronas, ela apresenta suporte limitado para APIs assíncronas. Se suas APIs operam de forma assíncrona, considere utilizar o [AsyncAPI](https://www.asyncapi.com/en).
 
+Três abordagens para especificação de API: gerada automaticamente, gerada manualmente e gerada parcialmente. (livro1: pág 197)
+
 
 ## Referências
 

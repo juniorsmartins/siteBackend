@@ -5,7 +5,7 @@ export interface INewsCreateService {
     create(newsInput: NewsInputData): Promise<NewsOutputLean>;
 }
 
-export class NewsCreateService {
+export class NewsCreateService implements INewsCreateService {
 
     private newsRepository: INewsCreateRepository;
 

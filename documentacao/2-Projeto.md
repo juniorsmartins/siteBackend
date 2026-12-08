@@ -33,13 +33,17 @@ npm init
 npm install express
 npm install express@5.3.0
 
-# instala o typescript na versão 6.0.3 e o types/node na versão 22. Tudo como dependência dev (-D)
-npm install -D typescript@6.0.3 
-npm install -D @types/node@22 
-
-# instala types/express para o Typescript entender o código express
+# instala tipagem do express 
 npm install -D @types/express 
 npm install -D @types/express@5.0.6
+
+# instala o typescript como dependência dev (-D)
+npm install -D typescript
+npm install -D typescript@6.0.3 
+
+# instala tipagem do node
+npm install -D @types/node
+npm install -D @types/node@22 
 
 # instala o Zod para Schema Validation
 npm install zod
@@ -47,15 +51,16 @@ npm install zod
 # instala o Mongoose para camada de conexão com banco de dados MongoDB
 npm install mongoose 
 
-# instala a biblioteca do TensorFlow (pode precisar ter dependência aprovada no allowScripts do package.json)
-npm install @tensorflow/tfjs-node
-npm install @tensorflow/tfjs-node@4.22
-
 # instala biblioteca para liberar ou restringir comunicação HTTP
 npm install cors
 
-# instala tipos typescript da biblioteca Cors
+# instala tipagem do Cors
+npm install -D @types/cors
 npm install --save-dev @types/cors
+
+# instala a biblioteca do TensorFlow (pode precisar ter dependência aprovada no allowScripts do package.json)
+npm install @tensorflow/tfjs-node
+npm install @tensorflow/tfjs-node@4.22
 
 
 Obs: não esqueça de criar o .gitignore
@@ -106,14 +111,19 @@ npx tsc -v
 # verifica qual versão do types/node está instalada
 npm ls @types/node
 
+# instala tsx (um executor de ficheiros TypeScript/JavaScript ultrarrápido alimentado pelo esbuild. Permite executar ficheiros .ts diretamente no terminal durante o desenvolvimento (ex: npx tsx src/server.ts) sem precisar de compilar manualmente primeiro.)
+npm install -D tsx
+npm install -D tsx@4.19.2
+
+# instala ts-node (O executor de TypeScript tradicional para Node.js. Cumpre um papel semelhante ao tsx (executar .ts em ambiente local sem build prévio).)
+npm install -D ts-node
+npm install -D ts-node@10.9.2
+
 # converte arquivo Typescript para Javascript
 npx tsc src/server.ts
 
 # gera arquivo de configuração do Typescript (tsconfig.json)
 npx tsc --init
-
-# instala tsx
-npm install -D tsx@4.16.2
 
 # instala o Knex (é um SQL Query Builder - construtor de consultas SQL. Funciona como camada de abstração)
 npm install knex

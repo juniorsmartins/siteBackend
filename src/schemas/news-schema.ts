@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import type { InferSchemaType, Types } from 'mongoose';
-import { EDITORIAS } from '../configs/constants-config.ts';
+import { EDITORIAS } from '../configs/news-constants-config.ts';
 
 const noticiaSchema = new mongoose.Schema(
     {
@@ -34,10 +34,10 @@ noticiaSchema.index({ linkOriginal: 1 });
 noticiaSchema.index({ titulo: 1 });
 
 export type NewsSchemaType = InferSchemaType<typeof noticiaSchema>; // tipo inferido do schema
-export type NewsOutputLean = NewsSchemaType & { _id: Types.ObjectId }; // saída 
 export type NewsInputData =
     Pick<NewsSchemaType, 'chapeu' | 'titulo' | 'linhaFina' | 'conteudo' | 'autor' | 'imagemUrl' | 'editoria'> &
     Partial<Pick<NewsSchemaType, 'imagemLegenda' | 'linkOriginal' | 'destaquePrincipal' | 'destaqueSecundario'>>; // entrada
+export type NewsOutputLean = NewsSchemaType & { _id: Types.ObjectId }; // saída 
 
 // Cria o modelo de notícia a partir do schema
 const News = mongoose.model("Noticia", noticiaSchema);
