@@ -5,7 +5,7 @@ import { AppError } from "../errors/app-error.ts";
 import { MESSAGES_ERROR } from "../errors/messages-error.ts";
 
 interface TokenPayload {
-    subbject: string;
+    sub: string;
     roles: string[];
 }
 
@@ -16,7 +16,7 @@ export function authenticatedMiddleware(request: Request, response: Response, ne
         const token = retrievesTokenWithoutBearer(authHeader);
         const { SECRET } = retrievesSecretAndExpiresIn();
 
-        const { subbject: customer_id, roles } = jwt.verify(token, SECRET) as TokenPayload;
+        const { sub: customer_id, roles } = jwt.verify(token, SECRET) as TokenPayload;
         request.user = {
             id: customer_id,
             roles
