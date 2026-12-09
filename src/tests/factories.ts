@@ -5,15 +5,19 @@ import jwt from "jsonwebtoken";
 import { retrievesSecretAndExpiresIn } from "../configs/auth-config.ts";
 
 export function generateToken(id: string, roles: string[] = ["user"]): string {
-    const { SECRET } = retrievesSecretAndExpiresIn();
+    const { SECRET } = retrievesSecretAndExpiresIn() || "chave_secreta_para_teste";
+
     const payload = {
-        subject: id,
         roles
     };
+
     const token = jwt.sign(
         payload, 
         SECRET, 
-        { expiresIn: "1h" }
+        { 
+            subject: id,
+            expiresIn: "1h" 
+        }
     );
     return token;
 }

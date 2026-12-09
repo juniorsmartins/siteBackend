@@ -76,6 +76,8 @@ authenticated-middleware.ts
 types/express-type.d.ts # extende o Request do Express para adicionar usuário de autenticação
 tests/factories.ts # genereteToken - cria token para usar nos testes.
 
+OBS: altere o script de test no pachage.json para: "test": "node --env-file=.env ./node_modules/vitest/vitest.mjs run"
+OBS: O importate foi usar o --env-file=.env para os testes carregarem as variáveis do arquivo .env usadas para gerar o token.
 ```
 
 
