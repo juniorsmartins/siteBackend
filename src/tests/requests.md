@@ -15,3 +15,19 @@ curl -X POST http://localhost:3333/api/v1/customers \
     "email": "mario@example.com",
     "password": "12"
   }'
+
+# Login
+curl -X POST http://localhost:3333/api/v1/login \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "joao@example.com",
+    "password": "senha123"
+  }'
+
+# Login 400 por email inválido
+curl -X POST http://localhost:3333/api/v1/login \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "joao@",
+    "password": "senha123"
+  }'

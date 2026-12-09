@@ -34,6 +34,7 @@ describe('Customer Integration Tests', () => {
 
             const customerInDb = await customerRepository.findById(response.body._id);
             expect(customerInDb).not.toBeNull();
+            expect(customerInDb?.password).not.toBe(customerInput.password);
         });
 
         it('Deve lançar erro 400 por dados inválidos - Schema Validation.', async () => {

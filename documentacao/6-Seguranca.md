@@ -38,6 +38,35 @@ Os principais riscos de segurança listados pela OWASP podem ser agrupados em tr
 15. **Mitigação de Scraping**: o scraping de dados permite que um programa extraia dados de outro programa. A forma mais comum de scraping é o web scraping, que extrai dados de sites. Outras variações envolvem a extração de dados de APIs, aplicativos de desktop ou bancos de dados. Para proteger seu site dos web crawlers mais conhecidos e "bem-comportados", você pode disponibilizar o arquivo robots.txt na raiz do servidor da API. Vale observar que o robots.txt é um padrão voluntário e nem todos os bots o respeitam. Outro padrão utilizado para proteger endpoins públicos de API consiste em evitar o uso de sequências previsíveis para identificadores de recursos. Se estes foram números inteiros, como o 1 em /api/v1/books/1, scrapers podem capturar todos os recursos apenas incrementando o identificador. Se, em vez de números inteiros, utilizarmos identificadores UUIDv4 no formato, os demais scrapers levariam muito tempo para tentar advinhar. (livro1: pág 89) 
 
 
+## Implementação
+
+**bcrypt**: é uma biblioteca usada para criptografar senhas (gerar hashes seguros) antes de salvá-las no banco de dados e para comparar a senha digitada pelo usuário no login com a senha salva.
+
+**Json Web Token (JWT)**: é um padrão aberto (RFC 7519) que define uma forma compacta e autocontida de transmitir informações com segurança entre partes como um objeto JSON. Essas informações podem ser verificadas e consideradas confiáveis, pois são assinadas digitalmente. Os JWTs podem ser assinados usando uma chave secreta (com o algoritmo HMAC ) ou um par de chaves pública/privada usando RSA ou ECDSA .
+
+```bash
+# PASSO 1 - instala bcrypt
+npm install bcrypt
+npm install bcrypt@5.1.1
+npm install-scripts approve bcrypt
+npm install
+# ou 
+npm install-scripts approve bcrypt && npm install bcrypt
+# mais tipagem
+npm install -D @types/bcrypt
+npm install -D @types/bcrypt@5.0.2
+
+# PASSO 2 - instala JWT e tipagem
+npm install jsonwebtoken
+npm install jsonwebtoken@9.0.3
+
+npm install -D @types/jsonwebtoken
+npm install -D @types/jsonwebtoken@9.0.10
+
+
+```
+
+
 ## Referências
 
 1. [Livro1: Dominando Estilos de APIs](https://m.media-amazon.com/images/I/71+n66Bbt3L.jpg);

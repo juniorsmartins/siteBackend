@@ -13,19 +13,24 @@
   },
   "dependencies": {
     "@tensorflow/tfjs-node": "4.22",
+    "bcrypt": "^6.0.0",
     "cors": "^2.8.6",
     "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.12.2",
     "zod": "^4.6.7"
   },
   "allowScripts": {
     "@tensorflow/tfjs-node@4.22.0": true,
     "core-js": false,
-    "mongodb-memory-server@11.3.0": true
+    "mongodb-memory-server@11.3.0": true,
+    "bcrypt@6.0.0": true
   },
   "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^22.20.5",
     "@types/supertest": "^7.2.1",
     "mongodb-memory-server": "^11.3.0",
