@@ -77,7 +77,9 @@ types/express-type.d.ts # extende o Request do Express para adicionar usuário d
 tests/factories.ts # genereteToken - cria token para usar nos testes.
 package.json # adição de "test": "node --env-file=.env ./node_modules/vitest/vitest.mjs run"
 authorized-middleware.ts
-
+# Agora precisa ir nas rotas e adicionar quais ROLES precisa ter em cada uma. 
+news-route.ts 
+customer-route.ts
 
 OBS: altere o script de test no pachage.json para: "test": "node --env-file=.env ./node_modules/vitest/vitest.mjs run"
 OBS: O importate foi usar o --env-file=.env para os testes carregarem as variáveis do arquivo .env usadas para gerar o token.

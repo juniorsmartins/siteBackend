@@ -6,10 +6,15 @@ export function authorizedMiddleware(roles: string[]) {
 
     return (request: Request, response: Response, next: NextFunction) => {
 
-        if (!request.user || !roles.includes(request.user.roles[0])) {
+        if (!request.user || !hasAnyRole(request.user.roles, roles)) {
             throw new AppError(MESSAGES_ERROR.AUTHORIZATION.NOT_AUTHORIZED_ACCESS, 403);
         }
 
         return next();
     }
+}
+
+// Verifica se user tem ALGUMA role permitida 
+function hasAnyRole(userRoles: string[], allowedRoles: string[]): boolean {
+    return userRoles.some(userRole => allowedRoles.includes(userRole));
 }
