@@ -1,6 +1,22 @@
 import { NewsInputData } from "../schemas/news-schema";
 import { ContactInputData } from "../schemas/contact-schema";
 import { CustomerInputData } from "../schemas/customer-schema";
+import jwt from "jsonwebtoken";
+import { retrievesSecretAndExpiresIn } from "../configs/auth-config.ts";
+
+export function generateToken(id: string, roles: string[] = ["user"]): string {
+    const { SECRET } = retrievesSecretAndExpiresIn();
+    const payload = {
+        subject: id,
+        roles
+    };
+    const token = jwt.sign(
+        payload, 
+        SECRET, 
+        { expiresIn: "1h" }
+    );
+    return token;
+}
 
 export function newsFactory(override: Partial<NewsInputData> = {}): NewsInputData {
     return {
