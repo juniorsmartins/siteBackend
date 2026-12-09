@@ -261,13 +261,14 @@ Três abordagens para especificação de API: gerada automaticamente, gerada man
 ## Referências
 
 1. [Livro1: Dominando Estilos de APIs](https://m.media-amazon.com/images/I/71+n66Bbt3L.jpg);
-2. [Guia de design de APIs do Google](https://google.aip.dev/1); 
-3. [Guia de projeto da API do Google](https://docs.cloud.google.com/apis/design?hl=pt-br);
-4. [Diretrizes de design de APIs Rest da Microsoft](https://learn.microsoft.com/pt-br/azure/architecture/best-practices/api-design);
-5. [Rest API tutorial](https://restapitutorial.com/);
-6. [Restful API tutorial](https://restfulapi.net/);
-7. [Modelo de Maturidade de Richardson - RMM](https://martinfowler.com/articles/richardsonMaturityModel.html);
-8. [Especificação Siren - Hateoas](https://github.com/kevinswiber/siren);
-9. [Documentação - OpenAPI Specification](https://swagger.io/specification/).
+2. [Livro2: Padrões para Design de API](https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71Ynaw5Fu-L._SL1500_.jpg);
+3. [Guia de design de APIs do Google](https://google.aip.dev/1); 
+4. [Guia de projeto da API do Google](https://docs.cloud.google.com/apis/design?hl=pt-br);
+5. [Diretrizes de design de APIs Rest da Microsoft](https://learn.microsoft.com/pt-br/azure/architecture/best-practices/api-design);
+6. [Rest API tutorial](https://restapitutorial.com/);
+7. [Restful API tutorial](https://restfulapi.net/);
+8. [Modelo de Maturidade de Richardson - RMM](https://martinfowler.com/articles/richardsonMaturityModel.html);
+9. [Especificação Siren - Hateoas](https://github.com/kevinswiber/siren);
+10. [Documentação - OpenAPI Specification](https://swagger.io/specification/).
 
 
