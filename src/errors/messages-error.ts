@@ -60,7 +60,11 @@ export const MESSAGES_ERROR = Object.freeze({
     },
 
     LOGIN: {
-        INVALID_CREDENTIALS: "Não autorizado! Credenciais inválidas."
+        INVALID_CREDENTIALS: "Não autorizado! Credenciais inválidas.",
+        JWT_SECRET_NOT_CONFIGURED: "JWT_SECRET não configurado.",
+        JWT_EXPIRES_IN_NOT_CONFIGURED: "JWT_EXPIRES_IN não configurado.",
+        JWT_TOKEN_MISSING: "JWT token não fornecido.",
+        JWT_TOKEN_INVALID: "JWT token inválido."
     }
 });
 

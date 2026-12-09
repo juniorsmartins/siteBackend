@@ -4,7 +4,7 @@ import { app } from '../server.ts';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { newsRepository } from '../repositories/news-repository.ts';
 import { connectInMemoryMongoDB, clearInMemoryMongoDB, disconnectInMemoryMongoDB } from './mongodb-in-memory.ts';
-import { newsFactory } from './factories.ts';
+import { newsFactory, generateToken } from './factories.ts';
 import { MESSAGES_ERROR } from '../errors/messages-error.ts';
 import { EDITORIAS, NEWS_RULES } from "../configs/news-constants-config.ts"; 
 
@@ -238,9 +238,11 @@ describe('News Integration Tests', () => {
         it('Deve deletar uma notícia com sucesso.', async () => {
             const newsInput = newsFactory();
             const newsCreated = await newsRepository.create(newsInput);
+            const token = generateToken(newsCreated._id.toString());
 
             const response = await request(app)
-                .delete(`/api/v1/news/${newsCreated._id}`);
+                .delete(`/api/v1/news/${newsCreated._id}`)
+                .set('Authorization', `Bearer ${token}`);
 
             expect(response.status).toBe(204);
             expect(response.body).toEqual({}); // O corpo da resposta deve ser um objeto vazio após a exclusão bem-sucedida.
@@ -251,9 +253,12 @@ describe('News Integration Tests', () => {
         });
 
         it('Deve lançar erro 400 por ID inválido.', async () => {
+            const idInvalido = 'id-invalido';
+            const token = generateToken(idInvalido, ["user"]);
 
             const response = await request(app)
-                .delete(`/api/v1/news/${'id-invalido'}`);
+                .delete(`/api/v1/news/${idInvalido}`)
+                .set('Authorization', `Bearer ${token}`);
 
             expect(response.status).toBe(400);
             expect(response.body.issues.properties["id"].errors).toContain(MESSAGES_ERROR.GENERAL.INVALID_ID);
@@ -261,9 +266,11 @@ describe('News Integration Tests', () => {
 
         it('Deve lançar erro 404 por ID não encontrado.', async () => {
             const idValidoInexistente = new mongoose.Types.ObjectId();
+            const token = generateToken(idValidoInexistente.toString(), ["user"]);
 
             const response = await request(app)
-                .delete(`/api/v1/news/${idValidoInexistente}`);
+                .delete(`/api/v1/news/${idValidoInexistente}`)
+                .set('Authorization', `Bearer ${token}`);
 
             expect(response.status).toBe(404);
             expect(response.body).toContain(MESSAGES_ERROR.NEWS.NOT_FOUND);

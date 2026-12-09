@@ -45,26 +45,42 @@ Os principais riscos de segurança listados pela OWASP podem ser agrupados em tr
 **Json Web Token (JWT)**: é um padrão aberto (RFC 7519) que define uma forma compacta e autocontida de transmitir informações com segurança entre partes como um objeto JSON. Essas informações podem ser verificadas e consideradas confiáveis, pois são assinadas digitalmente. Os JWTs podem ser assinados usando uma chave secreta (com o algoritmo HMAC ) ou um par de chaves pública/privada usando RSA ou ECDSA .
 
 ```bash
-# PASSO 1 - instala bcrypt
+# PASSO 1 - instala bcrypt e tipagem
 npm install bcrypt
 npm install bcrypt@5.1.1
 npm install-scripts approve bcrypt
 npm install
 # ou 
 npm install-scripts approve bcrypt && npm install bcrypt
-# mais tipagem
+# tipagem
 npm install -D @types/bcrypt
 npm install -D @types/bcrypt@5.0.2
 
 # PASSO 2 - instala JWT e tipagem
 npm install jsonwebtoken
 npm install jsonwebtoken@9.0.3
-
+# tipagem
 npm install -D @types/jsonwebtoken
 npm install -D @types/jsonwebtoken@9.0.10
 
+# PASSO 3 - estrutura de login
+.env # adicionado segredos
+auth-config.ts 
+messages_error.ts # adicionado mensagens padrão
+login-route.ts
+routes/index.ts # adicionada rota
+login-controller.ts
+login-service.ts
+login-schema-validation.ts
+authenticated-middleware.ts
+types/express-type.d.ts # extende o Request do Express para adicionar usuário de autenticação
+tests/factories.ts # genereteToken - cria token para usar nos testes.
 
+OBS: altere o script de test no pachage.json para: "test": "node --env-file=.env ./node_modules/vitest/vitest.mjs run"
+OBS: O importate foi usar o --env-file=.env para os testes carregarem as variáveis do arquivo .env usadas para gerar o token.
 ```
+
+
 
 
 ## Referências

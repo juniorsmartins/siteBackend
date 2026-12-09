@@ -14,7 +14,7 @@ export class LoginController {
         try {
             const { email, password } = request.body;
 
-            const result =await this.loginService.login(email, password);
+            const result = await this.loginService.login(email, password);
 
             response.status(200).json({ message: "Login successful", result });
 

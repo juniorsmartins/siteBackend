@@ -6,9 +6,9 @@ import { loginRouter } from "./login-route.ts";
 
 const router = Router();
 
-router.use("/api/v1/news", newsRouter);
-router.use("/api/v1/contacts", contactRouter);
-router.use("/api/v1/customers", customerRouter);
 router.use("/api/v1/login", loginRouter);
+router.use("/api/v1/customers", customerRouter);
+router.use("/api/v1/contacts", contactRouter);
+router.use("/api/v1/news", newsRouter);
 
 export { router };

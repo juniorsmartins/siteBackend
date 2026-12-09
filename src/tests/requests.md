@@ -31,3 +31,7 @@ curl -X POST http://localhost:3333/api/v1/login \
     "email": "joao@",
     "password": "senha123"
   }'
+
+# Deletar News por Id
+curl -X DELETE http://localhost:3333/api/v1/news/6b11868c302f915a13bd278d \
+  -H "Authorization: Bearer SEU_TOKEN_AQUI_APOS_BEARER"
