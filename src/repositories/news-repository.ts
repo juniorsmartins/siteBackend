@@ -43,7 +43,7 @@ export const newsRepository = {
         return await News.findByIdAndUpdate(
             id,
             { $set: newsInput },
-            { new: true, runValidators: true } 
+            { returnDocument: 'after', runValidators: true }
         ).lean<NewsOutputLean>(); 
     },
 
