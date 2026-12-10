@@ -34,9 +34,9 @@ const newsSearchService = new NewsSearchService(newsRepository);
 const newsSearchController = new NewsSearchController(newsSearchService);
 
 newsRouter.post("/", 
+    validateSchemaMiddleware(newsSchemaCreateValidation), 
     authenticatedMiddleware,
     authorizedMiddleware([CUSTOMER_ROLES.ADMIN, CUSTOMER_ROLES.EDITOR, CUSTOMER_ROLES.JOURNALIST]), 
-    validateSchemaMiddleware(newsSchemaCreateValidation), 
     newsCreateController.create.bind(newsCreateController)
 );
 
