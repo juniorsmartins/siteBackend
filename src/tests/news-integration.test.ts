@@ -193,8 +193,7 @@ describe('News Integration Tests', () => {
 
     describe('Read', () => {
 
-        it('Deve buscar uma notícia com sucesso.', async () => {
-
+        it('Deve buscar uma notícia sem autenticação e autorização.', async () => {
             const newsInput = newsFactory();
             const newsCreated = await newsRepository.create(newsInput);
 
@@ -220,7 +219,6 @@ describe('News Integration Tests', () => {
         });
         
         it('Deve lançar erro 400 por ID inválido.', async () => {
-
             const response = await request(app)
                 .get(`/api/v1/news/${'id-invalido'}`);
 
@@ -240,9 +238,9 @@ describe('News Integration Tests', () => {
         });
     });
 
-    describe('UpdateById', () => {
+    describe('Update', () => {
 
-        it('Deve atualizar uma notícia com sucesso.', async () => {
+        it('Deve atualizar uma notícia com role ADMIN (autorizada).', async () => {
             const newsInput = newsFactory();
             const newsCreated = await newsRepository.create(newsInput);
 
@@ -260,8 +258,11 @@ describe('News Integration Tests', () => {
                 editoria: 'esportes' 
             });
 
+            const token = await createValidToken(CUSTOMER_ROLES.ADMIN);
+
             const response = await request(app)
                 .put(`/api/v1/news/${newsCreated._id}`)
+                .set('Authorization', `Bearer ${token}`)
                 .send(newsUpdate);
 
             expect(response.status).toBe(200);
@@ -326,8 +327,11 @@ describe('News Integration Tests', () => {
             const invalidId = 'invalidId';
             const newsInput = newsFactory();
 
+            const token = generateToken(invalidId, [CUSTOMER_ROLES.ADMIN]); 
+
             const response = await request(app)
                 .put(`/api/v1/news/${invalidId}`)
+                .set('Authorization', `Bearer ${token}`)
                 .send(newsInput);
 
             expect(response.status).toBe(400);
@@ -338,8 +342,11 @@ describe('News Integration Tests', () => {
             const notFoundId = new mongoose.Types.ObjectId(); 
             const newsInput = newsFactory();
 
+            const token = generateToken(notFoundId.toString(), [CUSTOMER_ROLES.ADMIN]); 
+
             const response = await request(app)
                 .put(`/api/v1/news/${notFoundId}`)
+                .set('Authorization', `Bearer ${token}`)
                 .send(newsInput);
 
             expect(response.status).toBe(404);

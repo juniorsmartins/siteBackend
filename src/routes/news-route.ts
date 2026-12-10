@@ -40,14 +40,22 @@ newsRouter.post("/",
     newsCreateController.create.bind(newsCreateController)
 );
 
+newsRouter.get("/:id", 
+    newsReadController.findById.bind(newsReadController)
+);
+
+newsRouter.put("/:id", 
+    validateSchemaMiddleware(newsSchemaUpdateValidation), 
+    authenticatedMiddleware,
+    authorizedMiddleware([CUSTOMER_ROLES.ADMIN, CUSTOMER_ROLES.EDITOR]), 
+    newsUpdateController.updateById.bind(newsUpdateController)
+);
+
 newsRouter.delete("/:id", 
     authenticatedMiddleware, 
     authorizedMiddleware([CUSTOMER_ROLES.ADMIN, CUSTOMER_ROLES.EDITOR]), 
     newsDeleteController.deleteById.bind(newsDeleteController)
 );
-
-newsRouter.get("/:id", newsReadController.findById.bind(newsReadController));
-newsRouter.put("/:id", validateSchemaMiddleware(newsSchemaUpdateValidation), newsUpdateController.updateById.bind(newsUpdateController));
 
 newsRouter.get("/", validateSchemaMiddleware(searchQueryValidation, "query"), newsSearchController.searchOffsetBased.bind(newsSearchController));
 
