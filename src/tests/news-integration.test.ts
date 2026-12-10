@@ -136,16 +136,6 @@ describe('News Integration Tests', () => {
             }
         });
 
-        it('Deve lançar erro 401 quando o token não for fornecido.', async () => {
-            const newsInput = newsFactory();
-            const response = await request(app)
-                .post('/api/v1/news')
-                .send(newsInput);
-
-            expect(response.status).toBe(401);
-            expect(response.body).toContain(MESSAGES_ERROR.AUTHENTICATION.JWT_TOKEN_MISSING);
-        });
-
         it.each([
             { 
                 name: '401 por token inválido (assinatura incorreta).', 
@@ -168,6 +158,16 @@ describe('News Integration Tests', () => {
 
             expect(response.status).toBe(expected);
             expect(response.body).toContain(message);
+        });
+
+        it('Deve lançar erro 401 quando o token não for fornecido.', async () => {
+            const newsInput = newsFactory();
+            const response = await request(app)
+                .post('/api/v1/news')
+                .send(newsInput);
+
+            expect(response.status).toBe(401);
+            expect(response.body).toContain(MESSAGES_ERROR.AUTHENTICATION.JWT_TOKEN_MISSING);
         });
     });
 
@@ -303,6 +303,7 @@ describe('News Integration Tests', () => {
 
             const response = await putNewsWithToken(newsCreated._id.toString(), token, newsUpdate);
 
+            expect(response.status).toBe(400);
             expect(response.body.message).toBe(MESSAGES_ERROR.GENERAL.DATA_VALIDATION_ERRORS);
             expect(response.headers['content-type']).toMatch(/application\/json/);
     
@@ -349,19 +350,6 @@ describe('News Integration Tests', () => {
             assert(response.body);
         });
 
-        it('Deve lançar erro 401 quando o token não for fornecido.', async () => {
-            const id = new mongoose.Types.ObjectId();
-            const newsInput = newsFactory();
-
-            const response = await request(app)
-                .put(`/api/v1/news/${id}`)
-                .set('Authorization', `Bearer`)
-                .send(newsInput);
-
-            expect(response.status).toBe(401);
-            expect(response.body).toContain(MESSAGES_ERROR.AUTHENTICATION.JWT_TOKEN_MISSING);
-        });
-
         it.each([
             { 
                 name: '401 por token inválido (assinatura incorreta)', 
@@ -385,6 +373,18 @@ describe('News Integration Tests', () => {
             expect(response.status).toBe(expected);
             expect(response.body).toContain(message);
         }) 
+
+        it('Deve lançar erro 401 por token não fornecido.', async () => {
+            const id = new mongoose.Types.ObjectId();
+            const newsInput = newsFactory();
+
+            const response = await request(app)
+                .put(`/api/v1/news/${id}`)
+                .send(newsInput);
+
+            expect(response.status).toBe(401);
+            expect(response.body).toContain(MESSAGES_ERROR.AUTHENTICATION.JWT_TOKEN_MISSING);
+        });
     });
 
     describe('Delete', () => {
@@ -441,7 +441,7 @@ describe('News Integration Tests', () => {
                 }
             },
             {
-                name: '403 por role user (não autorizado).',
+                name: '403 por role user (sem permissão).',
                 id: new mongoose.Types.ObjectId().toString(),
                 tokenFactory: () => createValidToken(CUSTOMER_ROLES.USER),
                 expected: 403,
@@ -468,7 +468,7 @@ describe('News Integration Tests', () => {
             assert(response.body);
         });
 
-        it('Deve lançar erro 401 por token não for fornecido.', async () => {
+        it('Deve lançar erro 401 por token não fornecido.', async () => {
             const newsInput = newsFactory();
             const newsCreated = await newsRepository.create(newsInput);
 

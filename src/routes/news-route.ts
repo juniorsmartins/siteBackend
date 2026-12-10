@@ -18,24 +18,24 @@ import { CUSTOMER_ROLES } from "../configs/customer-constants-config.ts";
 
 const newsRouter = Router();
 
+const newsCreateService = new NewsCreateService(newsRepository);
+const newsCreateController = new NewsCreateController(newsCreateService);
+
 const newsReadService = new NewsReadService(newsRepository);
 const newsReadController = new NewsReadController(newsReadService);
-
-const newsDeleteService = new NewsDeleteService(newsRepository);
-const newsDeleteController = new NewsDeleteController(newsDeleteService);
 
 const newsUpdateService = new NewsUpdateService(newsRepository);
 const newsUpdateController = new NewsUpdateController(newsUpdateService);
 
-const newsCreateService = new NewsCreateService(newsRepository);
-const newsCreateController = new NewsCreateController(newsCreateService);
+const newsDeleteService = new NewsDeleteService(newsRepository);
+const newsDeleteController = new NewsDeleteController(newsDeleteService);
 
 const newsSearchService = new NewsSearchService(newsRepository);
 const newsSearchController = new NewsSearchController(newsSearchService);
 
 newsRouter.post("/", 
-    validateSchemaMiddleware(newsSchemaCreateValidation), 
     authenticatedMiddleware,
+    validateSchemaMiddleware(newsSchemaCreateValidation), 
     authorizedMiddleware([CUSTOMER_ROLES.ADMIN, CUSTOMER_ROLES.EDITOR, CUSTOMER_ROLES.JOURNALIST]), 
     newsCreateController.create.bind(newsCreateController)
 );
@@ -45,8 +45,8 @@ newsRouter.get("/:id",
 );
 
 newsRouter.put("/:id", 
-    validateSchemaMiddleware(newsSchemaUpdateValidation), 
     authenticatedMiddleware,
+    validateSchemaMiddleware(newsSchemaUpdateValidation), 
     authorizedMiddleware([CUSTOMER_ROLES.ADMIN, CUSTOMER_ROLES.EDITOR]), 
     newsUpdateController.updateById.bind(newsUpdateController)
 );
@@ -57,6 +57,9 @@ newsRouter.delete("/:id",
     newsDeleteController.deleteById.bind(newsDeleteController)
 );
 
-newsRouter.get("/", validateSchemaMiddleware(searchQueryValidation, "query"), newsSearchController.searchOffsetBased.bind(newsSearchController));
+newsRouter.get("/", 
+    validateSchemaMiddleware(searchQueryValidation, "query"), 
+    newsSearchController.searchOffsetBased.bind(newsSearchController)
+);
 
 export { newsRouter };
