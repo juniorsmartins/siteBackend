@@ -19,7 +19,7 @@ export const MESSAGES_ERROR = Object.freeze({
     },
 
     AUTHORIZATION: {
-        NOT_AUTHORIZED_ACCESS: "Não autorizado acesso ao recurso."
+        NOT_AUTHORIZED_ACCESS: "Não autorizado acesso ao recurso. Proibido por falta de permissão."
     },
 
     PAGINATION: {

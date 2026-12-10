@@ -106,3 +106,32 @@ OBS: O importate foi usar o --env-file=.env para os testes carregarem as variáv
 14. [Certificado TLS gratuito](https://letsencrypt.org/);
 15. []();
 16. []();
+
+
+** Rascunho 
+
+** NEWS **
+Create - All (ADMIN, EDITOR, JORNALISTA)
+Read - All (ADMIN, EDITOR, JORNALISTA, USER)
+Update - All (ADMIN, EDITOR) e Single (JORNALISTA)
+Delete - All (ADMIN, EDITOR) e Single (JORNALISTA)
+Search - All (ADMIN, EDITOR, JORNALISTA, USER)
+
+** CUSTOMER **
+Create - All
+Read - All (ADMIN) e Single (EDITOR, JORNALISTA, USER)
+Update - Single 
+Delete - All (ADMIN) e Single (EDITOR, JORNALISTA, USER)
+Search - All (ADMIN) e Single (EDITOR, JORNALISTA, USER)
+
+** LOGIN ** 
+Login - All
+Update Role - All (ADMIN) 
+Logout - All
+
+** CONTACTS ** 
+Create - All
+Read - All (ADMIN, EDITOR) 
+Update - All (ADMIN, EDITOR)
+Delete - All (ADMIN)
+

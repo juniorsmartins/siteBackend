@@ -4,9 +4,10 @@ import { app } from '../server.ts';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { newsRepository } from '../repositories/news-repository.ts';
 import { connectInMemoryMongoDB, clearInMemoryMongoDB, disconnectInMemoryMongoDB } from './mongodb-in-memory.ts';
-import { newsFactory, generateToken } from './factories.ts';
+import { newsFactory, generateToken, customerFactory } from './factories.ts';
 import { MESSAGES_ERROR } from '../errors/messages-error.ts';
 import { EDITORIAS, NEWS_RULES } from "../configs/news-constants-config.ts"; 
+import { CUSTOMER_ROLES } from "../configs/customer-constants-config.ts";
 
 describe('News Integration Tests', () => {
 
@@ -235,10 +236,27 @@ describe('News Integration Tests', () => {
 
     describe('DeleteById', () => {
 
-        it('Deve deletar uma notícia com sucesso.', async () => {
+        it('Admin deve deletar uma notícia com sucesso.', async () => {
             const newsInput = newsFactory();
             const newsCreated = await newsRepository.create(newsInput);
-            const token = generateToken(newsCreated._id.toString());
+            const token = generateToken(newsCreated._id.toString(), [CUSTOMER_ROLES.ADMIN]);
+
+            const response = await request(app)
+                .delete(`/api/v1/news/${newsCreated._id}`)
+                .set('Authorization', `Bearer ${token}`);
+
+            expect(response.status).toBe(204);
+            expect(response.body).toEqual({}); // O corpo da resposta deve ser um objeto vazio após a exclusão bem-sucedida.
+            expect(response.text).toBe(''); // O texto da resposta deve estar vazio após a exclusão bem-sucedida.
+
+            const newsDeleted = await newsRepository.findById(newsCreated._id);
+            expect(newsDeleted).toBeNull(); // A notícia deve não existir mais no banco de dados após a exclusão.
+        });
+
+        it('Editor deve deletar uma notícia com sucesso.', async () => {
+            const newsInput = newsFactory();
+            const newsCreated = await newsRepository.create(newsInput);
+            const token = generateToken(newsCreated._id.toString(), [CUSTOMER_ROLES.EDITOR]);
 
             const response = await request(app)
                 .delete(`/api/v1/news/${newsCreated._id}`)
@@ -254,7 +272,7 @@ describe('News Integration Tests', () => {
 
         it('Deve lançar erro 400 por ID inválido.', async () => {
             const idInvalido = 'id-invalido';
-            const token = generateToken(idInvalido, ["user"]);
+            const token = generateToken(idInvalido, [CUSTOMER_ROLES.ADMIN]);
 
             const response = await request(app)
                 .delete(`/api/v1/news/${idInvalido}`)
@@ -266,7 +284,7 @@ describe('News Integration Tests', () => {
 
         it('Deve lançar erro 404 por ID não encontrado.', async () => {
             const idValidoInexistente = new mongoose.Types.ObjectId();
-            const token = generateToken(idValidoInexistente.toString(), ["user"]);
+            const token = generateToken(idValidoInexistente.toString(), [CUSTOMER_ROLES.ADMIN]);
 
             const response = await request(app)
                 .delete(`/api/v1/news/${idValidoInexistente}`)
@@ -274,6 +292,36 @@ describe('News Integration Tests', () => {
 
             expect(response.status).toBe(404);
             expect(response.body).toContain(MESSAGES_ERROR.NEWS.NOT_FOUND);
+        });
+
+        it('Deve lançar erro 401 quando o token não for fornecido.', async () => {
+            const newsInput = newsFactory();
+            const newsCreated = await newsRepository.create(newsInput);
+
+            const response = await request(app)
+                .delete(`/api/v1/news/${newsCreated._id}`);
+
+            expect(response.status).toBe(401);
+            expect(response.body).toContain(MESSAGES_ERROR.AUTHENTICATION.JWT_TOKEN_MISSING);
+        });
+
+        it('User deve lançar erro 403 por tentar deletar sem permissão.', async () => {
+            const customerInput = customerFactory();
+            const customerResponse = await request(app)
+                .post('/api/v1/customers')
+                .send(customerInput);
+
+            const newsInput = newsFactory();
+            const newsCreated = await newsRepository.create(newsInput);
+            
+            const tokenSemPermissao = generateToken(customerResponse.body._id, [CUSTOMER_ROLES.USER]);
+
+            const response = await request(app)
+                .delete(`/api/v1/news/${newsCreated._id}`)
+                .set('Authorization', `Bearer ${tokenSemPermissao}`);
+
+            expect(response.status).toBe(403);
+            expect(response.body).toContain(MESSAGES_ERROR.AUTHORIZATION.NOT_AUTHORIZED_ACCESS);
         });
     });
 

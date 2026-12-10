@@ -16,7 +16,7 @@ export function authenticatedMiddleware(request: Request, response: Response, ne
         const token = retrievesTokenWithoutBearer(authHeader);
         const { SECRET } = retrievesSecretAndExpiresIn();
 
-        const { sub: customer_id, roles } = jwt.verify(token, SECRET) as TokenPayload;
+        const { sub: customer_id, roles } = verifyToken(token, SECRET);
         request.user = {
             id: customer_id,
             roles
@@ -25,16 +25,16 @@ export function authenticatedMiddleware(request: Request, response: Response, ne
         return next();
 
     } catch (error) {
-        throw new AppError(MESSAGES_ERROR.AUTHENTICATION.JWT_TOKEN_INVALID, 401);
+        next(error)
     }
 }
 
 function retrievesAuthHeader(request: Request): string {
     const authHeader = request.headers.authorization;
-        if (!authHeader) {
-            console.log("Middleware - Cabeçalho Authorization não encontrado");
-            throw new AppError(MESSAGES_ERROR.AUTHENTICATION.JWT_TOKEN_MISSING, 401);
-        }
+    if (!authHeader) {
+        throw new AppError(MESSAGES_ERROR.AUTHENTICATION.JWT_TOKEN_MISSING, 401);
+    }
+        
     return authHeader;
 }
 
@@ -42,8 +42,21 @@ function retrievesTokenWithoutBearer(authHeader: string): string {
     // Extrai o token do cabeçalho Authorization. Ignora o tipo (Bearer) e pega apenas o token.
     const [, token] = authHeader.split(" ");
     if (!token) {
-        console.log("Middleware - Token não encontrado no cabeçalho Authorization");
         throw new AppError(MESSAGES_ERROR.AUTHENTICATION.JWT_TOKEN_MISSING, 401);
     }
+    
     return token;
+}
+
+function verifyToken(token: string, secret: string): TokenPayload {
+    try {
+        const { sub: customer_id, roles } = jwt.verify(token, secret) as TokenPayload;
+        return {
+            sub: customer_id,
+            roles
+        };
+
+    } catch (error) {
+        throw new AppError(MESSAGES_ERROR.AUTHENTICATION.JWT_TOKEN_INVALID, 401);
+    }
 }
