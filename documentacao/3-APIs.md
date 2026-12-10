@@ -10,6 +10,20 @@
 
 **Ciclo de vida da API (SDLC)**: planejamento, design, implementação, aplicação de testes, documentação, implantação, manutenção e encerramento.
 
+**CNAs (Cloud-Native Applications)**: são softwares projetados e construídos desde a origem para operar em ambientes de nuvem dinâmica (pública, privada ou híbrida). As APIs são o mecanismo central que torna as Cloud-Native Applications (CNAs) possíveis na prática. Como uma CNA é dividida em vários serviços independentes (microsserviços) e interfaces desacopladas, elas precisam de contratos claros e padronizados para conversar entre si e com o mundo externo.
+
+**IDEAL**: representa os cinco atributos fundamentais de arquitetura que uma aplicação e suas APIs devem ter para serem consideradas verdadeiramente Cloud-Native (nativas da nuvem) (livro2: pág.10):
+
+    + I – Isolated State (Estado Isolado): os serviços e APIs devem ser stateless (sem estado em memória). Qualquer dado persistente ou de sessão deve ficar isolado em bancos de dados externos, caches distribuídos (como Redis) ou storage, permitindo que qualquer instância da API seja destruída ou replicada sem perda de dados.
+
+    + D – Distribution (Distribuição): a aplicação é dividida em componentes menores e distribuídos (como microsserviços ou funções serverless) que se comunicam pela rede via APIs, evitando pontos únicos de falha e permitindo escalar apenas as partes com maior demanda.
+
+    + E – Elasticity (Elasticidade): capacidade de escalar recursos automaticamente para cima (aumentar réplicas em picos de acesso) e para baixo (reduzir contêineres em horários ociosos) com base em métricas em tempo real, otimizando custos na nuvem.
+
+    + A – Automated Management (Gerenciamento Automatizado): todo o ciclo de vida — desde o build, testes, deploy (CI/CD), provisionamento de infraestrutura (IaC) até a recuperação automática de falhas (self-healing) — ocorre sem intervenção manual.
+
+    + L – Loose Coupling (Baixo Acoplamento): os serviços dependem o mínimo possível da implementação interna uns dos outros. Eles interagem apenas por meio de contratos de API bem definidos (versionados) ou mensageria assíncrona (eventos/filas), permitindo evoluir ou substituir um serviço sem quebrar o restante do ecossistema.
+
 
 ## Estilo Rest/Restful
 
