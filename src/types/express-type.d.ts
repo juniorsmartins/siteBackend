@@ -17,11 +17,22 @@
  * req.user = { id: '123', roles: ['admin'] }) e os acesse nos seus Controllers com autocompletar e segurança de tipos, 
  * evitando o erro "Property 'user' does not exist on type 'Request'".
  */
-declare namespace Express {
-    export interface Request {
-        user?: {
-            id: string;
-            roles: string[];
-        }
-    }
+// declare namespace Express {
+//     export interface Request {
+//         user?: {
+//             id: string;
+//             roles: string[];
+//         }
+//     }
+// }
+
+export {};
+
+declare module "express-serve-static-core" {
+  interface Request {
+    user?: {
+      id: string;
+      roles: string[];
+    };
+  }
 }

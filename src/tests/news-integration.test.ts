@@ -3,11 +3,13 @@ import mongoose from 'mongoose';
 import { app } from '../server.ts';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { newsRepository } from '../repositories/news-repository.ts';
+import { customerRepository } from '../repositories/customer-repository.ts';
 import { connectInMemoryMongoDB, clearInMemoryMongoDB, disconnectInMemoryMongoDB } from './mongodb-in-memory.ts';
 import { newsFactory, generateToken, customerFactory } from './factories.ts';
 import { MESSAGES_ERROR } from '../errors/messages-error.ts';
 import { EDITORIAS, NEWS_RULES } from "../configs/news-constants-config.ts"; 
 import { CUSTOMER_ROLES } from "../configs/customer-constants-config.ts";
+import { hashedPassword } from '../utils/general-utils.ts';
 
 describe('News Integration Tests', () => {
 
@@ -15,13 +17,28 @@ describe('News Integration Tests', () => {
     afterEach(clearInMemoryMongoDB);
     afterAll(disconnectInMemoryMongoDB);
 
+    async function createToken(role: string) {
+        const roles = CUSTOMER_ROLES[role as keyof typeof CUSTOMER_ROLES];
+        const customerCreated = await customerRepository.create(
+            {
+                name: 'Customer de Teste',
+                email: 'admin@example.com',
+                password: await hashedPassword('password123'),
+                roles: [roles],
+            }
+        );
+        return generateToken(String(customerCreated._id), [role]);
+    }
+
     describe('Create', () => {
 
-        it('Deve criar uma notícia com sucesso.', async () => {
+        it('Admin deve criar uma notícia com sucesso.', async () => {
+            const token = await createToken(CUSTOMER_ROLES.ADMIN);
             const newsInput = newsFactory();
 
             const response = await request(app)
                 .post('/api/v1/news')
+                .set('Authorization', `Bearer ${token}`)
                 .send(newsInput);
 
             expect(response.status).toBe(201);
@@ -45,9 +62,15 @@ describe('News Integration Tests', () => {
 
             const newsInDb = await newsRepository.findById(response.body._id);
             expect(newsInDb).not.toBeNull();
+            expect(newsInDb).toMatchObject({
+                titulo: newsInput.titulo,
+                editoria: newsInput.editoria,
+                autor: newsInput.autor
+            });
         });
 
-        it('Deve lançar erro 400 por dados inválidos - Schema Validation.', async () => {
+        it('Admin deve lançar erro 400 por dados inválidos - Schema Validation.', async () => {
+            const token = await createToken(CUSTOMER_ROLES.ADMIN);
             const newsInput = newsFactory({
                 chapeu: 'C', titulo: 'T', linhaFina: 'L', conteudo: 'C',
                 autor: 'A', imagemUrl: 'I', imagemLegenda: 'L', linkOriginal: 'L'
@@ -55,26 +78,26 @@ describe('News Integration Tests', () => {
 
             const response = await request(app)
                 .post('/api/v1/news')
+                .set('Authorization', `Bearer ${token}`)
                 .send(newsInput);
 
             expect(response.status).toBe(400);
             expect(response.body.message).toBe(MESSAGES_ERROR.GENERAL.DATA_VALIDATION_ERRORS);
-            expect(response.body.issues.properties["chapeu"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_HAT_MIN_CARACTERES(NEWS_RULES.HAT.MIN_LENGTH));
-            expect(response.body.issues.properties["titulo"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_TITLE_MIN_CARACTERES(NEWS_RULES.TITLE.MIN_LENGTH));
-            expect(response.body.issues.properties["linhaFina"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_SUBHEADLINE_MIN_CARACTERES(NEWS_RULES.SUBHEADLINE.MIN_LENGTH));
-            expect(response.body.issues.properties["conteudo"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_CONTENT_MIN_CARACTERES(NEWS_RULES.CONTENT.MIN_LENGTH));
-            expect(response.body.issues.properties["autor"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_AUTHOR_MIN_CARACTERES(NEWS_RULES.AUTHOR.MIN_LENGTH));
-            expect(response.body.issues.properties["imagemUrl"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_IMAGE_URL_MIN_CARACTERES(NEWS_RULES.IMAGE_URL.MIN_LENGTH));
-            expect(response.body.issues.properties["imagemLegenda"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_IMAGE_CAPTION_MIN_CARACTERES(NEWS_RULES.IMAGE_CAPTION.MIN_LENGTH));
-            expect(response.body.issues.properties["linkOriginal"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_LINK_ORIGINAL_MIN_CARACTERES(NEWS_RULES.LINK_ORIGINAL.MIN_LENGTH));
+            
+            // asserções orientadas a tabela
+            const expectedIssues = [
+                { field: 'chapeu', message: MESSAGES_ERROR.NEWS.FIELD_HAT_MIN_CARACTERES(NEWS_RULES.HAT.MIN_LENGTH) },
+                { field: 'titulo', message: MESSAGES_ERROR.NEWS.FIELD_TITLE_MIN_CARACTERES(NEWS_RULES.TITLE.MIN_LENGTH) },
+                { field: 'linhaFina', message: MESSAGES_ERROR.NEWS.FIELD_SUBHEADLINE_MIN_CARACTERES(NEWS_RULES.SUBHEADLINE.MIN_LENGTH) },
+                { field: 'conteudo', message: MESSAGES_ERROR.NEWS.FIELD_CONTENT_MIN_CARACTERES(NEWS_RULES.CONTENT.MIN_LENGTH) },
+                { field: 'autor', message: MESSAGES_ERROR.NEWS.FIELD_AUTHOR_MIN_CARACTERES(NEWS_RULES.AUTHOR.MIN_LENGTH) },
+                { field: 'imagemUrl', message: MESSAGES_ERROR.NEWS.FIELD_IMAGE_URL_MIN_CARACTERES(NEWS_RULES.IMAGE_URL.MIN_LENGTH) },
+                { field: 'imagemLegenda', message: MESSAGES_ERROR.NEWS.FIELD_IMAGE_CAPTION_MIN_CARACTERES(NEWS_RULES.IMAGE_CAPTION.MIN_LENGTH) },
+                { field: 'linkOriginal', message: MESSAGES_ERROR.NEWS.FIELD_LINK_ORIGINAL_MIN_CARACTERES(NEWS_RULES.LINK_ORIGINAL.MIN_LENGTH) }
+            ];
+            for (const { field, message } of expectedIssues) {
+                expect(response.body.issues.properties[field].errors).toContain(message);
+            }
         });
     });
 
