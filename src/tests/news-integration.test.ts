@@ -53,14 +53,32 @@ describe('News Integration Tests', () => {
 
     describe('Create', () => {
 
-        it('Deve criar uma notícia com role ADMIN (autorizada).', async () => {
-            const token = await createValidToken(CUSTOMER_ROLES.ADMIN);
+        async function postNewsWithToken(token: string, payload: NewsInputData) {
+            return request(app)
+                .post(`/api/v1/news/`)
+                .set('Authorization', `Bearer ${token}`)
+                .send(payload);
+        }
+
+        it.each([
+            {
+                name: CUSTOMER_ROLES.ADMIN,
+                role: CUSTOMER_ROLES.ADMIN
+            },
+            {
+                name: CUSTOMER_ROLES.EDITOR,
+                role: CUSTOMER_ROLES.EDITOR
+            },
+            {
+                name: CUSTOMER_ROLES.JOURNALIST,
+                role: CUSTOMER_ROLES.JOURNALIST
+            }
+        ])
+        ('Deve criar uma notícia com role $name (autorizada).', async ({ role }) => {
+            const token = await createValidToken(role);
             const newsInput = newsFactory();
 
-            const response = await request(app)
-                .post('/api/v1/news')
-                .set('Authorization', `Bearer ${token}`)
-                .send(newsInput);
+            const response = await postNewsWithToken(token, newsInput);
 
             expect(response.status).toBe(201);
             expect(response.body).toHaveProperty('_id');
@@ -90,40 +108,6 @@ describe('News Integration Tests', () => {
             });
         });
 
-        it('Deve criar notícia com role EDITOR (autorizada).', async () => {
-            const token = await createValidToken(CUSTOMER_ROLES.EDITOR);
-            const newsInput = newsFactory();
-
-            const response = await request(app)
-                .post('/api/v1/news')
-                .set('Authorization', `Bearer ${token}`)
-                .send(newsInput);
-
-            expect(response.status).toBe(201);
-            expect(response.body).toHaveProperty('_id');
-
-            const newsInDb = await newsRepository.findById(response.body._id);
-            expect(newsInDb).not.toBeNull();
-            expect(newsInDb).toMatchObject({
-                titulo: newsInput.titulo,
-                editoria: newsInput.editoria,
-                autor: newsInput.autor
-            });
-        });
-
-        it('Deve criar notícia com role JOURNALIST (autorizada).', async () => {
-            const token = await createValidToken(CUSTOMER_ROLES.JOURNALIST);
-            const newsInput = newsFactory();
-
-            const response = await request(app)
-                .post('/api/v1/news')
-                .set('Authorization', `Bearer ${token}`)
-                .send(newsInput);
-
-            expect(response.status).toBe(201);
-            expect(response.body).toHaveProperty('_id');
-        });
-
         it('Admin deve lançar erro 400 por dados inválidos - Schema Validation.', async () => {
             const token = await createValidToken(CUSTOMER_ROLES.ADMIN);
             const newsInput = newsFactory({
@@ -131,10 +115,7 @@ describe('News Integration Tests', () => {
                 autor: 'A', imagemUrl: 'I', imagemLegenda: 'L', linkOriginal: 'L'
             });
 
-            const response = await request(app)
-                .post('/api/v1/news')
-                .set('Authorization', `Bearer ${token}`)
-                .send(newsInput);
+            const response = await postNewsWithToken(token, newsInput);
 
             expect(response.status).toBe(400);
             expect(response.body.message).toBe(MESSAGES_ERROR.GENERAL.DATA_VALIDATION_ERRORS);
@@ -165,30 +146,28 @@ describe('News Integration Tests', () => {
             expect(response.body).toContain(MESSAGES_ERROR.AUTHENTICATION.JWT_TOKEN_MISSING);
         });
 
-        it('Deve lançar erro 401 quando o token for inválido (assinatura incorreta).', async () => {
-            const invalidToken = await createInvalidToken(CUSTOMER_ROLES.ADMIN);
+        it.each([
+            { 
+                name: '401 por token inválido (assinatura incorreta).', 
+                tokenFactory: () => createInvalidToken(CUSTOMER_ROLES.ADMIN), 
+                message: MESSAGES_ERROR.AUTHENTICATION.JWT_TOKEN_INVALID,
+                expected: 401
+            },
+            {
+                name: '403 por role USER (sem permissão).',
+                tokenFactory: () => createValidToken(CUSTOMER_ROLES.USER),
+                message: MESSAGES_ERROR.AUTHORIZATION.NOT_AUTHORIZED_ACCESS,
+                expected: 403
+            }
+        ])
+        ('Deve lançar erro $name ', async ({ tokenFactory, message, expected }) => {
+            const token = await tokenFactory();
             const newsInput = newsFactory();
 
-            const response = await request(app)
-                .post('/api/v1/news')
-                .set('Authorization', `Bearer ${invalidToken}`)
-                .send(newsInput);
+            const response = await postNewsWithToken(token, newsInput);
 
-            expect(response.status).toBe(401);
-            expect(response.body).toContain(MESSAGES_ERROR.AUTHENTICATION.JWT_TOKEN_INVALID);
-        });
-
-        it('Deve lançar erro 403 para role USER (sem permissão).', async () => {
-            const token = await createValidToken(CUSTOMER_ROLES.USER);
-            const newsInput = newsFactory();
-
-            const response = await request(app)
-                .post('/api/v1/news')
-                .set('Authorization', `Bearer ${token}`)
-                .send(newsInput);
-
-            expect(response.status).toBe(403);
-            expect(response.body).toContain(MESSAGES_ERROR.AUTHORIZATION.NOT_AUTHORIZED_ACCESS);
+            expect(response.status).toBe(expected);
+            expect(response.body).toContain(message);
         });
     });
 
