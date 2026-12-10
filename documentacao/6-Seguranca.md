@@ -67,7 +67,7 @@ npm install -D @types/jsonwebtoken@9.0.10
 .env # adicionado segredos
 auth-config.ts 
 messages_error.ts # adicionado mensagens padrão
-login-route.ts
+routes/login-route.ts
 routes/index.ts # adicionada rota
 login-controller.ts
 login-service.ts
@@ -75,6 +75,11 @@ login-schema-validation.ts
 authenticated-middleware.ts
 types/express-type.d.ts # extende o Request do Express para adicionar usuário de autenticação
 tests/factories.ts # genereteToken - cria token para usar nos testes.
+package.json # adição de "test": "node --env-file=.env ./node_modules/vitest/vitest.mjs run"
+authorized-middleware.ts
+# Agora precisa ir nas rotas e adicionar quais ROLES precisa ter em cada uma. 
+news-route.ts 
+customer-route.ts
 
 OBS: altere o script de test no pachage.json para: "test": "node --env-file=.env ./node_modules/vitest/vitest.mjs run"
 OBS: O importate foi usar o --env-file=.env para os testes carregarem as variáveis do arquivo .env usadas para gerar o token.
@@ -101,3 +106,32 @@ OBS: O importate foi usar o --env-file=.env para os testes carregarem as variáv
 14. [Certificado TLS gratuito](https://letsencrypt.org/);
 15. []();
 16. []();
+
+
+** Rascunho 
+
+** NEWS **
+Create - All (ADMIN, EDITOR, JORNALISTA)
+Read - All (ADMIN, EDITOR, JORNALISTA, USER)
+Update - All (ADMIN, EDITOR) e Single (JORNALISTA)
+Delete - All (ADMIN, EDITOR) e Single (JORNALISTA)
+Search - All (ADMIN, EDITOR, JORNALISTA, USER)
+
+** CUSTOMER **
+Create - All
+Read - All (ADMIN) e Single (EDITOR, JORNALISTA, USER)
+Update - Single 
+Delete - All (ADMIN) e Single (EDITOR, JORNALISTA, USER)
+Search - All (ADMIN) e Single (EDITOR, JORNALISTA, USER)
+
+** LOGIN ** 
+Login - All
+Update Role - All (ADMIN) 
+Logout - All
+
+** CONTACTS ** 
+Create - All
+Read - All (ADMIN, EDITOR) 
+Update - All (ADMIN, EDITOR)
+Delete - All (ADMIN)
+

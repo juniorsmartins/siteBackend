@@ -10,6 +10,18 @@ export const MESSAGES_ERROR = Object.freeze({
         INTERNAL_ERROR: "Ocorreu um erro interno no servidor. Tente novamente mais tarde."
     },
 
+    AUTHENTICATION: {
+        INVALID_CREDENTIALS: "Não autenticado! Email ou senha inválidos.",
+        JWT_SECRET_NOT_CONFIGURED: "JWT_SECRET não configurado.",
+        JWT_EXPIRES_IN_NOT_CONFIGURED: "JWT_EXPIRES_IN não configurado.",
+        JWT_TOKEN_MISSING: "JWT token não fornecido.",
+        JWT_TOKEN_INVALID: "JWT token inválido."
+    },
+
+    AUTHORIZATION: {
+        NOT_AUTHORIZED_ACCESS: "Não autorizado acesso ao recurso. Proibido por falta de permissão."
+    },
+
     PAGINATION: {
         NUM_PAGE_MUST_BE_INTEGER: "numPage deve ser número inteiro.",
         NUM_PAGE_MUST_BE_GREATER_THAN_ZERO: "numPage deve ser um número maior que 0.",
@@ -57,14 +69,6 @@ export const MESSAGES_ERROR = Object.freeze({
         FIELD_EMAIL_ALREADY_EXISTS: "O e-mail fornecido já está em uso.",
         FIELD_PASSWORD_MIN_CARACTERES: (min = CUSTOMER_RULES.PASSWORD.MIN_LENGTH) => `A senha deve ter no mínimo ${min} caracteres.`,
         FIELD_PASSWORD_MAX_CARACTERES: (max = CUSTOMER_RULES.PASSWORD.MAX_LENGTH) => `A senha deve ter no máximo ${max} caracteres.`
-    },
-
-    LOGIN: {
-        INVALID_CREDENTIALS: "Não autorizado! Credenciais inválidas.",
-        JWT_SECRET_NOT_CONFIGURED: "JWT_SECRET não configurado.",
-        JWT_EXPIRES_IN_NOT_CONFIGURED: "JWT_EXPIRES_IN não configurado.",
-        JWT_TOKEN_MISSING: "JWT token não fornecido.",
-        JWT_TOKEN_INVALID: "JWT token inválido."
     }
 });
 

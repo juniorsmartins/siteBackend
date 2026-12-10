@@ -37,7 +37,7 @@ export class LoginService implements ILoginService {
     private async checkExistenceCustomer(email: string): Promise<CustomerOutputLean> {
         const customer = await this.customerReadRepository.findByEmail(email);
         if (!customer) {
-            throw new AppError(MESSAGES_ERROR.LOGIN.INVALID_CREDENTIALS, 401); // Não lança 404 not-found para dificultar para o usuário. Assim não sabe se errou email ou senha.
+            throw new AppError(MESSAGES_ERROR.AUTHENTICATION.INVALID_CREDENTIALS, 401); // Não lança 404 not-found para dificultar para o usuário. Assim não sabe se errou email ou senha.
         }
         return customer;
     }
@@ -45,7 +45,7 @@ export class LoginService implements ILoginService {
     private async comparePassword(password: string, hashedPassword: string): Promise<void> {
         const isPasswordValid = await compare(password, hashedPassword);
         if (!isPasswordValid) {
-            throw new AppError(MESSAGES_ERROR.LOGIN.INVALID_CREDENTIALS, 401);
+            throw new AppError(MESSAGES_ERROR.AUTHENTICATION.INVALID_CREDENTIALS, 401);
         }
     }
 

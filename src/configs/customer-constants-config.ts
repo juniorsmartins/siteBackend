@@ -11,6 +11,7 @@ export const CUSTOMER_RULES = Object.freeze({
 
 export const CUSTOMER_ROLES = Object.freeze({
     ADMIN: "admin",
+    EDITOR: "editor",
+    JORNALISTA: "jornalista",
     USER: "user",
-    EDITOR: "editor"
 });
