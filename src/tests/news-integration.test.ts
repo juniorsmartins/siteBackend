@@ -12,6 +12,7 @@ import { CUSTOMER_ROLES } from "../configs/customer-constants-config.ts";
 import { hashedPassword } from '../utils/general-utils.ts';
 import jwt from 'jsonwebtoken';
 import { randomUUID } from 'node:crypto';
+import { NewsInputData } from '../schemas/news-schema.ts';
 
 describe('News Integration Tests', () => {
 
@@ -240,8 +241,16 @@ describe('News Integration Tests', () => {
 
     describe('Update', () => {
 
+        async function putNewsWithToken(id: string, token: string, payload: NewsInputData) {
+            return request(app)
+                .put(`/api/v1/news/${id}`)
+                .set('Authorization', `Bearer ${token}`)
+                .send(payload);
+        }
+
         it('Deve atualizar uma notícia com role ADMIN (autorizada).', async () => {
             const newsInput = newsFactory();
+            const token = await createValidToken(CUSTOMER_ROLES.ADMIN);
             const newsCreated = await newsRepository.create(newsInput);
 
             const newsUpdate = newsFactory({ 
@@ -258,12 +267,7 @@ describe('News Integration Tests', () => {
                 editoria: 'esportes' 
             });
 
-            const token = await createValidToken(CUSTOMER_ROLES.ADMIN);
-
-            const response = await request(app)
-                .put(`/api/v1/news/${newsCreated._id}`)
-                .set('Authorization', `Bearer ${token}`)
-                .send(newsUpdate);
+            const response = await putNewsWithToken(newsCreated._id.toString(), token, newsUpdate);
 
             expect(response.status).toBe(200);
             expect(response.body).toMatchObject({
@@ -285,6 +289,7 @@ describe('News Integration Tests', () => {
 
         it('Deve lançar erro 400 por dados inválidos - Schema Validation.', async () => {
             const newsInput = newsFactory();
+            const token = await createValidToken(CUSTOMER_ROLES.ADMIN);
             const newsCreated = await newsRepository.create(newsInput);
 
             const newsUpdate = newsFactory({ 
@@ -301,9 +306,7 @@ describe('News Integration Tests', () => {
                 editoria: 'entretenimento' 
             });
 
-            const response = await request(app)
-                .put(`/api/v1/news/${newsCreated._id}`)
-                .send(newsUpdate);
+            const response = await putNewsWithToken(newsCreated._id.toString(), token, newsUpdate);
 
             expect(response.body.message).toBe(MESSAGES_ERROR.GENERAL.DATA_VALIDATION_ERRORS);
             expect(response.body.issues.properties["chapeu"].errors)
@@ -325,14 +328,10 @@ describe('News Integration Tests', () => {
 
         it('Deve lançar erro 400 por ID inválido.', async () => {
             const invalidId = 'invalidId';
+            const token = await createValidToken(CUSTOMER_ROLES.ADMIN);
             const newsInput = newsFactory();
 
-            const token = generateToken(invalidId, [CUSTOMER_ROLES.ADMIN]); 
-
-            const response = await request(app)
-                .put(`/api/v1/news/${invalidId}`)
-                .set('Authorization', `Bearer ${token}`)
-                .send(newsInput);
+            const response = await putNewsWithToken(invalidId, token, newsInput);
 
             expect(response.status).toBe(400);
             expect(response.body.issues.properties["id"].errors).toContain(MESSAGES_ERROR.GENERAL.INVALID_ID);
@@ -340,18 +339,51 @@ describe('News Integration Tests', () => {
 
         it('Deve lançar erro 404 por ID não encontrado.', async () => {
             const notFoundId = new mongoose.Types.ObjectId(); 
+            const token = await createValidToken(CUSTOMER_ROLES.ADMIN);
             const newsInput = newsFactory();
 
-            const token = generateToken(notFoundId.toString(), [CUSTOMER_ROLES.ADMIN]); 
-
-            const response = await request(app)
-                .put(`/api/v1/news/${notFoundId}`)
-                .set('Authorization', `Bearer ${token}`)
-                .send(newsInput);
+            const response = await putNewsWithToken(notFoundId.toString(), token, newsInput);
 
             expect(response.status).toBe(404);
             expect(response.body).toContain(MESSAGES_ERROR.NEWS.NOT_FOUND);
         });
+
+        it('Deve lançar erro 401 quando o token não for fornecido.', async () => {
+            const id = new mongoose.Types.ObjectId();
+            const newsInput = newsFactory();
+
+            const response = await request(app)
+                .put(`/api/v1/news/${id}`)
+                .set('Authorization', `Bearer`)
+                .send(newsInput);
+
+            expect(response.status).toBe(401);
+            expect(response.body).toContain(MESSAGES_ERROR.AUTHENTICATION.JWT_TOKEN_MISSING);
+        });
+
+        it.each([
+            { name: '401 por token inválido (assinatura incorreta)', 
+                tokenFactory: () => createInvalidToken(CUSTOMER_ROLES.ADMIN), 
+                message: MESSAGES_ERROR.AUTHENTICATION.JWT_TOKEN_INVALID,
+                expected: 401
+            },
+            {
+                name: '403 por role USER (sem permissão).',
+                tokenFactory: () => createValidToken(CUSTOMER_ROLES.USER),
+                message: MESSAGES_ERROR.AUTHORIZATION.NOT_AUTHORIZED_ACCESS,
+                expected: 403
+            }
+        ])
+        ('Deve lançar erro %s', async ({ tokenFactory, message, expected }) => {
+            const id = new mongoose.Types.ObjectId();
+            const token = await tokenFactory();
+            
+            const response = await putNewsWithToken(String(id), token, newsFactory());
+
+            expect(response.status).toBe(expected);
+            expect(response.body).toContain(message);
+        }) 
+
     });
 
     describe('DeleteById', () => {
