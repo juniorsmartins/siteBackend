@@ -111,7 +111,7 @@ OBS: O importate foi usar o --env-file=.env para os testes carregarem as variáv
 ** Rascunho 
 
 ** NEWS **
-Create - All (ADMIN, EDITOR, JORNALISTA)
+Create - All (ADMIN, EDITOR, JOURNALIST)
 Read - All (ADMIN, EDITOR, JORNALISTA, USER)
 Update - All (ADMIN, EDITOR) e Single (JORNALISTA)
 Delete - All (ADMIN, EDITOR) e Single (JORNALISTA)

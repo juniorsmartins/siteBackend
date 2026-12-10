@@ -33,13 +33,22 @@ const newsCreateController = new NewsCreateController(newsCreateService);
 const newsSearchService = new NewsSearchService(newsRepository);
 const newsSearchController = new NewsSearchController(newsSearchService);
 
-newsRouter.delete("/:id", authenticatedMiddleware, authorizedMiddleware([
-    CUSTOMER_ROLES.ADMIN, CUSTOMER_ROLES.EDITOR
-]), newsDeleteController.deleteById.bind(newsDeleteController));
+newsRouter.post("/", 
+    validateSchemaMiddleware(newsSchemaCreateValidation), 
+    authenticatedMiddleware,
+    authorizedMiddleware([CUSTOMER_ROLES.ADMIN, CUSTOMER_ROLES.EDITOR, CUSTOMER_ROLES.JOURNALIST]), 
+    newsCreateController.create.bind(newsCreateController)
+);
+
+newsRouter.delete("/:id", 
+    authenticatedMiddleware, 
+    authorizedMiddleware([CUSTOMER_ROLES.ADMIN, CUSTOMER_ROLES.EDITOR]), 
+    newsDeleteController.deleteById.bind(newsDeleteController)
+);
 
 newsRouter.get("/:id", newsReadController.findById.bind(newsReadController));
 newsRouter.put("/:id", validateSchemaMiddleware(newsSchemaUpdateValidation), newsUpdateController.updateById.bind(newsUpdateController));
-newsRouter.post("/", validateSchemaMiddleware(newsSchemaCreateValidation), newsCreateController.create.bind(newsCreateController));
+
 newsRouter.get("/", validateSchemaMiddleware(searchQueryValidation, "query"), newsSearchController.searchOffsetBased.bind(newsSearchController));
 
 export { newsRouter };
