@@ -248,9 +248,19 @@ describe('News Integration Tests', () => {
                 .send(payload);
         }
 
-        it('Deve atualizar uma notícia com role ADMIN (autorizada).', async () => {
+        it.each([
+            { 
+                name: CUSTOMER_ROLES.ADMIN,
+                tokenFactory: () => createValidToken(CUSTOMER_ROLES.ADMIN), 
+            },
+            {
+                name: CUSTOMER_ROLES.EDITOR,
+                tokenFactory: () => createValidToken(CUSTOMER_ROLES.EDITOR),
+            }
+        ])
+        ('Deve atualizar uma notícia com role $name (autorizada).', async ({ tokenFactory }) => {
             const newsInput = newsFactory();
-            const token = await createValidToken(CUSTOMER_ROLES.ADMIN);
+            const token = await tokenFactory();
             const newsCreated = await newsRepository.create(newsInput);
 
             const newsUpdate = newsFactory({ 
@@ -285,6 +295,12 @@ describe('News Integration Tests', () => {
             });
             expect(response.headers['content-type']).toMatch(/application\/json/);
 
+            const updatedInDb = await newsRepository.findById(newsCreated._id);
+            expect(updatedInDb).toMatchObject({
+                titulo: newsUpdate.titulo,
+                editoria: newsUpdate.editoria,
+                autor: newsUpdate.autor
+            });
         });
 
         it('Deve lançar erro 400 por dados inválidos - Schema Validation.', async () => {
@@ -309,43 +325,49 @@ describe('News Integration Tests', () => {
             const response = await putNewsWithToken(newsCreated._id.toString(), token, newsUpdate);
 
             expect(response.body.message).toBe(MESSAGES_ERROR.GENERAL.DATA_VALIDATION_ERRORS);
-            expect(response.body.issues.properties["chapeu"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_HAT_MAX_CARACTERES(NEWS_RULES.HAT.MAX_LENGTH));
-            expect(response.body.issues.properties["titulo"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_TITLE_MAX_CARACTERES(NEWS_RULES.TITLE.MAX_LENGTH));
-            expect(response.body.issues.properties["linhaFina"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_SUBHEADLINE_MAX_CARACTERES(NEWS_RULES.SUBHEADLINE.MAX_LENGTH));
-            expect(response.body.issues.properties["autor"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_AUTHOR_MAX_CARACTERES(NEWS_RULES.AUTHOR.MAX_LENGTH));
-            expect(response.body.issues.properties["imagemUrl"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_IMAGE_URL_MIN_CARACTERES(NEWS_RULES.IMAGE_URL.MIN_LENGTH));
-            expect(response.body.issues.properties["imagemLegenda"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_IMAGE_CAPTION_MAX_CARACTERES(NEWS_RULES.IMAGE_CAPTION.MAX_LENGTH));
-            expect(response.body.issues.properties["linkOriginal"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_LINK_ORIGINAL_MIN_CARACTERES(NEWS_RULES.LINK_ORIGINAL.MIN_LENGTH));
             expect(response.headers['content-type']).toMatch(/application\/json/);
+    
+            const expectedIssues = [
+                ["chapeu", MESSAGES_ERROR.NEWS.FIELD_HAT_MAX_CARACTERES(NEWS_RULES.HAT.MAX_LENGTH)],
+                ["titulo", MESSAGES_ERROR.NEWS.FIELD_TITLE_MAX_CARACTERES(NEWS_RULES.TITLE.MAX_LENGTH)],
+                ["linhaFina", MESSAGES_ERROR.NEWS.FIELD_SUBHEADLINE_MAX_CARACTERES(NEWS_RULES.SUBHEADLINE.MAX_LENGTH)],
+                ["autor", MESSAGES_ERROR.NEWS.FIELD_AUTHOR_MAX_CARACTERES(NEWS_RULES.AUTHOR.MAX_LENGTH)],
+                ["imagemUrl", MESSAGES_ERROR.NEWS.FIELD_IMAGE_URL_MIN_CARACTERES(NEWS_RULES.IMAGE_URL.MIN_LENGTH)],
+                ["imagemLegenda", MESSAGES_ERROR.NEWS.FIELD_IMAGE_CAPTION_MAX_CARACTERES(NEWS_RULES.IMAGE_CAPTION.MAX_LENGTH)],
+                ["linkOriginal", MESSAGES_ERROR.NEWS.FIELD_LINK_ORIGINAL_MIN_CARACTERES(NEWS_RULES.LINK_ORIGINAL.MIN_LENGTH)],
+            ] as const;
+            for (const [field, msg] of expectedIssues) {
+                expect(response.body.issues.properties[field].errors).toContain(msg);
+            }
         });
 
-        it('Deve lançar erro 400 por ID inválido.', async () => {
-            const invalidId = 'invalidId';
+        it.each([
+            {
+                name: '400 por ID inválido.',
+                id: 'invalidId',
+                expected: 400,
+                assert: (body: any) => {
+                    expect(body.issues.properties["id"].errors)
+                    .toContain(MESSAGES_ERROR.GENERAL.INVALID_ID);
+                }
+            },
+            {
+                name: '404 por ID não encontrado.',
+                id: new mongoose.Types.ObjectId().toString(),
+                expected: 404,
+                assert: (body: any) => {
+                    expect(body).toContain(MESSAGES_ERROR.NEWS.NOT_FOUND);
+                }
+            }
+        ])
+        ('Deve lançar erro $name ', async ({ id, expected, assert }) => {
             const token = await createValidToken(CUSTOMER_ROLES.ADMIN);
             const newsInput = newsFactory();
 
-            const response = await putNewsWithToken(invalidId, token, newsInput);
+            const response = await putNewsWithToken(id, token, newsInput);
 
-            expect(response.status).toBe(400);
-            expect(response.body.issues.properties["id"].errors).toContain(MESSAGES_ERROR.GENERAL.INVALID_ID);
-        });
-
-        it('Deve lançar erro 404 por ID não encontrado.', async () => {
-            const notFoundId = new mongoose.Types.ObjectId(); 
-            const token = await createValidToken(CUSTOMER_ROLES.ADMIN);
-            const newsInput = newsFactory();
-
-            const response = await putNewsWithToken(notFoundId.toString(), token, newsInput);
-
-            expect(response.status).toBe(404);
-            expect(response.body).toContain(MESSAGES_ERROR.NEWS.NOT_FOUND);
+            expect(response.status).toBe(expected);
+            assert(response.body);
         });
 
         it('Deve lançar erro 401 quando o token não for fornecido.', async () => {
@@ -362,7 +384,8 @@ describe('News Integration Tests', () => {
         });
 
         it.each([
-            { name: '401 por token inválido (assinatura incorreta)', 
+            { 
+                name: '401 por token inválido (assinatura incorreta)', 
                 tokenFactory: () => createInvalidToken(CUSTOMER_ROLES.ADMIN), 
                 message: MESSAGES_ERROR.AUTHENTICATION.JWT_TOKEN_INVALID,
                 expected: 401
@@ -374,16 +397,15 @@ describe('News Integration Tests', () => {
                 expected: 403
             }
         ])
-        ('Deve lançar erro %s', async ({ tokenFactory, message, expected }) => {
+        ('Deve lançar erro $name ', async ({ tokenFactory, message, expected }) => {
             const id = new mongoose.Types.ObjectId();
             const token = await tokenFactory();
-            
+
             const response = await putNewsWithToken(String(id), token, newsFactory());
 
             expect(response.status).toBe(expected);
             expect(response.body).toContain(message);
         }) 
-
     });
 
     describe('DeleteById', () => {
