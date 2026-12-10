@@ -115,7 +115,7 @@ Create - All (ADMIN, EDITOR, JOURNALIST)
 Read - All 
 Update - All (ADMIN, EDITOR) e Single (JORNALISTA)
 Delete - All (ADMIN, EDITOR) e Single (JORNALISTA)
-Search - All (ADMIN, EDITOR, JORNALISTA, USER)
+Search - All 
 
 ** CUSTOMER **
 Create - All
