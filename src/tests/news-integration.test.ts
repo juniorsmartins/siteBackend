@@ -567,7 +567,22 @@ describe('News Integration Tests', () => {
             expect(response.headers['content-type']).toMatch(/application\/json/);
         });
 
-        it('Deve pesquisar notícias com paginação e limite de itens com sucesso I.', async () => {
+
+        it.each([
+            {
+                name: 'página 2 com limite 4 e encontrar 1 notícia.',
+                query: { numPage: 2, numLimitItemsPerPage: 4 },
+                expected: 200,
+                expectedLength: 1
+            },
+            {
+                name: 'página 1 com limite 2 e encontrar 2 notícias.',
+                query: { numPage: 1, numLimitItemsPerPage: 2 },
+                expected: 200,
+                expectedLength: 2
+            }
+        ])
+        ('Deve pesquisar $name', async ({ query, expected, expectedLength }) => {
             const news1 = newsFactory({ linhaFina: 'Linha Fina 1 teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia' });
             const news2 = newsFactory({ linhaFina: 'Linha Fina 2 teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia' });
             const news3 = newsFactory({ linhaFina: 'Linha Fina 3 teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia' });
@@ -582,32 +597,10 @@ describe('News Integration Tests', () => {
 
             const response = await request(app)
                 .get('/api/v1/news')
-                .query({ numPage: 1, numLimitItemsPerPage: 2 });
+                .query(query);
             
-            expect(response.status).toBe(200);
-            expect(response.body.news).toHaveLength(2);
-            expect(response.headers['content-type']).toMatch(/application\/json/);
-        });
-
-        it('Deve pesquisar notícias com paginação e limite de itens com sucesso II.', async () => {
-            const news1 = newsFactory({ linhaFina: 'Linha Fina 1 teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia' });
-            const news2 = newsFactory({ linhaFina: 'Linha Fina 2 teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia' });
-            const news3 = newsFactory({ linhaFina: 'Linha Fina 3 teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia' });
-            const news4 = newsFactory({ linhaFina: 'Linha Fina 4 teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia' });
-            const news5 = newsFactory({ linhaFina: 'Linha Fina 5 teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia' });
-
-            await newsRepository.create(news1);
-            await newsRepository.create(news2);
-            await newsRepository.create(news3);
-            await newsRepository.create(news4);
-            await newsRepository.create(news5);
-
-            const response = await request(app)
-                .get('/api/v1/news')
-                .query({ numPage: 2, numLimitItemsPerPage: 4 });
-            
-            expect(response.status).toBe(200);
-            expect(response.body.news).toHaveLength(1);
+            expect(response.status).toBe(expected);
+            expect(response.body.news).toHaveLength(expectedLength);
             expect(response.headers['content-type']).toMatch(/application\/json/);
         });        
 
