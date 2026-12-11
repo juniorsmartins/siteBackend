@@ -707,7 +707,46 @@ describe('News Integration Tests', () => {
                 })
             );
             expect(response.headers['content-type']).toMatch(/application\/json/);
-        });        
+        });
+
+        it.each([
+            {
+                name: 'por parte do title e com case-insensitive.',
+                query: { title: 'cuiabá arsenal' }
+            },
+            {
+                name: 'por parte do subHeadLine e com case-insensitive.',
+                query: { subHeadLine: 'notícia' }
+            }
+        ])
+        ('Deve pesquisar $name', async ({ query }) => {
+            await createNewsMany([
+                { titulo: 'Cuiabá Arsenal vence campeonato brasileiro' },
+                { titulo: 'Outro título de notícia para não corresponder' },
+                { linhaFina: 'Linha fina para não corresponder busca parcial teste aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' },
+                { linhaFina: 'Outra linha fina de notícia para não corresponder teste aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' }
+            ]);
+
+            const response = await request(app)
+                .get('/api/v1/news')
+                .query(query);
+
+            expect(response.status).toBe(200);
+            expect(response.body.totalRecords).toBe(1);
+        });
+
+        it('Deve retornar lista vazia sem correspondência.', async () => {
+            const response = await request(app)
+                .get('/api/v1/news')
+                .query({
+                    title: 'Título inexistente que possui para retornar vazio'
+                });
+
+            expect(response.status).toBe(200);
+            expect(response.body.news).toEqual([]);
+            expect(response.body.totalRecords).toBe(0);
+            expect(response.body.currentPage).toBe(1);
+        });
 
         it.each([
             {
@@ -810,45 +849,6 @@ describe('News Integration Tests', () => {
             expect(response.status).toBe(expected);
             expect(response.body.issues.properties[field].errors)
                 .toContain(message);
-        });
-
-        it('Deve retornar lista vazia sem correspondência.', async () => {
-            const response = await request(app)
-                .get('/api/v1/news')
-                .query({
-                    title: 'Título inexistente que possui para retornar vazio'
-                });
-
-            expect(response.status).toBe(200);
-            expect(response.body.news).toEqual([]);
-            expect(response.body.totalRecords).toBe(0);
-            expect(response.body.currentPage).toBe(1);
-        });
-
-        it.each([
-            {
-                name: 'por parte do title e com case-insensitive.',
-                query: { title: 'cuiabá arsenal' }
-            },
-            {
-                name: 'por parte do subHeadLine e com case-insensitive.',
-                query: { subHeadLine: 'notícia' }
-            }
-        ])
-        ('Deve pesquisar $name', async ({ query }) => {
-            await createNewsMany([
-                { titulo: 'Cuiabá Arsenal vence campeonato brasileiro' },
-                { titulo: 'Outro título de notícia para não corresponder' },
-                { linhaFina: 'Linha fina para não corresponder busca parcial teste aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' },
-                { linhaFina: 'Outra linha fina de notícia para não corresponder teste aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' }
-            ]);
-
-            const response = await request(app)
-                .get('/api/v1/news')
-                .query(query);
-
-            expect(response.status).toBe(200);
-            expect(response.body.totalRecords).toBe(1);
         });
     });
 });
