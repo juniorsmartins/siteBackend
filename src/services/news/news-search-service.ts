@@ -2,7 +2,7 @@ import type { QueryFilter } from 'mongoose';
 import type { INewsSearchRepository } from '../../repositories/news-repository.ts';
 import type { NewsOutputLean, NewsSchemaType } from '../../schemas/news-schema.ts';
 import type { EditoriaType } from '../../types/editoria-type.ts';
-import { calculateSkipPage } from '../../utils/general-utils.ts';
+import { calculateSkipPage, escapeRegex, calculateTotalPages } from '../../utils/general-utils.ts';
 
 export interface INewsSearchService {
     searchOffsetBased(params: { section?: EditoriaType; title?: string; subHeadLine?: string; numPage: number; numLimitItemsPerPage: number }): Promise<any>;
@@ -65,7 +65,7 @@ export class NewsSearchService implements INewsSearchService {
             section: news.editoria, 
         }));
 
-        const totalPages = Math.ceil((totalRecords || 0) / numLimitItemsPerPage) || 1;
+        const totalPages = calculateTotalPages(totalRecords, numLimitItemsPerPage);
 
         return {
             news: newsTranslated, 
@@ -75,8 +75,4 @@ export class NewsSearchService implements INewsSearchService {
             numLimitItemsPerPage: numLimitItemsPerPage
         };
     };
-}
-
-function escapeRegex(value: string): string {
-    return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
