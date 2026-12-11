@@ -481,6 +481,15 @@ describe('News Integration Tests', () => {
 
     describe('Search', () => {
 
+        async function createNewsMany(overrides: Partial<NewsInputData>[]
+        ): Promise<void> {
+            await Promise.all(
+                overrides.map((override) =>
+                    newsRepository.create(newsFactory(override))
+                )
+            );
+        }
+
         it('Deve pesquisar notícias por editoria com sucesso.', async () => {
             const news1 = newsFactory({ editoria: 'geral' });
             const news2 = newsFactory({ editoria: 'esportes' });
@@ -504,18 +513,6 @@ describe('News Integration Tests', () => {
                 ])
             );
             expect(response.headers['content-type']).toMatch(/application\/json/);
-        });
-
-        it('Deve lançar erro 400 por pesquisar editoria com valor desconhecido.', async () => {
-            const unknownSection = 'unknown';
-
-            const response = await request(app)
-                .get('/api/v1/news')
-                .query({ section: `${unknownSection}`});
-            
-            expect(response.status).toBe(400);
-            expect(response.body.issues.properties["section"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_SECTION_INVALID(EDITORIAS));
         });
 
         it('Deve pesquisar notícias por título com sucesso.', async () => {
@@ -543,30 +540,6 @@ describe('News Integration Tests', () => {
             expect(response.headers['content-type']).toMatch(/application\/json/);
         });
 
-        it('Deve lançar erro 400 por pesquisar título com valor acima do limite máximo.', async () => {
-            const titleAboveMax = 'a'.repeat(NEWS_RULES.TITLE.MAX_LENGTH + 1);
-
-            const response = await request(app)
-                .get('/api/v1/news')
-                .query({ title: `${titleAboveMax}`});
-            
-            expect(response.status).toBe(400);
-            expect(response.body.issues.properties["title"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_TITLE_MAX_CARACTERES(NEWS_RULES.TITLE.MAX_LENGTH));
-        });
-
-        it('Deve lançar erro 400 por pesquisar título com valor abaixo do limite mínimo.', async () => {
-            const titleBelowMin = 'a'.repeat(NEWS_RULES.TITLE.MIN_LENGTH - 1);
-
-            const response = await request(app)
-                .get('/api/v1/news')
-                .query({ title: `${titleBelowMin}`});
-            
-            expect(response.status).toBe(400);
-            expect(response.body.issues.properties["title"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_TITLE_MIN_CARACTERES(NEWS_RULES.TITLE.MIN_LENGTH));
-        });
-
         it('Deve pesquisar notícias por linha fina com sucesso.', async () => {
             const news1 = newsFactory({ linhaFina: 'Linha Fina 1 teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia' });
             const news2 = newsFactory({ linhaFina: 'Linha Fina 2 teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia' });
@@ -592,30 +565,6 @@ describe('News Integration Tests', () => {
                 ])
             );
             expect(response.headers['content-type']).toMatch(/application\/json/);
-        });
-
-        it('Deve lançar erro 400 por pesquisar linha fina com valor acima do limite máximo.', async () => {
-            const subheadlineAboveMax = 'a'.repeat(NEWS_RULES.SUBHEADLINE.MAX_LENGTH + 1);
-
-            const response = await request(app)
-                .get('/api/v1/news')
-                .query({ subHeadLine: `${subheadlineAboveMax}`});
-            
-            expect(response.status).toBe(400);
-            expect(response.body.issues.properties["subHeadLine"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_SUBHEADLINE_MAX_CARACTERES(NEWS_RULES.SUBHEADLINE.MAX_LENGTH));
-        });
-
-        it('Deve lançar erro 400 por pesquisar linha fina com valor abaixo do limite mínimo.', async () => {
-            const subheadlineBelowMin = 'a'.repeat(NEWS_RULES.SUBHEADLINE.MIN_LENGTH - 1);
-
-            const response = await request(app)
-                .get('/api/v1/news')
-                .query({ subHeadLine: `${subheadlineBelowMin}`});
-            
-            expect(response.status).toBe(400);
-            expect(response.body.issues.properties["subHeadLine"].errors)
-                .toContain(MESSAGES_ERROR.NEWS.FIELD_SUBHEADLINE_MIN_CARACTERES(NEWS_RULES.SUBHEADLINE.MIN_LENGTH));
         });
 
         it('Deve pesquisar notícias com paginação e limite de itens com sucesso I.', async () => {
@@ -660,72 +609,109 @@ describe('News Integration Tests', () => {
             expect(response.status).toBe(200);
             expect(response.body.news).toHaveLength(1);
             expect(response.headers['content-type']).toMatch(/application\/json/);
-        });
+        });        
 
-        it('Deve lançar erro 400 por numPage negativo.', async () => {
-
+        it.each([
+            {
+                name: '400 por editoria desconhecida.',
+                query: { section: 'unknown' },
+                expected: 400,
+                field: 'section',
+                message: MESSAGES_ERROR.NEWS.FIELD_SECTION_INVALID(EDITORIAS)
+            },
+            {
+                name: '400 por título acima do limite máximo.',
+                query: { title: 'a'.repeat(NEWS_RULES.TITLE.MAX_LENGTH + 1) },
+                expected: 400,
+                field: 'title',
+                message: MESSAGES_ERROR.NEWS.FIELD_TITLE_MAX_CARACTERES(NEWS_RULES.TITLE.MAX_LENGTH)
+            },
+            {
+                name: '400 por título abaixo do limite mínimo.',
+                query: { title: 'a'.repeat(NEWS_RULES.TITLE.MIN_LENGTH - 1) },
+                expected: 400,
+                field: 'title',
+                message: MESSAGES_ERROR.NEWS.FIELD_TITLE_MIN_CARACTERES(NEWS_RULES.TITLE.MIN_LENGTH)
+            },
+            {
+                name: '400 por linha fina acima do limite máximo.',
+                query: { subHeadLine: 'a'.repeat(NEWS_RULES.SUBHEADLINE.MAX_LENGTH + 1) },
+                expected: 400,
+                field: 'subHeadLine',
+                message: MESSAGES_ERROR.NEWS.FIELD_SUBHEADLINE_MAX_CARACTERES(NEWS_RULES.SUBHEADLINE.MAX_LENGTH)
+            },
+            {
+                name: '400 por linha fina abaixo do limite mínimo.',
+                query: { subHeadLine: 'a'.repeat(NEWS_RULES.SUBHEADLINE.MIN_LENGTH - 1) },
+                expected: 400,
+                field: 'subHeadLine',
+                message: MESSAGES_ERROR.NEWS.FIELD_SUBHEADLINE_MIN_CARACTERES(NEWS_RULES.SUBHEADLINE.MIN_LENGTH)
+            },
+            {
+                name: '400 por numPage negativo.',
+                query: { numPage: -1 },
+                expected: 400,
+                field: 'numPage',
+                message: MESSAGES_ERROR.PAGINATION.NUM_PAGE_MUST_BE_GREATER_THAN_ZERO
+            },
+            {
+                name: '400 por numPage não inteiro.',
+                query: { numPage: 1.5 },
+                expected: 400,
+                field: 'numPage',
+                message: MESSAGES_ERROR.PAGINATION.NUM_PAGE_MUST_BE_INTEGER
+            },
+            {
+                name: '400 por numPage acima do limite máximo.',
+                query: { numPage: NEWS_RULES.PAGINATION.NUM_PAGE_MAX + 1 },
+                expected: 400,
+                field: 'numPage',
+                message: MESSAGES_ERROR.PAGINATION.NUM_PAGE_MAX(NEWS_RULES.PAGINATION.NUM_PAGE_MAX)
+            },
+            {
+                name: '400 por numPage abaixo do limite mínimo.',
+                query: { numPage: 0 },
+                expected: 400,
+                field: 'numPage',
+                message: MESSAGES_ERROR.PAGINATION.NUM_PAGE_MUST_BE_GREATER_THAN_ZERO
+            },
+            {
+                name: '400 por numLimitItemsPerPage negativo.',
+                query: { numLimitItemsPerPage: -1 },
+                expected: 400,
+                field: 'numLimitItemsPerPage',
+                message: MESSAGES_ERROR.PAGINATION.NUM_LIMIT_ITEMS_PER_PAGE_MUST_BE_GREATER_THAN_ZERO
+            },
+            {
+                name: '400 por numLimitItemsPerPage não inteiro.',
+                query: { numLimitItemsPerPage: 2.5 },
+                expected: 400,
+                field: 'numLimitItemsPerPage',
+                message: MESSAGES_ERROR.PAGINATION.NUM_LIMIT_ITEMS_PER_PAGE_MUST_BE_INTEGER
+            },
+            {
+                name: '400 por numLimitItemsPerPage acima do limite máximo.',
+                query: { numLimitItemsPerPage: NEWS_RULES.PAGINATION.NUM_LIMIT_ITEMS_PER_PAGE_MAX + 1 },
+                expected: 400,
+                field: 'numLimitItemsPerPage',
+                message: MESSAGES_ERROR.PAGINATION.NUM_LIMIT_ITEMS_PER_PAGE_MAX(NEWS_RULES.PAGINATION.NUM_LIMIT_ITEMS_PER_PAGE_MAX)
+            },
+            {
+                name: '400 por numLimitItemsPerPage abaixo do limite mínimo.',
+                query: { numLimitItemsPerPage: 0 },
+                expected: 400,
+                field: 'numLimitItemsPerPage',
+                message: MESSAGES_ERROR.PAGINATION.NUM_LIMIT_ITEMS_PER_PAGE_MUST_BE_GREATER_THAN_ZERO
+            }
+        ])
+        ('Deve lançar erro $name', async ({ query, expected, field, message }) => {
             const response = await request(app)
                 .get('/api/v1/news')
-                .query({ numPage: -1, numLimitItemsPerPage: 10 });
+                .query(query);
             
-            expect(response.status).toBe(400);
-            expect(response.body.issues.properties["numPage"].errors)
-                .toContain(MESSAGES_ERROR.PAGINATION.NUM_PAGE_MUST_BE_GREATER_THAN_ZERO);
-        });
-
-        it('Deve lançar erro 400 por numPage não inteiro.', async () => {
-
-            const response = await request(app)
-                .get('/api/v1/news')
-                .query({ numPage: 1.5, numLimitItemsPerPage: 10 });
-            
-            expect(response.status).toBe(400);
-            expect(response.body.issues.properties["numPage"].errors)
-                .toContain(MESSAGES_ERROR.PAGINATION.NUM_PAGE_MUST_BE_INTEGER);
-        });
-
-        it('Deve lançar erro 400 por numPage acima do limite máximo.', async () => {
-
-            const response = await request(app)
-                .get('/api/v1/news')
-                .query({ numPage: NEWS_RULES.PAGINATION.NUM_PAGE_MAX + 1, numLimitItemsPerPage: 10 });
-            
-            expect(response.status).toBe(400);
-            expect(response.body.issues.properties["numPage"].errors)
-                .toContain(MESSAGES_ERROR.PAGINATION.NUM_PAGE_MAX(NEWS_RULES.PAGINATION.NUM_PAGE_MAX));
-        });
-
-        it('Deve lançar erro 400 por numLimitItemsPerPage negativo.', async () => {
-
-            const response = await request(app)
-                .get('/api/v1/news')
-                .query({ numPage: 1, numLimitItemsPerPage: -4 });
-            
-            expect(response.status).toBe(400);
-            expect(response.body.issues.properties["numLimitItemsPerPage"].errors)
-                .toContain(MESSAGES_ERROR.PAGINATION.NUM_LIMIT_ITEMS_PER_PAGE_MUST_BE_GREATER_THAN_ZERO);
-        });
-
-        it('Deve lançar erro 400 por numLimitItemsPerPage não inteiro.', async () => {
-
-            const response = await request(app)
-                .get('/api/v1/news')
-                .query({ numPage: 1, numLimitItemsPerPage: 2.5 });
-            
-            expect(response.status).toBe(400);
-            expect(response.body.issues.properties["numLimitItemsPerPage"].errors)
-                .toContain(MESSAGES_ERROR.PAGINATION.NUM_LIMIT_ITEMS_PER_PAGE_MUST_BE_INTEGER);
-        });
-
-        it('Deve lançar erro 400 por numLimitItemsPerPage acima do limite máximo.', async () => {
-
-            const response = await request(app)
-                .get('/api/v1/news')
-                .query({ numPage: 1, numLimitItemsPerPage: NEWS_RULES.PAGINATION.NUM_LIMIT_ITEMS_PER_PAGE_MAX + 1 });
-            
-            expect(response.status).toBe(400);
-            expect(response.body.issues.properties["numLimitItemsPerPage"].errors)
-                .toContain(MESSAGES_ERROR.PAGINATION.NUM_LIMIT_ITEMS_PER_PAGE_MAX(NEWS_RULES.PAGINATION.NUM_LIMIT_ITEMS_PER_PAGE_MAX));
+            expect(response.status).toBe(expected);
+            expect(response.body.issues.properties[field].errors)
+                .toContain(message);
         });
     });
 });
