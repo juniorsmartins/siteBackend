@@ -25,12 +25,22 @@ export class NewsSearchService implements INewsSearchService {
             filters.editoria = section;
         }
 
-        if (title && title.trim() !== "") {
-            filters.titulo = title.trim();
+        if (title?.trim()) {
+            const titleSearch = escapeRegex(title.trim());
+
+            filters.titulo = {
+                $regex: titleSearch,
+                $options: 'i'
+            };
         }
 
-        if (subHeadLine && subHeadLine.trim() !== "") {
-            filters.linhaFina = subHeadLine.trim();
+        if (subHeadLine?.trim()) {
+            const subHeadlineSearch = escapeRegex(subHeadLine.trim());
+
+            filters.linhaFina = {
+                $regex: subHeadlineSearch,
+                $options: 'i'
+            };
         }
 
         // Calcula o número de itens a pular com base na página atual e no limite por página
@@ -65,4 +75,8 @@ export class NewsSearchService implements INewsSearchService {
             numLimitItemsPerPage: numLimitItemsPerPage
         };
     };
+}
+
+function escapeRegex(value: string): string {
+    return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }

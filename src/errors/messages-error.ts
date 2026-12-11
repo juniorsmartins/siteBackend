@@ -1,4 +1,4 @@
-import { NEWS_RULES } from "../configs/news-constants-config.ts"; 
+import { NEWS_RULES, NEWS_RULES_SEARCH } from "../configs/news-constants-config.ts"; 
 import { CONTACT_RULES } from "../configs/contact-constants-config.ts"; 
 import { CUSTOMER_RULES } from "../configs/customer-constants-config.ts"; 
 
@@ -52,6 +52,10 @@ export const MESSAGES_ERROR = Object.freeze({
         FIELD_SECTION_MIN_CARACTERES: (min = NEWS_RULES.SECTION.MIN_LENGTH) => `A editoria deve ter no mínimo ${min} caracteres.`,
         FIELD_SECTION_MAX_CARACTERES: (max = NEWS_RULES.SECTION.MAX_LENGTH) => `A editoria deve ter no máximo ${max} caracteres.`,
         FIELD_SECTION_INVALID: (valids: readonly string[]) =>  `A editoria selecionada é inválida. Valores válidos: ${valids.join(', ')}`,
+        SEARCH: {
+            FIELD_TITLE_MIN_LENGTH: (min = NEWS_RULES_SEARCH.TITLE.MIN_LENGTH) => `O título deve ter no mínimo ${min} caracteres.`,
+            FIELD_SUBHEADLINE_MIN_LENGTH: (min = NEWS_RULES_SEARCH.SUBHEADLINE.MIN_LENGTH) => `O subtítulo deve ter no mínimo ${min} caracteres.`
+        }
     },
 
     CONTACT: {

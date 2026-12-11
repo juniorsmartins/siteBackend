@@ -60,4 +60,15 @@ export const NEWS_RULES = Object.freeze({
     }
 });
 
+export const NEWS_RULES_SEARCH = Object.freeze({
+    TITLE: {
+        MIN_LENGTH: 3,
+        MAX_LENGTH: NEWS_RULES.TITLE.MAX_LENGTH
+    },
+    SUBHEADLINE: {
+        MIN_LENGTH: 3,
+        MAX_LENGTH: NEWS_RULES.SUBHEADLINE.MAX_LENGTH
+    }
+});
+
 
