@@ -38,6 +38,7 @@ export const MESSAGES_ERROR = Object.freeze({
         FIELD_HAT_MAX_CARACTERES: (max = NEWS_RULES.HAT.MAX_LENGTH) => `O chapéu deve ter no máximo ${max} caracteres.`,
         FIELD_TITLE_MIN_CARACTERES: (min = NEWS_RULES.TITLE.MIN_LENGTH) => `O título deve ter no mínimo ${min} caracteres.`,
         FIELD_TITLE_MAX_CARACTERES: (max = NEWS_RULES.TITLE.MAX_LENGTH) => `O título deve ter no máximo ${max} caracteres.`,
+        FIELD_TITLE_REQUIRED: "O título é obrigatório.",
         FIELD_SUBHEADLINE_MIN_CARACTERES: (min = NEWS_RULES.SUBHEADLINE.MIN_LENGTH) => `O subtítulo deve ter no mínimo ${min} caracteres.`,
         FIELD_SUBHEADLINE_MAX_CARACTERES: (max = NEWS_RULES.SUBHEADLINE.MAX_LENGTH) => `O subtítulo deve ter no máximo ${max} caracteres.`,
         FIELD_CONTENT_MIN_CARACTERES: (min = NEWS_RULES.CONTENT.MIN_LENGTH) => `O conteúdo deve ter no mínimo ${min} caracteres.`,
