@@ -261,6 +261,20 @@ Regra nº 12b: NÃO confie nas configurações padrão do seu idioma/plataforma.
 Muitas plataformas de desenvolvimento não geram formatos ISO8601 por padrão. Pior ainda, o formato padrão geralmente varia dependendo da localidade e/ou fuso horário da máquina! Sempre que você formatar um valor de data/hora em sua API, verifique a saída. Sempre há uma maneira de gerar ISO8601 (dica: o Javascript tem Date.toISOString()).
 
 
+## Listas e APIs abertas
+
+1. [Catálogo de APIs Governamentais do Brasil](https://www.gov.br/conecta/catalogo/);
+2. [Portal de dados abertos do Gob Br](https://dados.gov.br/home);
+3. [Brasil API](https://brasilapi.com.br/);
+4. [Rapid API - APIs públicas gratuitas para Devs](https://rapidapi.com/collection/list-of-free-apis);
+5. [APIs Guru](https://apis.guru/);
+6. [Free Public APIs](https://www.freepublicapis.com/);
+7. [Public APIs](https://github.com/public-apis/public-apis);
+8. [Public APIs Dev](https://publicapis.dev/);
+9. [Programmable Web](https://github.com/api-evangelist/programmableweb);
+10. [Programmable Web API Directory](https://apis.io/apis/programmableweb/programmableweb-directory/);
+
+
 ## Documentação
 
 A Especificação OpenAPI ou OAS, anteriormente conhecida como Swagger, é a ferramenta mais popular para documentar APIs que utilizam HTTP. A OAS utiliza formatos legíveis por humanos, como [YAML](https://yaml.org/) ou [JSON](https://www.json.org/json-en.html), para definir um documento textual que contém a especificação da API.
