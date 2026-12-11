@@ -825,15 +825,27 @@ describe('News Integration Tests', () => {
             expect(response.body.currentPage).toBe(1);
         });
 
-        it('Deve pesquisar título por parte do texto e case-insensitive.', async () => {
+        it.each([
+            {
+                name: 'por parte do title e com case-insensitive.',
+                query: { title: 'cuiabá arsenal' }
+            },
+            {
+                name: 'por parte do subHeadLine e com case-insensitive.',
+                query: { subHeadLine: 'notícia' }
+            }
+        ])
+        ('Deve pesquisar $name', async ({ query }) => {
             await createNewsMany([
                 { titulo: 'Cuiabá Arsenal vence campeonato brasileiro' },
-                { titulo: 'Outro título de notícia para não corresponder' }
+                { titulo: 'Outro título de notícia para não corresponder' },
+                { linhaFina: 'Linha fina para não corresponder busca parcial teste aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' },
+                { linhaFina: 'Outra linha fina de notícia para não corresponder teste aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' }
             ]);
 
             const response = await request(app)
                 .get('/api/v1/news')
-                .query({ title: 'cuiabá arsenal' });
+                .query(query);
 
             expect(response.status).toBe(200);
             expect(response.body.totalRecords).toBe(1);
