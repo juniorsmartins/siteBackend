@@ -32,6 +32,11 @@ export const MESSAGES_ERROR = Object.freeze({
         NUM_LIMIT_ITEMS_PER_PAGE_MAX: (max = NEWS_RULES.PAGINATION.NUM_LIMIT_ITEMS_PER_PAGE_MAX) => `numLimitItemsPerPage deve ser no máximo ${max}.`
     },
 
+    UPLOAD: {
+        FILE_TYPE_NOT_ALLOWED: "Tipo de arquivo não permitido.",
+        FILE_TOO_LARGE: "O arquivo é muito grande."
+    },
+
     NEWS: {
         NOT_FOUND: "Notícia não encontrada.", 
         FIELD_HAT_MIN_CARACTERES: (min = NEWS_RULES.HAT.MIN_LENGTH) => `O chapéu deve ter no mínimo ${min} caracteres.`,

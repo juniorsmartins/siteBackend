@@ -1,6 +1,11 @@
-#Segredos e variáveis de ambiente
+# Segredos e variáveis de ambiente
 .env
 **/.env
+
+# Arquivos temporários
+/tmp
+*.tmp
+*.temp
 
 # Logs
 logs
