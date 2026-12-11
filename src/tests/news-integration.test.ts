@@ -5,14 +5,14 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest
 import { newsRepository } from '../repositories/news-repository.ts';
 import { customerRepository } from '../repositories/customer-repository.ts';
 import { connectInMemoryMongoDB, clearInMemoryMongoDB, disconnectInMemoryMongoDB } from './mongodb-in-memory.ts';
-import { newsFactory, generateToken, customerFactory } from './factories.ts';
+import { newsFactory, generateToken } from './factories.ts';
 import { MESSAGES_ERROR } from '../errors/messages-error.ts';
-import { EDITORIAS, NEWS_RULES } from "../configs/news-constants-config.ts"; 
+import { EDITORIAS, NEWS_RULES, NEWS_RULES_SEARCH } from "../configs/news-constants-config.ts"; 
 import { CUSTOMER_ROLES } from "../configs/customer-constants-config.ts";
 import { hashedPassword } from '../utils/general-utils.ts';
 import jwt from 'jsonwebtoken';
 import { randomUUID } from 'node:crypto';
-import { NewsInputData } from '../schemas/news-schema.ts';
+import { NewsInputData, NewsOutputLean } from '../schemas/news-schema.ts';
 
 describe('News Integration Tests', () => {
 
@@ -482,134 +482,271 @@ describe('News Integration Tests', () => {
     describe('Search', () => {
 
         async function createNewsMany(overrides: Partial<NewsInputData>[]
-        ): Promise<void> {
-            await Promise.all(
+        ): Promise<NewsOutputLean[]> {
+            return await Promise.all(
                 overrides.map((override) =>
                     newsRepository.create(newsFactory(override))
                 )
             );
         }
 
-        it('Deve pesquisar notícias por editoria com sucesso.', async () => {
-            const news1 = newsFactory({ editoria: 'geral' });
-            const news2 = newsFactory({ editoria: 'esportes' });
-            const news3 = newsFactory({ editoria: 'economia' });
-            const news4 = newsFactory({ editoria: 'esportes' });
-
-            await newsRepository.create(news1);
-            await newsRepository.create(news2);
-            await newsRepository.create(news3);
-            await newsRepository.create(news4);
+        it.each([
+            {
+                name: 'por section específica.',
+                news: [
+                    { editoria: 'geral' as const },
+                    { editoria: 'esportes' as const },
+                    { editoria: 'economia' as const },
+                    { editoria: 'esportes' as const }
+                ],
+                query: { section: 'esportes' },
+                expected: 200,
+                newsLength: 2
+            },
+            {
+                name: 'por title específico.',
+                news: [
+                    { titulo: 'Cuiabá Arsenal vence Crocodiles e sagra-se campeão brasileiro' },
+                    { titulo: 'Luladrão morre por infarto do miocárdio' },
+                    { titulo: 'Economia brasileira cresce 7% em 2030' },
+                    { titulo: 'Luladrão terá missa de sétimo dia na igreja Já Vai Tarde' }
+                ],
+                query: { title: 'Luladrão morre por infarto do miocárdio' },
+                expected: 200,
+                newsLength: 1
+            },
+            {
+                name: 'por subHeadLine específico.',
+                news: [
+                    { linhaFina: 'Linha Fina 1 teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia' },
+                    { linhaFina: 'Linha Fina 2 teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia' },
+                    { linhaFina: 'Linha Fina 3 teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia' },
+                    { linhaFina: 'Linha Fina 4 teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia' },
+                    { linhaFina: 'Linha Fina 5 teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia' }
+                ],
+                query: { subHeadLine: 'Linha Fina 1 teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia' },
+                expected: 200,
+                newsLength: 1,
+            }
+        ])
+        ('Deve pesquisar $name', async ({ news, query, expected, newsLength }) => {
+            await createNewsMany(news);
 
             const response = await request(app)
                 .get('/api/v1/news')
-                .query({ section: `${news2.editoria}` });
+                .query(query);
 
-            expect(response.status).toBe(200);
-            expect(response.body.news).toHaveLength(2);
+            expect(response.status).toBe(expected);
+            expect(response.body.news).toHaveLength(newsLength);
             expect(response.body.news).toEqual(
-                expect.arrayContaining([
-                    expect.objectContaining({ section: news2.editoria })
-                ])
+                expect.arrayContaining([expect.objectContaining(query)])
             );
             expect(response.headers['content-type']).toMatch(/application\/json/);
         });
 
-        it('Deve pesquisar notícias por título com sucesso.', async () => {
-            const news1 = newsFactory({ titulo: 'Cuiabá Arsenal vence Crocodiles e sagra-se campeão brasileiro' });
-            const news2 = newsFactory({ titulo: 'Luladrão morre por infarto do miocárdio' });
-            const news3 = newsFactory({ titulo: 'Economia brasileira cresce 7% em 2030' });
-            const news4 = newsFactory({ titulo: 'Luladrão terá missa de sétimo dia na igreja Já Vai Tarde' });
-
-            await newsRepository.create(news1);
-            await newsRepository.create(news2);
-            await newsRepository.create(news3);
-            await newsRepository.create(news4);
+        it.each([
+            {
+                name: 'section, title e subHeadLine.',
+                news: [
+                    {
+                        editoria: 'geral',
+                        titulo: 'Notícia da editoria geral sobre diversos assuntos',
+                        linhaFina: 'Linha fina geral com informações completas teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoiappppp'
+                    },
+                    {
+                        editoria: 'esportes',
+                        titulo: 'Cuiabá vence Crocodiles na final do campeonato brasileiro',
+                        linhaFina: 'Linha fina esportiva com informações completas do título nacional teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoiappppp'
+                    },
+                    {
+                        editoria: 'tecnologia',
+                        titulo: 'Nova tecnologia revolucionária para pagamentos',
+                        linhaFina: 'Linha fina tecnológica 1 com informações completas teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoiappppp'
+                    },
+                    {
+                        editoria: 'tecnologia',
+                        titulo: 'Avanço em tecnologia para acompanhamento de vestíveis',
+                        linhaFina: 'Linha fina tecnológica 2 com informações completas teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoiappppp'
+                    },
+                    {
+                        editoria: 'tecnologia',
+                        titulo: 'Avanço em tecnologia para acompanhamento de vestíveis',
+                        linhaFina: 'Linha fina tecnológica 3 com informações completas teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoiappppp'
+                    },
+                    {
+                        editoria: 'política',
+                        titulo: 'Nova lei aprovada no senado irá para câmara de deputados',
+                        linhaFina: 'Linha fina política com informações completas teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoiappppp'
+                    }
+                ] satisfies Partial<NewsInputData>[],
+                query: { 
+                    section: 'tecnologia', 
+                    title: 'Avanço em tecnologia para acompanhamento de vestíveis', 
+                    subHeadLine: 'Linha fina tecnológica 3 com informações completas teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoiappppp' 
+                },
+                expected: 200,
+                totalRecords: 1
+            },
+            {
+                name: 'section e title.',
+                news: [
+                    {
+                        editoria: 'geral',
+                        titulo: 'Notícia da editoria geral sobre diversos assuntos',
+                        linhaFina: 'Linha fina geral com informações completas teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoiappppp'
+                    },
+                    {
+                        editoria: 'tecnologia',
+                        titulo: 'Nova tecnologia revolucionária para pagamentos',
+                        linhaFina: 'Linha fina tecnológica 1 com informações completas teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoiappppp'
+                    },
+                    {
+                        editoria: 'tecnologia',
+                        titulo: 'Avanço em tecnologia para acompanhamento de vestíveis',
+                        linhaFina: 'Linha fina tecnológica 2 com informações completas teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoiappppp'
+                    },
+                    {
+                        editoria: 'tecnologia',
+                        titulo: 'Avanço em tecnologia para acompanhamento de vestíveis',
+                        linhaFina: 'Linha fina tecnológica 3 com informações completas teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoiappppp'
+                    }
+                ] satisfies Partial<NewsInputData>[],
+                query: { 
+                    section: 'tecnologia', 
+                    title: 'Avanço em tecnologia para acompanhamento de vestíveis'
+                },
+                expected: 200,
+                totalRecords: 2
+            },
+            {
+                name: 'section e subHeadLine.',
+                news: [
+                    {
+                        editoria: 'geral',
+                        titulo: 'Notícia da editoria geral sobre diversos assuntos',
+                        linhaFina: 'Linha fina tecnológica 3 com informações completas teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoiappppp'
+                    },
+                    {
+                        editoria: 'tecnologia',
+                        titulo: 'Nova tecnologia revolucionária para pagamentos',
+                        linhaFina: 'Linha fina tecnológica 1 com informações completas teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoiappppp'
+                    },
+                    {
+                        editoria: 'tecnologia',
+                        titulo: 'Avanço em tecnologia para acompanhamento de vestíveis',
+                        linhaFina: 'Linha fina tecnológica 2 com informações completas teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoiappppp'
+                    },
+                    {
+                        editoria: 'tecnologia',
+                        titulo: 'Avanço em tecnologia para acompanhamento de vestíveis',
+                        linhaFina: 'Linha fina tecnológica 3 com informações completas teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoiappppp'
+                    }
+                ] satisfies Partial<NewsInputData>[],
+                query: { 
+                    section: 'tecnologia', 
+                    subHeadLine: 'Linha fina tecnológica 3 com informações completas teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoiappppp'
+                },
+                expected: 200,
+                totalRecords: 1
+            }
+        ])
+        ('Deve combinar filtros: $name', async ({ news, query, expected, totalRecords }) => {
+            await createNewsMany(news);
 
             const response = await request(app)
                 .get('/api/v1/news')
-                .query({ title: `${news2.titulo}` });
+                .query(query);
 
-            expect(response.status).toBe(200);
-            expect(response.body.news).toHaveLength(1);
-            expect(response.body.news).toEqual(
-                expect.arrayContaining([
-                    expect.objectContaining({ title: news2.titulo })
-                ])
-            );
-            expect(response.headers['content-type']).toMatch(/application\/json/);
-        });
+            expect(response.status).toBe(expected);
+            expect(response.body.totalRecords).toBe(totalRecords);
+            expect(response.body.news[0]).toMatchObject(query);
+        })
 
-        it('Deve pesquisar notícias por linha fina com sucesso.', async () => {
-            const news1 = newsFactory({ linhaFina: 'Linha Fina 1 teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia' });
-            const news2 = newsFactory({ linhaFina: 'Linha Fina 2 teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia' });
-            const news3 = newsFactory({ linhaFina: 'Linha Fina 1 teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia' });
-            const news4 = newsFactory({ linhaFina: 'Linha Fina 4 teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia' });
-            const news5 = newsFactory({ linhaFina: 'Linha Fina 1 teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia' });
-
-            await newsRepository.create(news1);
-            await newsRepository.create(news2);
-            await newsRepository.create(news3);
-            await newsRepository.create(news4);
-            await newsRepository.create(news5);
-
-            const response = await request(app)
-                .get('/api/v1/news')
-                .query({ subHeadLine: `${news1.linhaFina}` });
-
-            expect(response.status).toBe(200);
-            expect(response.body.news).toHaveLength(3);
-            expect(response.body.news).toEqual(
-                expect.arrayContaining([
-                    expect.objectContaining({ subHeadLine: news1.linhaFina })
-                ])
-            );
-            expect(response.headers['content-type']).toMatch(/application\/json/);
-        });
-
-        it('Deve pesquisar notícias com paginação e limite de itens com sucesso I.', async () => {
-            const news1 = newsFactory({ linhaFina: 'Linha Fina 1 teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia' });
-            const news2 = newsFactory({ linhaFina: 'Linha Fina 2 teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia' });
-            const news3 = newsFactory({ linhaFina: 'Linha Fina 3 teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia' });
-            const news4 = newsFactory({ linhaFina: 'Linha Fina 4 teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia' });
-            const news5 = newsFactory({ linhaFina: 'Linha Fina 5 teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia' });
-
-            await newsRepository.create(news1);
-            await newsRepository.create(news2);
-            await newsRepository.create(news3);
-            await newsRepository.create(news4);
-            await newsRepository.create(news5);
+        it.each([
+            {
+                name: 'página 2 com limite 4 e encontrar 1 notícia.',
+                query: { numPage: 2, numLimitItemsPerPage: 4 },
+                expected: 200,
+                expectedLength: 1
+            },
+            {
+                name: 'página 1 com limite 2 e encontrar 2 notícias.',
+                query: { numPage: 1, numLimitItemsPerPage: 2 },
+                expected: 200,
+                expectedLength: 2
+            },
+            {
+                name: 'página 1 com limite 10 e encontrar 5 notícias.',
+                query: { numPage: 1, numLimitItemsPerPage: 10 },
+                expected: 200,
+                expectedLength: 5
+            }
+        ])
+        ('Deve pesquisar $name', async ({ query, expected, expectedLength }) => {
+            const news = [
+                { linhaFina: 'Linha Fina 1 teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia' },
+                { linhaFina: 'Linha Fina 2 teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia' },
+                { linhaFina: 'Linha Fina 3 teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia' },
+                { linhaFina: 'Linha Fina 4 teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia' },
+                { linhaFina: 'Linha Fina 5 teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia' }
+            ];
+            await createNewsMany(news);
 
             const response = await request(app)
                 .get('/api/v1/news')
-                .query({ numPage: 1, numLimitItemsPerPage: 2 });
+                .query(query);
             
-            expect(response.status).toBe(200);
-            expect(response.body.news).toHaveLength(2);
+            expect(response.status).toBe(expected);
+            expect(response.body.news).toHaveLength(expectedLength);
+            expect(response.body).toEqual(
+                expect.objectContaining({
+                    totalRecords: news.length,
+                    currentPage: query.numPage,
+                    totalPages: Math.ceil(news.length / query.numLimitItemsPerPage),
+                    numLimitItemsPerPage: query.numLimitItemsPerPage
+                })
+            );
             expect(response.headers['content-type']).toMatch(/application\/json/);
         });
 
-        it('Deve pesquisar notícias com paginação e limite de itens com sucesso II.', async () => {
-            const news1 = newsFactory({ linhaFina: 'Linha Fina 1 teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia' });
-            const news2 = newsFactory({ linhaFina: 'Linha Fina 2 teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia' });
-            const news3 = newsFactory({ linhaFina: 'Linha Fina 3 teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia' });
-            const news4 = newsFactory({ linhaFina: 'Linha Fina 4 teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia' });
-            const news5 = newsFactory({ linhaFina: 'Linha Fina 5 teste abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia abcdefghijlmndaslhadoia' });
-
-            await newsRepository.create(news1);
-            await newsRepository.create(news2);
-            await newsRepository.create(news3);
-            await newsRepository.create(news4);
-            await newsRepository.create(news5);
+        it.each([
+            {
+                name: 'por parte do title e com case-insensitive.',
+                query: { title: 'cuiabá arsenal' }
+            },
+            {
+                name: 'por parte do subHeadLine e com case-insensitive.',
+                query: { subHeadLine: 'notícia' }
+            }
+        ])
+        ('Deve pesquisar $name', async ({ query }) => {
+            await createNewsMany([
+                { titulo: 'Cuiabá Arsenal vence campeonato brasileiro' },
+                { titulo: 'Outro título de notícia para não corresponder' },
+                { linhaFina: 'Linha fina para não corresponder busca parcial teste aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' },
+                { linhaFina: 'Outra linha fina de notícia para não corresponder teste aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' }
+            ]);
 
             const response = await request(app)
                 .get('/api/v1/news')
-                .query({ numPage: 2, numLimitItemsPerPage: 4 });
-            
+                .query(query);
+
             expect(response.status).toBe(200);
-            expect(response.body.news).toHaveLength(1);
-            expect(response.headers['content-type']).toMatch(/application\/json/);
-        });        
+            expect(response.body.totalRecords).toBe(1);
+        });
+
+        it('Deve retornar lista vazia sem correspondência.', async () => {
+            const response = await request(app)
+                .get('/api/v1/news')
+                .query({
+                    title: 'Título inexistente que possui para retornar vazio'
+                });
+
+            expect(response.status).toBe(200);
+            expect(response.body.news).toEqual([]);
+            expect(response.body.totalRecords).toBe(0);
+            expect(response.body.currentPage).toBe(1);
+        });
 
         it.each([
             {
@@ -628,10 +765,10 @@ describe('News Integration Tests', () => {
             },
             {
                 name: '400 por título abaixo do limite mínimo.',
-                query: { title: 'a'.repeat(NEWS_RULES.TITLE.MIN_LENGTH - 1) },
+                query: { title: 'a'.repeat(NEWS_RULES_SEARCH.TITLE.MIN_LENGTH - 1) },
                 expected: 400,
                 field: 'title',
-                message: MESSAGES_ERROR.NEWS.FIELD_TITLE_MIN_CARACTERES(NEWS_RULES.TITLE.MIN_LENGTH)
+                message: MESSAGES_ERROR.NEWS.SEARCH.FIELD_TITLE_MIN_LENGTH(NEWS_RULES_SEARCH.TITLE.MIN_LENGTH)
             },
             {
                 name: '400 por linha fina acima do limite máximo.',
@@ -642,10 +779,10 @@ describe('News Integration Tests', () => {
             },
             {
                 name: '400 por linha fina abaixo do limite mínimo.',
-                query: { subHeadLine: 'a'.repeat(NEWS_RULES.SUBHEADLINE.MIN_LENGTH - 1) },
+                query: { subHeadLine: 'a'.repeat(NEWS_RULES_SEARCH.SUBHEADLINE.MIN_LENGTH - 1) },
                 expected: 400,
                 field: 'subHeadLine',
-                message: MESSAGES_ERROR.NEWS.FIELD_SUBHEADLINE_MIN_CARACTERES(NEWS_RULES.SUBHEADLINE.MIN_LENGTH)
+                message: MESSAGES_ERROR.NEWS.SEARCH.FIELD_SUBHEADLINE_MIN_LENGTH(NEWS_RULES_SEARCH.SUBHEADLINE.MIN_LENGTH)
             },
             {
                 name: '400 por numPage negativo.',

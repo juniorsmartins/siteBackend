@@ -74,6 +74,10 @@ export const newsRepository = {
 
         return await Promise.all([
             News.find(filters)
+                .collation({
+                    locale: 'pt',
+                    strength: 2
+                })
                 .sort({ createdAt: -1 })
                 .skip(skipPage)
                 .limit(numLimitItemsPerPage)
