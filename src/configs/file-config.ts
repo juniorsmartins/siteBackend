@@ -7,12 +7,19 @@ import { MESSAGES_ERROR } from '../errors/messages-error.ts';
 
 // Configurações relacionadas a arquivos, incluindo regras de tamanho e tipos permitidos.
 export const FILE_RULES = Object.freeze({
-  MAX_SIZE_BYTES: 5 * 1024 * 1024, // 5MB
-  ALLOWED_MIME_TYPES: ['image/jpg', 'image/jpeg', 'image/png', 'image/webp'] as const
+
+  // 1KB = 1024 bytes
+  // 1MB = 1024 * 1024 
+  // 5MB = 1024 * 1024 * 5 
+  MAX_SIZE_BYTES: 5 * 1024 * 1024, // Tamanho máximo do arquivo em bytes (5MB)
+
+  // Tipos de arquivos permitidos
+  ALLOWED_MIME_TYPES: ['image/jpg', 'image/jpeg', 'image/png', 'image/webp'] as const 
 });
 
-// Caminho absoluto para a pasta de uploads temporários.
-export const UPLOADS_FOLDER = path.resolve(process.cwd(), 'tmp', 'uploads');
+export const SAVED_FILES_FOLDER = path.resolve(process.cwd(), "saved-files");
+export const SAVED_TEMP_FOLDER = path.resolve(SAVED_FILES_FOLDER, "tmp");
+export const SAVED_DEST_FOLDER = path.resolve(SAVED_FILES_FOLDER, "dest");
 
 const storage = multer.diskStorage({
     destination: (_request, _file, callback) => {
@@ -20,10 +27,10 @@ const storage = multer.diskStorage({
         // fs.mkdirSync: método síncrono do módulo nativo fs (File System) do Node.js para criar uma pasta no disco.
         // UPLOADS_FOLDER: Caminho da pasta de destino (ex: tmp/uploads).
         // { recursive: true }: Faz duas coisas essenciais: Cria toda a árvore de subpastas caso algum diretório intermediário não exista; Evita exceção se a pasta já existir (sem essa flag, o Node lançaria um erro EEXIST a partir do segundo upload).
-        fs.mkdirSync(UPLOADS_FOLDER, { recursive: true }); 
+        fs.mkdirSync(SAVED_TEMP_FOLDER, { recursive: true }); 
 
         // callback: função que informa ao multer onde salvar o arquivo.
-        callback(null, UPLOADS_FOLDER);
+        callback(null, SAVED_TEMP_FOLDER);
     },
     filename: (_request, file, callback) => {
 
