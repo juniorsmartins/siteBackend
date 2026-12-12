@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 import type { InferSchemaType, Types } from "mongoose";
-import { CUSTOMER_ROLES } from "../configs/customer-constants-config.ts";
+import { CUSTOMER_ROLES } from "../constants/customer-constants.ts";
 
 const customerSchema = new mongoose.Schema(
     {

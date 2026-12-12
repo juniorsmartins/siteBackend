@@ -1,6 +1,7 @@
-import { NEWS_RULES, NEWS_RULES_SEARCH } from "../configs/news-constants-config.ts"; 
-import { CONTACT_RULES } from "../configs/contact-constants-config.ts"; 
-import { CUSTOMER_RULES } from "../configs/customer-constants-config.ts"; 
+import { NEWS_RULES, NEWS_RULES_SEARCH } from "../constants/news-constants.ts"; 
+import { CONTACT_RULES } from "../constants/contact-constants.ts"; 
+import { CUSTOMER_RULES } from "../constants/customer-constants.ts"; 
+import { FILE_RULES } from "../configs/file-config.ts"; 
 
 export const MESSAGES_ERROR = Object.freeze({
 
@@ -32,9 +33,11 @@ export const MESSAGES_ERROR = Object.freeze({
         NUM_LIMIT_ITEMS_PER_PAGE_MAX: (max = NEWS_RULES.PAGINATION.NUM_LIMIT_ITEMS_PER_PAGE_MAX) => `numLimitItemsPerPage deve ser no máximo ${max}.`
     },
 
-    UPLOAD: {
-        FILE_TYPE_NOT_ALLOWED: "Tipo de arquivo não permitido.",
-        FILE_TOO_LARGE: "O arquivo é muito grande."
+    FILE: {
+        UPLOAD: {
+            FILE_TYPE_NOT_ALLOWED: (tps = FILE_RULES.ALLOWED_MIME_TYPES) => `Tipo de arquivo não permitido. Tipos permitidos: ${tps.join(', ')}`,
+            FILE_TOO_LARGE: (max = FILE_RULES.MAX_SIZE_BYTES) => `O arquivo é muito grande. O tamanho máximo permitido é ${max} bytes.`
+        }
     },
 
     NEWS: {

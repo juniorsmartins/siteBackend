@@ -5,7 +5,7 @@ import request from 'supertest';
 import { app } from '../server.ts';
 import { customerRepository } from '../repositories/customer-repository.ts';
 import { MESSAGES_ERROR } from '../errors/messages-error.ts';
-import { CUSTOMER_RULES } from '../configs/customer-constants-config.ts';
+import { CUSTOMER_RULES } from '../constants/customer-constants.ts';
 
 describe('Customer Integration Tests', () => {
 

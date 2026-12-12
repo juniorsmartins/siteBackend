@@ -1,5 +1,6 @@
 import request from 'supertest';
 import mongoose from 'mongoose';
+import jwt from 'jsonwebtoken';
 import { app } from '../server.ts';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { newsRepository } from '../repositories/news-repository.ts';
@@ -7,10 +8,9 @@ import { customerRepository } from '../repositories/customer-repository.ts';
 import { connectInMemoryMongoDB, clearInMemoryMongoDB, disconnectInMemoryMongoDB } from './mongodb-in-memory.ts';
 import { newsFactory, generateToken } from './factories.ts';
 import { MESSAGES_ERROR } from '../errors/messages-error.ts';
-import { EDITORIAS, NEWS_RULES, NEWS_RULES_SEARCH } from "../configs/news-constants-config.ts"; 
-import { CUSTOMER_ROLES } from "../configs/customer-constants-config.ts";
+import { EDITORIAS, NEWS_RULES, NEWS_RULES_SEARCH } from "../constants/news-constants.ts"; 
+import { CUSTOMER_ROLES } from "../constants/customer-constants.ts";
 import { hashedPassword } from '../utils/general-utils.ts';
-import jwt from 'jsonwebtoken';
 import { randomUUID } from 'node:crypto';
 import { NewsInputData, NewsOutputLean } from '../schemas/news-schema.ts';
 

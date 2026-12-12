@@ -1,6 +1,6 @@
 import type { ICustomerCreateRepository } from "../../repositories/customer-repository";
 import type { CustomerInputData, CustomerOutputLean } from "../../schemas/customer-schema";
-import { CUSTOMER_ROLES } from "../../configs/customer-constants-config.ts";
+import { CUSTOMER_ROLES } from "../../constants/customer-constants.ts";
 import { AppError } from "../../errors/app-error.ts";
 import { MESSAGES_ERROR } from "../../errors/messages-error.ts";
 import { hashedPassword } from "../../utils/general-utils.ts";

@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import type { InferSchemaType, Types } from 'mongoose';
-import { CONTACT_REASONS, CONTACT_STATUSES } from '../configs/contact-constants-config.ts';
+import { CONTACT_REASONS, CONTACT_STATUSES } from '../constants/contact-constants.ts';
 
 const contactSchema = new mongoose.Schema(
     {

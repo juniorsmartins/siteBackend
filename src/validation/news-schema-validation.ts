@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { NEWS_RULES, NEWS_RULES_SEARCH } from "../configs/news-constants-config.ts";
+import { NEWS_RULES, NEWS_RULES_SEARCH } from "../constants/news-constants.ts";
 import { MESSAGES_ERROR } from "../errors/messages-error.ts";
-import { EDITORIAS } from "../configs/news-constants-config.ts";
+import { EDITORIAS } from "../constants/news-constants.ts";
 
 export const newsSchemaCreateValidation = z.object({
 

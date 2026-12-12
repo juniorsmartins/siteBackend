@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import type { InferSchemaType, Types } from 'mongoose';
-import { EDITORIAS } from '../configs/news-constants-config.ts';
+import { EDITORIAS } from '../constants/news-constants.ts';
 
 const noticiaSchema = new mongoose.Schema(
     {

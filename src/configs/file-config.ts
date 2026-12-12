@@ -53,7 +53,7 @@ const fileFilter: multer.Options['fileFilter'] = (_request, file, callback) => {
     );
 
     if (!isAllowed) {
-        return callback(new AppError(MESSAGES_ERROR.UPLOAD.FILE_TYPE_NOT_ALLOWED, 400));
+        return callback(new AppError(MESSAGES_ERROR.FILE.UPLOAD.FILE_TYPE_NOT_ALLOWED(FILE_RULES.ALLOWED_MIME_TYPES), 400));
     }
 
     // Aceitação (callback(null, true)): Informa que não houve erro (null) e autoriza (true) o Multer a prosseguir para as etapas de destination e filename.

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { CUSTOMER_RULES } from "../configs/customer-constants-config.ts";
+import { CUSTOMER_RULES } from "../constants/customer-constants.ts";
 import { MESSAGES_ERROR } from "../errors/messages-error.ts";
 
 export const loginSchemaValidation = z.object({
