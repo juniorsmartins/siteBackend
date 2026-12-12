@@ -176,6 +176,24 @@ npx prisma studio
 ```
 
 
+## Package.json
+
+```bash
+"scripts": {
+    "start": "node --env-file=.env --watch src/server.ts",
+    "dev": "node --inspect --env-file=.env --watch src/server.ts",
+    "test": "node --env-file=.env ./node_modules/vitest/vitest.mjs run",
+    "test:watch": "vitest"
+  },
+
+# --inspect
+Serve para conectar automaticamente a IDE, via Javascript Debug Terminal, com a aplicação. 
+
+# --env-file=.env
+Para rodar as variáveis do arquivo .env com a aplicação
+```
+
+
 ## Tratamento Global de Erros
 ```bash
 # tratador
@@ -226,3 +244,7 @@ error-handler.ts
 ```
 
 
+## Referências
+
+1. [Depurando Noed.js](https://nodejs.org/learn/getting-started/debugging);
+2. []();
