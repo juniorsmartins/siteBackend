@@ -69,6 +69,11 @@
 + LangChain.js: Framework em JS/TS para a construção de aplicações com LLMs, facilitando a integração de modelos, fontes de dados externas e o encadeamento de fluxos complexos.
 
 
+## Tensorflow.js
+
+**Tensores**: são estruturas multidimensionais que podem conter dados como números inteiros, de ponto flutuante, booleanos ou outros tipos. Eles são generalizações de matrizes e vetores que suportam operações matemáticas avançadas. Os tensores podem ser criados de formas diferentes, incluindo a partir de arrays, listas ou outras estruturas de dados. Cada tensor possui propriedades como forma (shape), tipo de dado (dtype) e dispositivo (device) onde está alocado. O tensor criado possui dois eixos (dimensões) e armazena os valores fornecidos como uma lista aninhada. 
+
+
 ## Criar Projeto
 
 ```bash
