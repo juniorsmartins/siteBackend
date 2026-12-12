@@ -24,7 +24,7 @@
 
 - **Multer**: é um middleware para Node.js / Express projetado especificamente para lidar com o upload de arquivos recebidos em requisições HTTP no formato multipart/form-data. Por padrão, o Express (mesmo com express.json() ou express.urlencoded()) não consegue processar arquivos binários enviados por formulários web ou requisições de upload (como imagens, PDFs, áudios ou planilhas). O Multer intercepta essa requisição, extrai os arquivos e os disponibiliza diretamente no objeto req (req.file ou req.files), além de popular os campos de texto normais em req.body.
 
-### Criar projeto
+### Criar Projeto
 
 ```bash
 # cria projeto Node (npm init -y / para criar sem fazer perguntas interativas)
@@ -176,6 +176,24 @@ npx prisma studio
 ```
 
 
+## Package.json
+
+```bash
+"scripts": {
+    "start": "node --env-file=.env --watch src/server.ts",
+    "dev": "node --inspect --env-file=.env --watch src/server.ts",
+    "test": "node --env-file=.env ./node_modules/vitest/vitest.mjs run",
+    "test:watch": "vitest"
+  },
+
+# --inspect
+Serve para conectar automaticamente a IDE, via Javascript Debug Terminal, com a aplicação. 
+
+# --env-file=.env
+Para rodar as variáveis do arquivo .env com a aplicação
+```
+
+
 ## Tratamento Global de Erros
 ```bash
 # tratador
@@ -226,3 +244,7 @@ error-handler.ts
 ```
 
 
+## Referências
+
+1. [Depurando Noed.js](https://nodejs.org/learn/getting-started/debugging);
+2. []();

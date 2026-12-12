@@ -3,7 +3,7 @@ import { ContactInputData } from "../schemas/contact-schema";
 import { CustomerInputData } from "../schemas/customer-schema";
 import jwt from "jsonwebtoken";
 import { retrievesSecretAndExpiresIn } from "../configs/auth-config.ts";
-import { CUSTOMER_ROLES } from "../configs/customer-constants-config.ts";
+import { CUSTOMER_ROLES } from "../constants/customer-constants.ts";
 
 export function generateToken(id: string, roles: string[] = [CUSTOMER_ROLES.USER]): string {
     const { SECRET } = retrievesSecretAndExpiresIn() || "chave_secreta_para_teste";

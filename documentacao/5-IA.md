@@ -69,9 +69,18 @@
 + LangChain.js: Framework em JS/TS para a construção de aplicações com LLMs, facilitando a integração de modelos, fontes de dados externas e o encadeamento de fluxos complexos.
 
 
-## Projeto
+## Tensorflow.js
+
+**Tensores**: são estruturas multidimensionais que podem conter dados como números inteiros, de ponto flutuante, booleanos ou outros tipos. Eles são generalizações de matrizes e vetores que suportam operações matemáticas avançadas. Os tensores podem ser criados de formas diferentes, incluindo a partir de arrays, listas ou outras estruturas de dados. Cada tensor possui propriedades como forma (shape), tipo de dado (dtype) e dispositivo (device) onde está alocado. O tensor criado possui dois eixos (dimensões) e armazena os valores fornecidos como uma lista aninhada. 
+
+
+## Criar Projeto
 
 ```bash
+# instala a biblioteca do TensorFlow.js (pode precisar ter dependência aprovada no allowScripts do package.json)
+npm install @tensorflow/tfjs-node
+npm install @tensorflow/tfjs-node@4.22
+
 # Passo 1 (ter notícias no database) - captura esses dados
 # Passo 2 (normalizador) - criar um normalizador dos dados de notícias
 # Passo 3 (peso - weight) - definir pesos para critério de avaliação
@@ -334,7 +343,7 @@ Você é um engenheiro de software fullstack sênior. Além disso, você é um p
 
 ## Referências
 
-1. [Livro1: Aprenda Tensorflow - Dos fundamentos às aplicações práticas](https://images-na.ssl-images-amazon.com/images/I/61zJPZMV1yL._AC_UL600_SR600,600_.jpg);
+1. [Livro1: Aprenda Tensorflow](https://images-na.ssl-images-amazon.com/images/I/61zJPZMV1yL._AC_UL600_SR600,600_.jpg);
 2. [Introdução ao Protocolo de Contexto do Modelo - MCP](https://www.anthropic.com/news/model-context-protocol);
 3. [Construa um servidor MCP](https://modelcontextprotocol.io/docs/2026-07-28/develop/build-server);
 4. [Playwright](https://playwright.dev/docs/intro);

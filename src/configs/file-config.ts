@@ -7,12 +7,19 @@ import { MESSAGES_ERROR } from '../errors/messages-error.ts';
 
 // Configurações relacionadas a arquivos, incluindo regras de tamanho e tipos permitidos.
 export const FILE_RULES = Object.freeze({
-  MAX_SIZE_BYTES: 5 * 1024 * 1024, // 5MB
-  ALLOWED_MIME_TYPES: ['image/jpg', 'image/jpeg', 'image/png', 'image/webp'] as const
+
+  // 1KB = 1024 bytes
+  // 1MB = 1024 * 1024 
+  // 5MB = 1024 * 1024 * 5 
+  MAX_SIZE_BYTES: 5 * 1024 * 1024, // Tamanho máximo do arquivo em bytes (5MB)
+
+  // Tipos de arquivos permitidos
+  ALLOWED_MIME_TYPES: ['image/jpg', 'image/jpeg', 'image/png', 'image/webp'] as const 
 });
 
-// Caminho absoluto para a pasta de uploads temporários.
-export const UPLOADS_FOLDER = path.resolve(process.cwd(), 'tmp', 'uploads');
+export const SAVED_FILES_FOLDER = path.resolve(process.cwd(), "saved-files");
+export const SAVED_TEMP_FOLDER = path.resolve(SAVED_FILES_FOLDER, "tmp");
+export const SAVED_DEST_FOLDER = path.resolve(SAVED_FILES_FOLDER, "dest");
 
 const storage = multer.diskStorage({
     destination: (_request, _file, callback) => {
@@ -20,10 +27,10 @@ const storage = multer.diskStorage({
         // fs.mkdirSync: método síncrono do módulo nativo fs (File System) do Node.js para criar uma pasta no disco.
         // UPLOADS_FOLDER: Caminho da pasta de destino (ex: tmp/uploads).
         // { recursive: true }: Faz duas coisas essenciais: Cria toda a árvore de subpastas caso algum diretório intermediário não exista; Evita exceção se a pasta já existir (sem essa flag, o Node lançaria um erro EEXIST a partir do segundo upload).
-        fs.mkdirSync(UPLOADS_FOLDER, { recursive: true }); 
+        fs.mkdirSync(SAVED_TEMP_FOLDER, { recursive: true }); 
 
         // callback: função que informa ao multer onde salvar o arquivo.
-        callback(null, UPLOADS_FOLDER);
+        callback(null, SAVED_TEMP_FOLDER);
     },
     filename: (_request, file, callback) => {
 
@@ -34,9 +41,12 @@ const storage = multer.diskStorage({
         // path.extname(file.originalname): Extrai apenas a extensão do arquivo original enviado pelo cliente (ex: .PNG ou .pdf).
         const extension = path.extname(file.originalname).toLowerCase();
 
+        // path.basename(file.originalname, extension): Extrai apenas o nome base do arquivo sem a extensão (ex: 'foto' a partir de 'foto.png').
+        const baseName = path.basename(file.originalname, extension);
+
         // Montagem final do nome
         // `${hash}-${Date.now()}${extension}`: Combina o hash aleatório, o timestamp atual e a extensão do arquivo para criar um nome de arquivo único, evitando colisões de nomes.
-        const fileName = `${hash}-${Date.now()}${extension}`;
+        const fileName = `${baseName}-${hash}-${Date.now()}${extension}`;
 
         // Retorna o nome final do arquivo para o multer.
         callback(null, fileName);
@@ -53,7 +63,7 @@ const fileFilter: multer.Options['fileFilter'] = (_request, file, callback) => {
     );
 
     if (!isAllowed) {
-        return callback(new AppError(MESSAGES_ERROR.UPLOAD.FILE_TYPE_NOT_ALLOWED, 400));
+        return callback(new AppError(MESSAGES_ERROR.FILE.UPLOAD.FILE_TYPE_NOT_ALLOWED(FILE_RULES.ALLOWED_MIME_TYPES), 400));
     }
 
     // Aceitação (callback(null, true)): Informa que não houve erro (null) e autoriza (true) o Multer a prosseguir para as etapas de destination e filename.

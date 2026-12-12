@@ -3,7 +3,7 @@ import { customerRepository } from '../repositories/customer-repository.ts';
 import { CustomerCreateService } from '../services/customers/customer-create-service.ts';
 import { CustomerCreateController } from '../controllers/customers/customer-create-controller.ts';
 import { validateSchemaMiddleware } from '../middlewares/validate-schema-middleware.ts';
-import { customerSchemaCreateValidation } from '../validation/customer-schema-validation.ts';
+import { customerSchemaCreateValidation } from '../validation/customer-validation.ts';
 
 const customerRouter = Router();
 

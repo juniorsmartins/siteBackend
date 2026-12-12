@@ -1,6 +1,6 @@
 import type { Request, Response, NextFunction } from 'express';
 import type { INewsSearchService } from '../../services/news/news-search-service.ts';
-import { searchQueryValidation } from '../../validation/news-schema-validation.ts';
+import { searchQueryValidation } from '../../validation/news-validation.ts';
 
 export class NewsSearchController {
     

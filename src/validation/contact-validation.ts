@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { CONTACT_REASONS, CONTACT_RULES } from '../configs/contact-constants-config.ts';
+import { CONTACT_REASONS, CONTACT_RULES } from '../constants/contact-constants.ts';
 import { MESSAGES_ERROR } from '../errors/messages-error.ts';
 
 export const contactSchemaCreateValidation = z.object({

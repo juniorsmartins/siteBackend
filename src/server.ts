@@ -2,7 +2,7 @@ import express from "express";
 import { router } from "./routes/index.ts";
 import { handlerError } from "./errors/handler-error.ts";
 import { createDatabaseConnectionMiddleware } from "./middlewares/database-connection-middleware.ts";
-import { connectMongoDB } from "./configs/connect-mongodb-config.ts";
+import { connectMongoDB } from "./configs/mongodb-config.ts";
 import cors from 'cors';
 
 const PORT = process.env.PORT || 3333;

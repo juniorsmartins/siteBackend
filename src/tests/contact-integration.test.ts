@@ -3,7 +3,7 @@ import { connectInMemoryMongoDB, clearInMemoryMongoDB, disconnectInMemoryMongoDB
 import request from 'supertest';
 import { app } from '../server.ts';
 import { contactRepository } from '../repositories/contact-repository.ts';
-import { CONTACT_REASONS, CONTACT_STATUSES, CONTACT_RULES } from '../configs/contact-constants-config.ts';
+import { CONTACT_STATUSES, CONTACT_RULES } from '../constants/contact-constants.ts';
 import { contactFactory } from './factories.ts';
 import { MESSAGES_ERROR } from '../errors/messages-error.ts';
 

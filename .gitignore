@@ -7,6 +7,9 @@
 *.tmp
 *.temp
 
+# Upload de arquivos
+saved-files/
+
 # Logs
 logs
 *.log
