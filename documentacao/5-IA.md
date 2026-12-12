@@ -334,18 +334,18 @@ Você é um engenheiro de software fullstack sênior. Além disso, você é um p
 
 ## Referências
 
-1. [Introdução ao Protocolo de Contexto do Modelo - MCP](https://www.anthropic.com/news/model-context-protocol);
-2. [Construa um servidor MCP](https://modelcontextprotocol.io/docs/2026-07-28/develop/build-server);
-3. [Playwright](https://playwright.dev/docs/intro);
-4. [Context7](https://context7.com/);
-5. [Hugging Face](https://huggingface.co/);
-6. [Ollama](https://ollama.com/);
-7. [Machine Learning Compilation](https://mlc.ai/);
-8. [Open Router](https://openrouter.ai/);
-9. [Tensorflow.js](https://www.tensorflow.org/js?hl=pt-br);
-10. [Transformers.js](https://huggingface.co/docs/transformers.js/index);
-11. [LangChain.js](https://docs.langchain.com/oss/javascript/langchain/overview);
-12. []();
+1. [Livro1: Aprenda Tensorflow - Dos fundamentos às aplicações práticas](https://images-na.ssl-images-amazon.com/images/I/61zJPZMV1yL._AC_UL600_SR600,600_.jpg);
+2. [Introdução ao Protocolo de Contexto do Modelo - MCP](https://www.anthropic.com/news/model-context-protocol);
+3. [Construa um servidor MCP](https://modelcontextprotocol.io/docs/2026-07-28/develop/build-server);
+4. [Playwright](https://playwright.dev/docs/intro);
+5. [Context7](https://context7.com/);
+6. [Hugging Face](https://huggingface.co/);
+7. [Ollama](https://ollama.com/);
+8. [Machine Learning Compilation](https://mlc.ai/);
+9. [Open Router](https://openrouter.ai/);
+10. [Tensorflow.js](https://www.tensorflow.org/js?hl=pt-br);
+11. [Transformers.js](https://huggingface.co/docs/transformers.js/index);
+12. [LangChain.js](https://docs.langchain.com/oss/javascript/langchain/overview);
 13. []();
 14. []();
-15. []().
+15. []();

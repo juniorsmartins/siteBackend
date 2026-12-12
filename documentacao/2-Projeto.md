@@ -22,6 +22,7 @@
 
 - **CORS (Cross-Origin Resource Sharing)**: biblioteca para liberar ou restringir a comunicação entre origens diferentes. Por padrão, navegadores bloqueiam requisições HTTP feitas por um front-end (ex: localhost:5173 ou meusite.com) para um back-end hospedado em um domínio ou porta diferente (ex: localhost:3000 ou api.meusite.com).
 
+- **Multer**: é um middleware para Node.js / Express projetado especificamente para lidar com o upload de arquivos recebidos em requisições HTTP no formato multipart/form-data. Por padrão, o Express (mesmo com express.json() ou express.urlencoded()) não consegue processar arquivos binários enviados por formulários web ou requisições de upload (como imagens, PDFs, áudios ou planilhas). O Multer intercepta essa requisição, extrai os arquivos e os disponibiliza diretamente no objeto req (req.file ou req.files), além de popular os campos de texto normais em req.body.
 
 ### Criar projeto
 
@@ -60,6 +61,13 @@ npm install cors@2.8.6
 npm install -D @types/cors
 npm install -D @types/cors@2.8.19
 npm install --save-dev @types/cors
+
+# instala biblioteca para upload de arquivos (não use versões abaixo de 2.5.0 - bugs críticos)
+npm install multer
+npm install multer@2.5.0
+
+# tipagem do Multer
+npm install -D @types/multer
 
 # instala uma biblioteca usada para criptografar senhas (gerar hashes seguros) antes de salvá-las no banco de dados e para comparar a senha digitada pelo usuário no login com a senha salva.
 npm install bcrypt

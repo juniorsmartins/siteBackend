@@ -1,6 +1,10 @@
 # APIs DE REDE
 
-**Conceito**: APIs (Application Programming Interface - Interface de Programação de Aplicações) dessa categoria são projetadas para aplicações que se comunicam por meio de uma rede de computadores. As interfaces mais comuns são as APIs web, que são fornecidas pelo servidor web e consumidas pelo navegador. Nesse caso, o navegador utiliza principalmente a API web do JavaScript para interagir com o servidor web.
+**Descrição**: projeto para desenvolver portal de notícias com serviços de inteligência artificial. Na primeira fase, será um monolito com funcionamento básico. Na segunda fase, será transformado em microsserviços com muitos serviços de IA.
+
+## Conceitos
+
+**APIs de Rede**: APIs (Application Programming Interface - Interface de Programação de Aplicações) dessa categoria são projetadas para aplicações que se comunicam por meio de uma rede de computadores. As interfaces mais comuns são as APIs web, que são fornecidas pelo servidor web e consumidas pelo navegador. Nesse caso, o navegador utiliza principalmente a API web do JavaScript para interagir com o servidor web.
 
 **Estilo de API**: um paradigma que utiliza padrões, práticas e protocolos para projetar, implementar e expor APIs. Um estilo de API é formado por uma combinação de características (protocolos, restrições de design e etc). Exemplos de estilos de API: Rest/Restful, APIs de consulta (GraphQL), Feed da web (RSS e Atom), Chamada de Procedimento Remoto - RPC (gRPC), Callback (Webhooks), Bidirecional (Websocket e gRPC), API baseada em Broker (Apache ActiveMQ, Apache Kafka e RabbitMQ) e etc.
 
@@ -31,7 +35,7 @@
 
 2. **Cliente-Servidor**: separa as responsabilidades entre cliente e servidor: o cliente (navegador/frontend) envia a requisição e o servidor (backend/database) fornece a resposta. Essa restrição fornece maior portabilidade entre plataformas, pois clientes e servidores podem evoluir de forma independente, desde que a interface entre eles não seja alterada.
 
-3. **Interação sem estado (stateless)**: cada requisição do cliente deve conter todas as informações necessárias para que o servidor compreenda e execute a operação, sem depender de requisições anteriores. O servidor não mantém estado de sessão (sem histórico); caso a aplicação exija persistência de estado, essa responsabilidade recai sobre o cliente. O cliene, por exemplo, deve fornecer detalhes de autenticação e autorização. 
+3. **Interação sem estado (stateless)**: cada requisição do cliente deve conter todas as informações necessárias para que o servidor compreenda e execute a operação, sem depender de requisições anteriores. O servidor não mantém estado de sessão (sem histórico); caso a aplicação exija persistência de estado, essa responsabilidade recai sobre o cliente. O cliente, por exemplo, deve fornecer detalhes de autenticação e autorização. 
 
 4. **Cache**: para melhorar a eficiência da rede, adicionamos restrições de cache para formar o estilo cliente-cache-servidor sem estado. As restrições de cache exigem que os dados em uma resposta a uma solicitação sejam rotulados implícita ou explicitamente como armazenáveis ​​em cache ou não armazenáveis ​​em cache. Se uma resposta for armazenável em cache, o cache do cliente terá o direito de reutilizar esses dados de resposta para solicitações equivalentes posteriores. Um sistema de cache bem gerenciado elimina parcial ou totalmente algumas interações cliente-servidor, melhorando ainda mais a escalabilidade e o desempenho.
 
@@ -39,7 +43,7 @@
 
     5.1. Identificação de recursos: cada recurso é identificado de forma única, geralmente por meio de um URI. 
 
-    5.2. Manipulação de recursos por representações: os recursos podem ser representados em diferentes formatos (como HTML, JSON ou XML), de acordo com as necessidades dos clientes. 
+    5.2. Manipulação de recursos por representações: os recursos podem ser representados em diferentes formatos (como HTML, YAML, JSON ou XML), de acordo com as necessidades dos clientes. 
 
     5.3. Mensagens autodescritivas: cada mensagem deve incluir todas as informações necessárias para que seja compreendida e processada. Por exemplo, em uma mensagem HTTP, as informações estão contidas no corpo e nos cabeçalhos. 
 
@@ -71,7 +75,7 @@ Obs: APIs Restful são as APIs em nível 3 de maturidade. E APIs Restless são a
 
 ## Padrões de Design
 
-1. **Idioma da API**: inglês americano
+1. **Idioma da API**: inglês americano.
 
 2. **Nomenclatura de APIs**: em uma API Rest, a norma é adotar nomes orientados a recursos (dados) e no plural. Ex: /orders/123. Por outro lado, APIs de GraphQL, gRPC ou Brokers normalmente seguem uma abordagem orientada à finalidade, o que possibilita maior flexibilidade permitindo o uso tanto de nomes no singular quanto no plural. 
 
@@ -87,7 +91,7 @@ Obs: APIs Restful são as APIs em nível 3 de maturidade. E APIs Restless são a
 
     3.5. Outras: versionamento semântico; versionamento por calendário; versionamento por hash.
 
-4. **Compressão**: à medida que os dados crescem, o custo de transferência entre sistemas também aumenta e pode afetar a experiência do usuário. Talvez isso não seja perceptível em escala de megabytes, mas, conforme os dados se expandem para gigabytes ou mais, o tempo e o custo envolvidos na movimentação de dados pode se tornar problemático. Por conta disso, esses dados podem ser comprimidos em texto ou em binários. Exemplos de formatos em texto: ASCII, UTF-8, XML, JSON e YAML. Exemplos de formatos em binário (mais eficiente): [Apache Avro](https://avro.apache.org/), Amazon Ion, MessagePack, [Protocol Buffers](https://protobuf.dev/) e [Apache Thrift](https://thrift.apache.org/).  
+4. **Compressão**: à medida que os dados crescem, o custo de transferência entre sistemas também aumenta e pode afetar a experiência do usuário. Talvez isso não seja perceptível em escala de megabytes, mas, conforme os dados se expandem para gigabytes ou mais, o tempo e o custo envolvidos na movimentação de dados pode se tornar problemático. Por conta disso, esses dados podem ser comprimidos em texto ou em binários. Exemplos de formatos em texto: ASCII, UTF-8, XML, JSON e YAML. Exemplos de formatos em binário (mais eficientes): [Apache Avro](https://avro.apache.org/), Amazon Ion, MessagePack, [Protocol Buffers](https://protobuf.dev/) e [Apache Thrift](https://thrift.apache.org/).  
 
 5. **Filtragem**: a filtragem permite recuperar dados específicos a partir de um conjunto de dados maior, com base em condições de seleção. Em APIs Rest, a forma mais comum de aplicar filtragem é adicionar critérios como parâmetros de consulta ao URI. Ex: https://example.com/api/v1/books?language=en. E existem duas principais abordagens para transferir critérios de filtragem à API: 
 
@@ -95,7 +99,7 @@ Obs: APIs Restful são as APIs em nível 3 de maturidade. E APIs Restless são a
 
     5.2. A segunda abordagem (mais comum), conhecida como filtragem por campo, utiliza dados de filtragem enviados à API como parâmetros de consulta. Por exemplo: /api/v1/books?country=Denmark&snowfall>=0.5&rain>=0.1.
 
-6. **Contagem e Ordenação**: a contagem serve para determinar o número total de registros. A ordenação organiza dadps em ordem crescente ou decrescente, utilizando propriedades como tempo, nome ou números.
+6. **Contagem e Ordenação**: a contagem serve para determinar o número total de registros. A ordenação organiza dados em ordem crescente ou decrescente, utilizando propriedades como tempo, nome ou números.
 
 7. **Paginação**: é um padrão de design que busca resolver o problema de carregamento de grandes volumes de dados em páginas. Cada página contém um subconjunto dos dados, determinado pelo tamanho da página (número de itens) e funcionando como uma janela sobre o conjunto ao exibir apenas uma parte dos dados por vez. Diversas abordagens podem ser adotadas para implementar a paginação, mas as mais comuns são: 
 
@@ -103,7 +107,7 @@ Obs: APIs Restful são as APIs em nível 3 de maturidade. E APIs Restless são a
 
     7.2. Paginação baseada em cursor (cursor-based): utiliza um cursor (ponteiro) para indicar a posição dentro do conjunto de dados. Esse cursor precisa ser um valor único e sequencial para permitir ordenação, como uma chave primária de banco de dados. Ele é codificado e aparece como um token que não é compreendido pelo cliente, mas que a API consegue interpretar. A API sabe como decodificar o cursor e utilizá-lo para navegar pelo banco de dados. (livro1: pág.78)
 
-8. **Tarefas de longa duração**: em geral, clientes e servidores de API utilizam tempos limites (timeouts) predefinidos para evitar espeas indefinidas. Esse mecanismo é eficar apenas para tarefas com duração de processamento relativamente curta, e falha em cenários onde o tempo de execução excede o timeout, como no processamento de grandes volumes de dados ou em transformações de vídeo. Nesses casos, o padrão de tarefa de longa duração (long-running operations) pode ser uma solução útil. Nessa abordagem, o cliente envia uma requisição que dispara o processamento da tarefa. Em vez de retornar o resultado do processamento, a API retorna um identificador único da tarefa, que o cliente usa para consultar seu status (progresso). Quando aceita, a API Rest deve retornar o código de status 202 (accepted). Uma maneira de expor a tarefa é definir um recurso no nível superior da API, como /api/v1/tasks.
+8. **Tarefas de longa duração**: em geral, clientes e servidores de API utilizam tempos limites (timeouts) predefinidos para evitar esperas indefinidas. Esse mecanismo é eficaz apenas para tarefas com duração de processamento relativamente curta, e falha em cenários onde o tempo de execução excede o timeout, como no processamento de grandes volumes de dados ou em transformações de vídeo. Nesses casos, o padrão de tarefa de longa duração (long-running operations) pode ser uma solução útil. Nessa abordagem, o cliente envia uma requisição que dispara o processamento da tarefa. Em vez de retornar o resultado do processamento, a API retorna um identificador único da tarefa, que o cliente usa para consultar seu status (progresso). Quando aceita, a API Rest deve retornar o código de status 202 (accepted). Uma maneira de expor a tarefa é definir um recurso no nível superior da API, como /api/v1/tasks.
 
 9. **Duplicação de requisições**: essa duplicação pode ocorrer por cliques repetidos na interface. Para evitar os efeitos indesejados da duplicação, o cliente pode gerar um ID de requisição e incluí-lo na requisição enviada. Quando a API recebe uma requisição com o mesmo ID pela segunda vez, ela lida com a duplicação de forma adequada, por exemplo, retornando a resposta bem-sucedida anterior ou um erro. 
 
@@ -146,8 +150,8 @@ PUT /v3/application/shops/{shop_id}/listings/{listing_id}/properties/{property_i
 
 3. Regra n3: não adicione .json ou outras extensões à URL.
 
-* URLs são identificadores de recursos, não representações. Adicionar informações de representação à URL significa que não existe uma URL canônica para um "objeto". Os clientes podem ter dificuldade em identificar "objetos" de forma única por meio da URL.
-* O HTTP já oferece cabeçalhos ( Accept, Accept-Charset, Accept-Encoding, Accept-Language) para negociar representações.
+    * URLs são identificadores de recursos, não representações. Adicionar informações de representação à URL significa que não existe uma URL canônica para um "objeto". Os clientes podem ter dificuldade em identificar "objetos" de forma única por meio da URL.
+    * O HTTP já oferece cabeçalhos ( Accept, Accept-Charset, Accept-Encoding, Accept-Language) para negociar representações.
 
 4. Regra n4: não retorne arrays como respostas de nível superior. 
 
@@ -163,7 +167,7 @@ GET /things returns:
 ```
 O problema é que é muito difícil fazer alterações retrocompatíveis quando você retorna arrays. Objetos permitem que você faça alterações aditivas.
 
-A evolução comum óbvia neste exemplo específico será a adição de paginação. Você sempre pode adicionar totalCountcampos hasMoree os clientes antigos continuarão funcionando. 
+A evolução comum óbvia neste exemplo específico será a adição de paginação. Você sempre pode adicionar totalCountcampos hasMore e os clientes antigos continuarão funcionando. 
 
 5. Regra n5: não retorne estruturas de mapa.
 
@@ -226,13 +230,9 @@ const fromPublicId = (prefix: string, publicId: string): string => {
 };
 ```
 
-8. Regra n8: não use 404 para indicar "não encontrado".
+8. Regra n9: seja consistente: Faça o possível para manter a consistência dos campos entre objetos com significados semelhantes.
 
-9. Regra n9: seja consistente. 
-
-Faça o possível para manter a consistência dos campos entre objetos com significados semelhantes.
-
-10. Regra n10: utilize um formato de erro estruturado.
+9. Regra n10: utilize um formato de erro estruturado.
 
 Meus formatos de erro se parecem com isto, mais ou menos com uma exceção (Java):
 ```bash
@@ -244,9 +244,9 @@ Meus formatos de erro se parecem com isto, mais ou menos com uma exceção (Java
 }
 ```
 
-11. Regra n11: forneça mecanismos de idempotência.
+10. Regra n11: forneça mecanismos de idempotência.
 
-12. Regra n12: use strings ISO8601 para registros de data e hora.
+11. Regra n12: use strings ISO8601 para registros de data e hora.
 
 Use strings para os registros de data e hora, não números como milissegundos desde a época. A legibilidade humana é importante! Alguém que olhar rapidamente para "2023-12-21T11:17:12.34Z" pode perceber que se trata de um mês no futuro; alguém que olhar para 1703157432340 não perceberá.
 
