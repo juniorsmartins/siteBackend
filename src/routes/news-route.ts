@@ -13,7 +13,7 @@ import { NewsUpdateController } from "../controllers/news/news-update-controller
 import { NewsSearchService } from "../services/news/news-search-service.ts";
 import { NewsSearchController } from "../controllers/news/news-search-controller.ts";
 import { validateSchemaMiddleware } from "../middlewares/validate-schema-middleware.ts";
-import { newsSchemaUpdateValidation, newsSchemaCreateValidation, searchQueryValidation } from "../validation/news-schema-validation.ts";
+import { newsSchemaUpdateValidation, newsSchemaCreateValidation, searchQueryValidation } from "../validation/news-validation.ts";
 import { CUSTOMER_ROLES } from "../constants/customer-constants.ts";
 
 const newsRouter = Router();

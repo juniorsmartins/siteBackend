@@ -34,9 +34,12 @@ const storage = multer.diskStorage({
         // path.extname(file.originalname): Extrai apenas a extensão do arquivo original enviado pelo cliente (ex: .PNG ou .pdf).
         const extension = path.extname(file.originalname).toLowerCase();
 
+        // path.basename(file.originalname, extension): Extrai apenas o nome base do arquivo sem a extensão (ex: 'foto' a partir de 'foto.png').
+        const baseName = path.basename(file.originalname, extension);
+
         // Montagem final do nome
         // `${hash}-${Date.now()}${extension}`: Combina o hash aleatório, o timestamp atual e a extensão do arquivo para criar um nome de arquivo único, evitando colisões de nomes.
-        const fileName = `${hash}-${Date.now()}${extension}`;
+        const fileName = `${baseName}-${hash}-${Date.now()}${extension}`;
 
         // Retorna o nome final do arquivo para o multer.
         callback(null, fileName);

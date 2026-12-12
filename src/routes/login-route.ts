@@ -3,7 +3,7 @@ import { customerRepository } from "../repositories/customer-repository.ts";
 import { LoginService } from "../services/login/login-service.ts";
 import { LoginController } from "../controllers/login/login-controller.ts";
 import { validateSchemaMiddleware } from "../middlewares/validate-schema-middleware.ts";
-import { loginSchemaValidation } from "../validation/login-schema-validation.ts";
+import { loginSchemaValidation } from "../validation/login-validation.ts";
 
 const loginRouter = Router();
 

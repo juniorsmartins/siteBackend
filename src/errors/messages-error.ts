@@ -36,7 +36,8 @@ export const MESSAGES_ERROR = Object.freeze({
     FILE: {
         UPLOAD: {
             FILE_TYPE_NOT_ALLOWED: (tps = FILE_RULES.ALLOWED_MIME_TYPES) => `Tipo de arquivo não permitido. Tipos permitidos: ${tps.join(', ')}`,
-            FILE_TOO_LARGE: (max = FILE_RULES.MAX_SIZE_BYTES) => `O arquivo é muito grande. O tamanho máximo permitido é ${max} bytes.`
+            FILE_TOO_LARGE: (max = FILE_RULES.MAX_SIZE_BYTES) => `O arquivo é muito grande. O tamanho máximo permitido é ${max} bytes.`,
+            FILE_REQUIRED: "Arquivo não enviado!"
         }
     },
 

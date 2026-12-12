@@ -5,7 +5,7 @@ export class FileUploadController {
     public async create(request: Request, response: Response, next: NextFunction) {
         try {
 
-            response.json({ message: "ok" });
+            response.json({ file: request.file });
 
         } catch (error) {
             next(error);
