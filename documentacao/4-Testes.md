@@ -29,7 +29,7 @@ mongodb-in-memory.ts
 # gera dados para teste
 factories.ts
 
-# testes
+# exemplo de testes
 news-integration.test.ts
 
 ```

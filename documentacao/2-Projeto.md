@@ -24,7 +24,7 @@
 
 - **Multer**: é um middleware para Node.js / Express projetado especificamente para lidar com o upload de arquivos recebidos em requisições HTTP no formato multipart/form-data. Por padrão, o Express (mesmo com express.json() ou express.urlencoded()) não consegue processar arquivos binários enviados por formulários web ou requisições de upload (como imagens, PDFs, áudios ou planilhas). O Multer intercepta essa requisição, extrai os arquivos e os disponibiliza diretamente no objeto req (req.file ou req.files), além de popular os campos de texto normais em req.body.
 
-### Criar projeto
+### Criar Projeto
 
 ```bash
 # cria projeto Node (npm init -y / para criar sem fazer perguntas interativas)
