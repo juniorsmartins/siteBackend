@@ -1,5 +1,6 @@
 export const SITE_CONFIG = Object.freeze ({
-    NOME: "Kortex News",
+    EMAIL_ADDRESS: "www.kortexnews.com",
+    NAME: "Kortex News",
     SLOGAN: "Jornalismo tecnológico da nova era",
     FUNDADOR: "Junior Martins",
     CARGO_FUNDADOR: "Founding Engineer",
