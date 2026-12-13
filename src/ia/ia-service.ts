@@ -20,6 +20,10 @@ export class IaService implements IIaService {
 
     private async fetchOpenRouter(question: string): Promise<OpenRouterResponse> {
 
+        const controller = new AbortController();
+        const timeoutMs = 80_000; // exemplo: 80s
+        const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+
         const response = await fetch('https://openrouter.ai/api/v1/responses', {
             method: 'POST',
             headers: {
@@ -32,7 +36,9 @@ export class IaService implements IIaService {
                 model: 'nvidia/nemotron-3.5-lightning:free',
                 input: question,
             }),
+            signal: controller.signal
         });
+        clearTimeout(timeoutId);
 
         const data = await response.json();
         console.log(JSON.stringify(data, null, 2));

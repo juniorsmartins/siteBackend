@@ -1,6 +1,5 @@
 import type { Request, Response, NextFunction } from 'express';
 import type { IIaService } from './ia-service.ts';
-import type { OpenRouterResponse } from './ia-service.ts';
 
 export class IAController {
 
@@ -10,7 +9,7 @@ export class IAController {
         this.iaService = iaService;
     }
 
-    public async process(request: Request, response: Response, next: NextFunction): Promise<OpenRouterResponse> {
+    public async process(request: Request, response: Response, next: NextFunction): Promise<void> {
         try {
             const { question } = request.body;
             const result = await this.iaService.chat(question);
