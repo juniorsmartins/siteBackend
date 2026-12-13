@@ -86,6 +86,11 @@
 npm install @tensorflow/tfjs-node
 npm install @tensorflow/tfjs-node@4.22
 
+# instala SDK do Cliente - encapsula a API OpenRouter com segurança de tipos e tipos gerados automaticamente. OpenRouter é serviço unificado que oferece acesso a centenas de LLMs por meio de uma única API.
+npm install @openrouter/sdk
+npm install @openrouter/sdk@1.5.218
+
+
 # Passo 1 (ter notícias no database) - captura esses dados
 # Passo 2 (normalizador) - criar um normalizador dos dados de notícias
 # Passo 3 (peso - weight) - definir pesos para critério de avaliação
