@@ -1,11 +1,20 @@
 import type { Request, Response, NextFunction } from 'express';
+import type { IIaService } from './ia-service.ts';
 
 export class IAController {
 
-    public async process(request: Request, response: Response, next: NextFunction) {
-        try {
+    private iaService: IIaService;
 
-            response.status(200).json({ message: "IA process completed successfully" });
+    constructor(iaService: IIaService) {
+        this.iaService = iaService;
+    }
+
+    public async process(request: Request, response: Response, next: NextFunction): Promise<void> {
+        try {
+            const { question } = request.body;
+            const result = await this.iaService.chat(question);
+
+            response.status(200).json(result);
 
         } catch (error) {
             next(error);
