@@ -71,7 +71,12 @@
 
 ## Tensorflow.js
 
-**Tensores**: são estruturas multidimensionais que podem conter dados como números inteiros, de ponto flutuante, booleanos ou outros tipos. Eles são generalizações de matrizes e vetores que suportam operações matemáticas avançadas. Os tensores podem ser criados de formas diferentes, incluindo a partir de arrays, listas ou outras estruturas de dados. Cada tensor possui propriedades como forma (shape), tipo de dado (dtype) e dispositivo (device) onde está alocado. O tensor criado possui dois eixos (dimensões) e armazena os valores fornecidos como uma lista aninhada. 
+**Tensores**: são estruturas multidimensionais que podem conter dados como números inteiros, de ponto flutuante, booleanos ou outros tipos. Eles são generalizações de matrizes e vetores que suportam operações matemáticas avançadas. Os tensores podem ser criados de formas diferentes, incluindo a partir de arrays, listas ou outras estruturas de dados. Cada tensor possui propriedades como forma (shape), tipo de dado (dtype) e dispositivo (device) onde está alocado. O tensor criado possui dois eixos (dimensões) e armazena os valores fornecidos como uma lista aninhada. Veja características: 
+
+  1. Imutabilidade: os tensores são imutáveis, o que significa que, após criados, seus valores não podem ser alterados. Essa característica os torna seguros para o uso em operações paralelas, comuns em aprendizado profundo. 
+  2. Suporte a computação acelerada: podem ser executados em CPUs, GPUs ou TPUs. 
+  3. Integração com gradientes: possuem suporte integrado para cálculo automático de gradientes, usado no treinamento de modelos.
+  4. Eficiência e escalabilidade: o Tensorflow é otimizado para operações de grande escala, manipulando lotes de dados de maneira eficiente. 
 
 
 ## Criar Projeto
