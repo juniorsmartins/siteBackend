@@ -1,18 +1,18 @@
 import type { Request, Response, NextFunction } from 'express';
-import type { IIaService } from './ia-service.ts';
+import { OpenRouterRespService } from './openrouter-resp-service.ts';
 
 export class IAController {
 
-    private iaService: IIaService;
+    private openRouterRespService: OpenRouterRespService;
 
-    constructor(iaService: IIaService) {
-        this.iaService = iaService;
+    constructor(openRouterRespService: OpenRouterRespService) {
+        this.openRouterRespService = openRouterRespService;
     }
 
     public async process(request: Request, response: Response, next: NextFunction): Promise<void> {
         try {
             const { question } = request.body;
-            const result = await this.iaService.chat(question);
+            const result = await this.openRouterRespService.generate(question);
 
             response.status(200).json(result);
 

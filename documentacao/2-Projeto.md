@@ -92,6 +92,9 @@ npm install -D @types/jsonwebtoken@9.0.10
 npm install @tensorflow/tfjs-node
 npm install @tensorflow/tfjs-node@4.22
 
+# instala SDK do Cliente - encapsula a API OpenRouter com segurança de tipos e tipos gerados automaticamente
+npm install @openrouter/sdk
+
 
 Obs: não esqueça de criar o .gitignore
 ```
@@ -173,6 +176,12 @@ npx prisma init --datasource-provider sqlite
 
 # comando para abrir a interface do banco de dados
 npx prisma studio
+
+# Tenta atualizar pacotes para versões compatíveis e seguras sem quebrar o código (breaking changes).
+npm audit fix 
+
+# Força atualizações maiores que podem exigir alterações no seu código. Use com cuidado e teste o projeto depois.
+npm audit fix --force 
 ```
 
 
