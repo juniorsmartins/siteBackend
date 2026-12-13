@@ -23,9 +23,12 @@ export class OpenRouterRespService {
             throw new Error(response.error?.message ?? `Response ended as ${response.status}`); 
         }
 
-        const message = [...response.output].reverse().find((item) => item.type === 'message');
-        console.log(message?.content.find((part) => part.type === 'output_text')?.text);
+        const message = response.output.find((item) => item.type === 'message');
+        const text = message?.content.find((part) => part.type === 'output_text')?.text;
+        if (!text) {
+            throw new Error(`Empty reply (response ${response.id})`);
+        }
 
-        return message?.content.find((part) => part.type === 'output_text')?.text;
+        return text;
     }
 }
