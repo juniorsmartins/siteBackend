@@ -1,5 +1,5 @@
 import { OpenRouter } from "@openrouter/sdk/sdk/index.js";
-import { SITE_CONFIG } from '../constants/general-constants.ts';
+import { SITE_CONFIG } from '../../constants/general-constants.ts';
 
 // Certifique-se de que a variável de ambiente OPENROUTER_API_KEY está definida
 // Este arquivo garante que a configuração da IA esteja correta, verificando se a chave da API está definida.

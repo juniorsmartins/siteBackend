@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from 'express';
-import { OpenRouterRespService } from './openrouter-resp-service.ts';
+import { OpenRouterRespService } from '../services/openrouter-resp-service.ts';
 
 export class IAController {
 
