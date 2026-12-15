@@ -5,6 +5,16 @@ import { SITE_CONFIG } from '../../constants/general-constants.ts';
 // Este arquivo garante que a configuração da IA esteja correta, verificando se a chave da API está definida.
 console.assert(process.env.OPENROUTER_API_KEY, 'OPENROUTER_API_KEY não está definida.');
 
+export const openRouterConfigured = new OpenRouter({
+    apiKey: process.env.OPENROUTER_API_KEY,
+    appTitle: SITE_CONFIG.NAME,
+    httpReferer: SITE_CONFIG.URL
+});
+
+
+
+
+
 const AI_MODELS: string[] = [
   'meta/muse-ember-1.1:free',
   'recursive/flint-v1.1:free',

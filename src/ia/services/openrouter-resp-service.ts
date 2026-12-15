@@ -1,14 +1,10 @@
-import { OpenRouter } from '@openrouter/sdk';
+import { openRouterConfigured } from '../configs/ia-config.ts';
 
 export class OpenRouterRespService {
 
     public async generate(task: string) {
 
-        const openRouter = new OpenRouter({
-            apiKey: process.env.OPENROUTER_API_KEY
-        });
-
-        const response = await openRouter.responses.send({
+        const response = await openRouterConfigured.responses.send({
             responsesRequest: {
                 model: 'nvidia/nemotron-3.5-super-vl:free',
                 input: task,

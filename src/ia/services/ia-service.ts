@@ -1,24 +1,24 @@
-import { SITE_CONFIG } from '../constants/general-constants.ts';
+import { SITE_CONFIG } from '../../constants/general-constants.ts';
 
 export interface IIaService {
-    chat(message: string): Promise<OpenRouterResponse>;
+    chat(message: string): Promise<any>;
 }
 
 const OPEN_ROUTER_CONFIG = Object.freeze({
     API_KEY: process.env.OPENROUTER_API_KEY,
-    SITE_URL: SITE_CONFIG.EMAIL_ADDRESS,
+    SITE_URL: SITE_CONFIG.URL,
     SITE_NAME: SITE_CONFIG.NAME
 });
 
 export class IaService implements IIaService {
 
-    public async chat(question: string): Promise<OpenRouterResponse> {
+    public async chat(question: string): Promise<any> {
 
         const answer = await this.fetchOpenRouter(question);
         return answer;
     }
 
-    private async fetchOpenRouter(question: string): Promise<OpenRouterResponse> {
+    private async fetchOpenRouter(question: string): Promise<any> {
 
         const controller = new AbortController();
         const timeoutMs = 80_000; // exemplo: 80s
