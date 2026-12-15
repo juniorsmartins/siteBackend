@@ -11,7 +11,7 @@ export class OpenRouterRespService {
         this.openRouter = new OpenRouter(this.openRouterConfigModel);
     }
 
-    public async generate(task: string): Promise<string> {
+    public async generate(task: string): Promise<{ model: string; text: string }> {
 
         const response = await this.openRouter.responses.send({
             responsesRequest: {
@@ -27,11 +27,18 @@ export class OpenRouterRespService {
                 temperature: 0.1,
                 provider: {
                     sort: {
-                        by: 'latency', // A estratégia de ordenação de provedores (preço, vazão, latência, exacto, null)
+                        // A estratégia de ordenação de provedores (preço, vazão, latência, exacto, null - price, throughput, latency, exacto, null)
+                        // Latency: prioriza o provedor com o menor tempo de resposta inicial (TTFT — Time to First Token), ideal para chats e interfaces em tempo real.
+                        // Price: prioriza o provedor mais barato por token, ideal para reduzir custos em tarefas em lote ou sem urgência.
+                        // Throughput: prioriza o provedor que gera mais tokens por segundo, ideal para respostas longas e geração rápida de textos extensos.
+                        // Exacto: prioriza provedores que rodam o modelo sem quantização degradante ou alterações de pesos (fidelidade exata ao modelo original, evitando versões comprimidas que perdem qualidade).
+                        // Null: usa o balanceamento padrão da OpenRouter, que combina preço, estabilidade e disponibilidade sem forçar um critério único.
+                        by: 'latency', 
                         partition: 'none' // Estratégia de particionamento para ordenação: "model" (padrão) agrupa os endpoints por modelo antes da ordenação (modelos de fallback permanecem como fallback); "none" ordena todos os endpoints em conjunto, independentemente do modelo.
                     },
-                    zdr: false // Desativa o Zero Downtime Routing - garante que as requisições não sejam redirecionadas automaticamente em caso de indisponibilidade do provedor.
-                }
+                    zdr: false // Define se o roteamento deve ser restrito apenas a endpoints ZDR (Zero Data Retention — Retenção Zero de Dados). Quando definido como verdadeiro, apenas endpoints que não retêm prompts serão utilizados.
+                },
+                stream: false 
             }
         });
 
@@ -50,6 +57,9 @@ export class OpenRouterRespService {
             throw new Error(`Empty reply (response ${response.id})`);
         }
 
-        return text;
+        return { 
+            model: response.model, 
+            text 
+        };
     }
 }
