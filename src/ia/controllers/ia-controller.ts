@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from 'express';
-import { OpenRouterRespService } from './openrouter-resp-service.ts';
+import { OpenRouterRespService } from '../services/openrouter-resp-service.ts';
 
 export class IAController {
 
@@ -11,8 +11,8 @@ export class IAController {
 
     public async process(request: Request, response: Response, next: NextFunction): Promise<void> {
         try {
-            const { question } = request.body;
-            const result = await this.openRouterRespService.generate(question);
+            const { task } = request.body;
+            const result = await this.openRouterRespService.generate(task);
 
             response.status(200).json(result);
 

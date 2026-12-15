@@ -1,6 +1,6 @@
 import type { Request, Response, NextFunction } from "express";
 import type { INewsDeleteService } from "../../services/news/news-delete-service.ts";
-import { idParamValidation } from "../../validation/general-validation.ts";
+import { idParamValidation } from "../../validations/general-validation.ts";
 
 export class NewsDeleteController {
 

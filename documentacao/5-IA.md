@@ -91,7 +91,6 @@
 **tf.keras.preprocessing**: fornece ferramentas para lidar com imagens e texto.
 
 
-
 ## Criar Projeto
 
 ```bash
@@ -244,9 +243,11 @@ webServer: {
 7. [Ollama](https://ollama.com/);
 8. [Machine Learning Compilation](https://mlc.ai/);
 9. [Open Router](https://openrouter.ai/);
-10. [Tensorflow.js](https://www.tensorflow.org/js?hl=pt-br);
-11. [Transformers.js](https://huggingface.co/docs/transformers.js/index);
-12. [LangChain.js](https://docs.langchain.com/oss/javascript/langchain/overview);
-13. []();
-14. []();
+10. [Configuração de OpenRouter](https://openrouter.ai/docs/quickstart#using-the-client-sdks);
+11. [Configuração de OpenRouter](https://openrouter.ai/docs/api/api-reference/responses/create-a-response);
+12. [Tensorflow.js](https://www.tensorflow.org/js?hl=pt-br);
+13. [Transformers.js](https://huggingface.co/docs/transformers.js/index);
+14. [LangChain.js](https://docs.langchain.com/oss/javascript/langchain/overview);
 15. []();
+16. []();
+17. []();
