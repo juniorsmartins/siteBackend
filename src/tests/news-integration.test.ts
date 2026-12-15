@@ -12,7 +12,7 @@ import { EDITORIAS, NEWS_RULES, NEWS_RULES_SEARCH } from "../constants/news-cons
 import { CUSTOMER_ROLES } from "../constants/customer-constants.ts";
 import { hashedPassword } from '../utils/general-utils.ts';
 import { randomUUID } from 'node:crypto';
-import { NewsInputData, NewsOutputLean } from '../schemas/news-schema.ts';
+import type { NewsInputData, NewsOutputLean } from '../schemas/news-schema.ts';
 
 describe('News Integration Tests', () => {
 
