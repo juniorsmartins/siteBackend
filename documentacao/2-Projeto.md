@@ -69,6 +69,9 @@ npm install multer@2.5.0
 # tipagem do Multer
 npm install -D @types/multer
 
+# Cria arquivo tsconfig.json para configurar Typescript no projeto
+npx tsc --init
+
 # instala uma biblioteca usada para criptografar senhas (gerar hashes seguros) antes de salvá-las no banco de dados e para comparar a senha digitada pelo usuário no login com a senha salva.
 npm install bcrypt
 npm install bcrypt@5.1.1
