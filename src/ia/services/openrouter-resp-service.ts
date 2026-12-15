@@ -3,7 +3,7 @@ import { type OpenRouterConfigModel, openRouterConfigured } from '../configs/ia-
 
 export class OpenRouterRespService {
 
-    private openRouterConfigModel: OpenRouterConfigModel = openRouterConfigured;
+    private openRouterConfigModel: OpenRouterConfigModel;
     private openRouter: OpenRouter;
 
     constructor(configOverride?: Partial<OpenRouterConfigModel>) {
