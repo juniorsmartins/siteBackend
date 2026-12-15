@@ -1,5 +1,5 @@
-import { OpenRouter } from "@openrouter/sdk/sdk/index.js";
-import { type OpenRouterConfigModel, openRouterConfigured } from '../configs/ia-config.ts';
+import { OpenRouter } from "@openrouter/sdk";
+import { AI_MODELS, type OpenRouterConfigModel, openRouterConfigured, buildDevSystemPrompt } from '../configs/ia-config.ts';
 
 export class OpenRouterRespService {
 
@@ -11,12 +11,22 @@ export class OpenRouterRespService {
         this.openRouter = new OpenRouter(this.openRouterConfigModel);
     }
 
-    public async generate(task: string) {
+    public async generate(task: string): Promise<string> {
 
         const response = await this.openRouter.responses.send({
             responsesRequest: {
                 model: 'nvidia/nemotron-3.5-super-vl:free',
+                models: AI_MODELS,
                 input: task,
+                instructions: buildDevSystemPrompt,
+                temperature: 0.1,
+                provider: {
+                    sort: {
+                        by: 'latency', // A estratégia de ordenação de provedores (preço, vazão, latência, exacto, null)
+                        partition: 'none' // Estratégia de particionamento para ordenação: "model" (padrão) agrupa os endpoints por modelo antes da ordenação (modelos de fallback permanecem como fallback); "none" ordena todos os endpoints em conjunto, independentemente do modelo.
+                    },
+                    zdr: false // Desativa o Zero Downtime Routing - garante que as requisições não sejam redirecionadas automaticamente em caso de indisponibilidade do provedor.
+                }
             }
         });
 
@@ -28,8 +38,9 @@ export class OpenRouterRespService {
             throw new Error(response.error?.message ?? `Response ended as ${response.status}`); 
         }
 
-        const message = response.output.find((item) => item.type === 'message');
+        const message = [...response.output].reverse().find((item) => item.type === 'message');
         const text = message?.content.find((part) => part.type === 'output_text')?.text;
+
         if (!text) {
             throw new Error(`Empty reply (response ${response.id})`);
         }
