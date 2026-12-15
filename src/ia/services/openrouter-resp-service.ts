@@ -17,7 +17,12 @@ export class OpenRouterRespService {
             responsesRequest: {
                 model: 'nvidia/nemotron-3.5-super-vl:free',
                 models: AI_MODELS,
-                input: task,
+                input: [
+                    {
+                        content: task,
+                        role: 'user'
+                    }
+                ],
                 instructions: buildDevSystemPrompt,
                 temperature: 0.1,
                 provider: {
