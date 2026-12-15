@@ -3,17 +3,17 @@ import { type OpenRouterConfigModel, openRouterConfigured } from '../configs/ia-
 
 export class OpenRouterRespService {
 
-    private openRouterConfigured: OpenRouterConfigModel = openRouterConfigured;
+    private openRouterConfigModel: OpenRouterConfigModel = openRouterConfigured;
+    private openRouter: OpenRouter;
 
     constructor(configOverride?: Partial<OpenRouterConfigModel>) {
-        this.openRouterConfigured = { ...openRouterConfigured, ...configOverride };
+        this.openRouterConfigModel = { ...openRouterConfigured, ...configOverride };
+        this.openRouter = new OpenRouter(this.openRouterConfigModel);
     }
 
     public async generate(task: string) {
 
-        const openRouter = new OpenRouter(this.openRouterConfigured);
-
-        const response = await openRouter.responses.send({
+        const response = await this.openRouter.responses.send({
             responsesRequest: {
                 model: 'nvidia/nemotron-3.5-super-vl:free',
                 input: task,
