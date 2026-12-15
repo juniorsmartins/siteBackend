@@ -3,18 +3,24 @@ import { SITE_CONFIG } from '../../constants/general-constants.ts';
 import { AppError } from "../../errors/app-error.ts";
 import { MESSAGES_ERROR } from "../../errors/messages-error.ts";
 
-export const openRouterConfigured = () => {
-
+const getOpenRouterApiKey: () => string = () => {
     const apiKey = process.env.OPENROUTER_API_KEY;
     if (!apiKey) {
         throw new AppError(MESSAGES_ERROR.IA.MANDATORY_ENVIRONMENT_VARIABLE('OPENROUTER_API_KEY'), 500);
     }
+    return apiKey;
+};
 
-    return new OpenRouter({
-        apiKey: apiKey,
-        appTitle: SITE_CONFIG.NAME,
-        httpReferer: SITE_CONFIG.URL
-    });
+export type OpenRouterConfigModel = {
+    apiKey: string;
+    httpReferer?: string;
+    appTitle?: string;
+}
+
+export const openRouterConfigured: OpenRouterConfigModel = {
+    apiKey: getOpenRouterApiKey(),
+    appTitle: SITE_CONFIG.NAME,
+    httpReferer: SITE_CONFIG.URL
 };
 
 
@@ -85,82 +91,82 @@ const buildSystemPrompt = (task: string): string => {
     `
 };
 
-export type AiOpenRouterConfig = {
-    apiKey: string;
-    httpReferer?: string;
-    appTitle?: string;
-    port?: number;
-    models: string[];
-    temperature: number;
-    maxTokens?: number;
-    systemPrompt?: string;
+// export type AiOpenRouterConfig = {
+//     apiKey: string;
+//     httpReferer?: string;
+//     appTitle?: string;
+//     port?: number;
+//     models: string[];
+//     temperature: number;
+//     maxTokens?: number;
+//     systemPrompt?: string;
 
-    provider: {
-        sort: {
-            by: string; // Critério de ordenação, por exemplo, 'performance', 'cost', etc.
-            partition: string; // Critério de particionamento, por exemplo, 'region', 'tier', etc.
-        }
-    }
-}
+//     provider: {
+//         sort: {
+//             by: string; // Critério de ordenação, por exemplo, 'performance', 'cost', etc.
+//             partition: string; // Critério de particionamento, por exemplo, 'region', 'tier', etc.
+//         }
+//     }
+// }
 
-export const buildAiOpenRouterConfig = (task: string): AiOpenRouterConfig => {
-    return {
-        apiKey: process.env.OPENROUTER_API_KEY!, // Obrigatório: chave da API do OpenRouter.
-        httpReferer: SITE_CONFIG.EMAIL_ADDRESS, // Opcional: URL do site para rankings no openrouter.ai.
-        appTitle: SITE_CONFIG.NAME, // Opcional: título do site para rankings no openrouter.ai.
-        port: 3333,
-        models: AI_MODELS, 
-        temperature: 0.1, // Opcional: temperatura para geração de texto - valores mais baixos resultam em respostas mais determinísticas.
-        maxTokens: 1024, // Opcional: número máximo de tokens para geração de texto.
-        systemPrompt: buildSystemPrompt(task), // Opcional: prompt do sistema para a IA.
-        provider: {
-            sort: {
-                by: 'performance', // Critério de ordenação, por exemplo, 'performance', 'cost', etc.
-                partition: 'none' // Critério de particionamento, por exemplo, 'region', 'tier', etc.
-            }
-        }
-    }
-};
+// export const buildAiOpenRouterConfig = (task: string): AiOpenRouterConfig => {
+//     return {
+//         apiKey: process.env.OPENROUTER_API_KEY!, // Obrigatório: chave da API do OpenRouter.
+//         httpReferer: SITE_CONFIG.EMAIL_ADDRESS, // Opcional: URL do site para rankings no openrouter.ai.
+//         appTitle: SITE_CONFIG.NAME, // Opcional: título do site para rankings no openrouter.ai.
+//         port: 3333,
+//         models: AI_MODELS, 
+//         temperature: 0.1, // Opcional: temperatura para geração de texto - valores mais baixos resultam em respostas mais determinísticas.
+//         maxTokens: 1024, // Opcional: número máximo de tokens para geração de texto.
+//         systemPrompt: buildSystemPrompt(task), // Opcional: prompt do sistema para a IA.
+//         provider: {
+//             sort: {
+//                 by: 'performance', // Critério de ordenação, por exemplo, 'performance', 'cost', etc.
+//                 partition: 'none' // Critério de particionamento, por exemplo, 'region', 'tier', etc.
+//             }
+//         }
+//     }
+// };
 
-export interface ChatMessage {
-  role: 'system' | 'user' | 'assistant';
-  content: string;
-}
+// export interface ChatMessage {
+//   role: 'system' | 'user' | 'assistant';
+//   content: string;
+// }
 
-export interface ChatProvider {
-  zdr: boolean;
-  sort: 'price' | 'throughput' | 'latency';
-}
+// export interface ChatProvider {
+//   zdr: boolean;
+//   sort: 'price' | 'throughput' | 'latency';
+// }
 
-export interface ChatRequest {
-  messages: ChatMessage[];
-  model: string;
-  provider: ChatProvider;
-  stream: boolean;
-}
+// export interface ChatRequest {
+//   messages: ChatMessage[];
+//   model: string;
+//   provider: ChatProvider;
+//   stream: boolean;
+// }
 
-export interface ChatRequestPayload {
-  chatRequest: ChatRequest;
-}
+// export interface ChatRequestPayload {
+//   chatRequest: ChatRequest;
+// }
 
-export const chatRequestPayload = (task: string): ChatRequestPayload => {
-  return {
-    chatRequest: {
-        messages: [
-        {
-            role: 'user',
-            content: buildSystemPrompt(task),
-        },
-        ],
+// export const chatRequestPayload = (task: string): ChatRequestPayload => {
+//   return {
+//     chatRequest: {
+//         messages: [
+//         {
+//             role: 'user',
+//             content: buildSystemPrompt(task),
+//         },
+//         ],
 
-        model: 'google/gemma-4-26b-a4b-it:free',
+//         model: 'google/gemma-4-26b-a4b-it:free',
 
-        provider: {
-        zdr: true,
-        sort: 'price',
-        },
+//         provider: {
+//         zdr: true,
+//         sort: 'price',
+//         },
 
-        stream: true,
-    },
-  };
-};
+//         stream: true,
+//     },
+//   };
+// };

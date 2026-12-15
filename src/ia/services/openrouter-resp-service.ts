@@ -1,10 +1,19 @@
-import { openRouterConfigured } from '../configs/ia-config.ts';
+import { OpenRouter } from "@openrouter/sdk/sdk/index.js";
+import { type OpenRouterConfigModel, openRouterConfigured } from '../configs/ia-config.ts';
 
 export class OpenRouterRespService {
 
+    private openRouterConfigured: OpenRouterConfigModel = openRouterConfigured;
+
+    constructor(configOverride?: Partial<OpenRouterConfigModel>) {
+        this.openRouterConfigured = { ...openRouterConfigured, ...configOverride };
+    }
+
     public async generate(task: string) {
 
-        const response = await openRouterConfigured().responses.send({
+        const openRouter = new OpenRouter(this.openRouterConfigured);
+
+        const response = await openRouter.responses.send({
             responsesRequest: {
                 model: 'nvidia/nemotron-3.5-super-vl:free',
                 input: task,
