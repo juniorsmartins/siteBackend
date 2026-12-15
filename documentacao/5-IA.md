@@ -56,17 +56,17 @@
 
 ### 6. Ecossistema, Frameworks e Protocolos
 
-+ MCP (Model Context Protocol): Padrão aberto para conexões bidirecionais seguras entre fontes de dados/ferramentas e aplicações de IA através de uma arquitetura cliente-servidor.
-  - MCP Playwright: Integração do framework Playwright para automação e testes web, permitindo que agentes de IA naveguem, preencham formulários e interajam com sites.
-  - MCP Context7: Ferramenta que fornece documentação e exemplos de código atualizados e específicos por versão diretamente aos agentes de codificação.
++ MCP (Model Context Protocol): padrão aberto para conexões bidirecionais seguras entre fontes de dados/ferramentas e aplicações de IA através de uma arquitetura cliente-servidor.
+  - MCP Playwright: integração do framework Playwright para automação e testes web, permitindo que agentes de IA naveguem, preencham formulários e interajam com sites.
+  - MCP Context7: ferramenta que fornece documentação e exemplos de código atualizados e específicos por versão diretamente aos agentes de codificação.
 
-+ OpenRouter: Serviço unificado que oferece acesso a centenas de LLMs por meio de uma única API, gerenciando fallbacks e otimizando custos por requisição.
++ OpenRouter: serviço unificado que oferece acesso a centenas de LLMs por meio de uma única API, gerenciando fallbacks e otimizando custos por requisição.
 
-+ TensorFlow.js: Biblioteca JavaScript para treinar e executar modelos de Aprendizado de Máquina no navegador web e em Node.js.
++ TensorFlow.js: biblioteca JavaScript para treinar e executar modelos de Aprendizado de Máquina no navegador web e em Node.js.
 
-+ Transformers.js: Versão em JavaScript/TypeScript equivalente à biblioteca Transformers da Hugging Face, permitindo executar modelos pré-treinados diretamente no ecossistema JS.
++ Transformers.js: versão em JavaScript/TypeScript equivalente à biblioteca Transformers da Hugging Face, permitindo executar modelos pré-treinados diretamente no ecossistema JS.
 
-+ LangChain.js: Framework em JS/TS para a construção de aplicações com LLMs, facilitando a integração de modelos, fontes de dados externas e o encadeamento de fluxos complexos.
++ LangChain.js: é um framework em JavaScript/TypeScript usado para construir aplicações com modelos de linguagem (LLMs), facilitando a integração com diferentes provedores de IA (como a própria OpenRouter), fontes de dados externas (bancos vetoriais, APIs, documentos) e o encadeamento de fluxos complexos em etapas (chains e agentes).
 
 
 ## Tensorflow.js
@@ -89,6 +89,13 @@
   - Sequêncial: organiza as camadas da rede neural de maneira linear, onde a saída de uma camada é usada como entrada da próxima. Essa abordagem é adequada para redes neurais feedforward, amplamente usada em classificações e regressão.
   - Funcional: oferece maior flexibilidade, permitindo a criação de arquiteturas complexas. Em vez de construir o modelo como uma sequência linear de camadas, cada camada é tratada como um objeto independente, permitindo conexões personalizadas. 
 **tf.keras.preprocessing**: fornece ferramentas para lidar com imagens e texto.
+
+
+## LangChain.js
+
+
+
+
 
 
 ## Criar Projeto
