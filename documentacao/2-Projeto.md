@@ -99,7 +99,8 @@ npm install @tensorflow/tfjs-node@4.22
 npm install @openrouter/sdk
 
 
-Obs: não esqueça de criar o .gitignore
+Obs¹: não esqueça de criar o .gitignore
+Obs²: não esqueça de criar o .env e o .env.example
 ```
 
 ### Comandos úteis

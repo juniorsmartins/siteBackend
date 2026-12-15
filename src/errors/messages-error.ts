@@ -41,6 +41,10 @@ export const MESSAGES_ERROR = Object.freeze({
         }
     },
 
+    IA: {
+        MANDATORY_ENVIRONMENT_VARIABLE: (variable: string) => `Variável de ambiente obrigatória não definida: ${variable}.`
+    },
+
     NEWS: {
         NOT_FOUND: "Notícia não encontrada.", 
         FIELD_HAT_MIN_CARACTERES: (min = NEWS_RULES.HAT.MIN_LENGTH) => `O chapéu deve ter no mínimo ${min} caracteres.`,

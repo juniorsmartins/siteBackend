@@ -4,7 +4,7 @@ export class OpenRouterRespService {
 
     public async generate(task: string) {
 
-        const response = await openRouterConfigured.responses.send({
+        const response = await openRouterConfigured().responses.send({
             responsesRequest: {
                 model: 'nvidia/nemotron-3.5-super-vl:free',
                 input: task,

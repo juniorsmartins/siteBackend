@@ -91,7 +91,6 @@
 **tf.keras.preprocessing**: fornece ferramentas para lidar com imagens e texto.
 
 
-
 ## Criar Projeto
 
 ```bash

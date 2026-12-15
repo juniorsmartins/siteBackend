@@ -1,15 +1,21 @@
 import { OpenRouter } from "@openrouter/sdk/sdk/index.js";
 import { SITE_CONFIG } from '../../constants/general-constants.ts';
+import { AppError } from "../../errors/app-error.ts";
+import { MESSAGES_ERROR } from "../../errors/messages-error.ts";
 
-// Certifique-se de que a variável de ambiente OPENROUTER_API_KEY está definida
-// Este arquivo garante que a configuração da IA esteja correta, verificando se a chave da API está definida.
-console.assert(process.env.OPENROUTER_API_KEY, 'OPENROUTER_API_KEY não está definida.');
+export const openRouterConfigured = () => {
 
-export const openRouterConfigured = new OpenRouter({
-    apiKey: process.env.OPENROUTER_API_KEY,
-    appTitle: SITE_CONFIG.NAME,
-    httpReferer: SITE_CONFIG.URL
-});
+    const apiKey = process.env.OPENROUTER_API_KEY;
+    if (!apiKey) {
+        throw new AppError(MESSAGES_ERROR.IA.MANDATORY_ENVIRONMENT_VARIABLE('OPENROUTER_API_KEY'), 500);
+    }
+
+    return new OpenRouter({
+        apiKey: apiKey,
+        appTitle: SITE_CONFIG.NAME,
+        httpReferer: SITE_CONFIG.URL
+    });
+};
 
 
 
