@@ -10,16 +10,40 @@ const getOpenRouterApiKey: () => string = () => {
     return apiKey;
 };
 
-export type OpenRouterConfigModel = {
+export type OpenRouterClientConfig = {
     apiKey: string;
     httpReferer?: string;
     appTitle?: string;
 }
 
-export const openRouterConfigured: OpenRouterConfigModel = {
+export const openRouterConfigured: OpenRouterClientConfig = {
     apiKey: getOpenRouterApiKey(),
     appTitle: SITE_CONFIG.NAME,
     httpReferer: SITE_CONFIG.URL
+};
+
+export type ProviderSortBy = 'price' | 'throughput' | 'latency' | 'exacto';
+export type ProviderPartition = 'model' | 'none';
+
+export type OpenRouterRequestConfig = {
+  model?: string;
+  models?: string[];
+  input?: string | Array<{ role: 'user' | 'assistant' | 'system'; content: string }>;
+  instructions?: string;
+  temperature?: number;
+  stream?: boolean;
+  provider?: {
+    sort?: {
+      by?: ProviderSortBy;
+      partition?: ProviderPartition;
+    };
+    zdr?: boolean;
+  };
+};
+
+export type OpenRouterRespServiceConfig = {
+  client: OpenRouterClientConfig;
+  requestDefaults: OpenRouterRequestConfig;
 };
 
 // Lista de modelos de IA disponíveis para uso com o OpenRouter. Máximo recomendado: 3 modelos por solicitação.
@@ -68,6 +92,35 @@ export const buildDevSystemPrompt: string =
         - Evite ser prolixo e redundante.
     </response-format>
 `;
+
+export const openRouterConfigDefaults: OpenRouterRespServiceConfig = {
+  client: {
+    apiKey: getOpenRouterApiKey(),
+    appTitle: SITE_CONFIG.NAME,
+    httpReferer: SITE_CONFIG.URL
+  },
+  requestDefaults: {
+    model: 'nvidia/nemotron-3.5-super-vl:free',
+    models: AI_MODELS,
+    instructions: buildDevSystemPrompt,
+    temperature: 0.1,
+    stream: false,
+    provider: {
+        sort: {
+            // A estratégia de ordenação de provedores (preço, vazão, latência, exacto, null - price, throughput, latency, exacto, null)
+            // Latency: prioriza o provedor com o menor tempo de resposta inicial (TTFT — Time to First Token), ideal para chats e interfaces em tempo real.
+            // Price: prioriza o provedor mais barato por token, ideal para reduzir custos em tarefas em lote ou sem urgência.
+            // Throughput: prioriza o provedor que gera mais tokens por segundo, ideal para respostas longas e geração rápida de textos extensos.
+            // Exacto: prioriza provedores que rodam o modelo sem quantização degradante ou alterações de pesos (fidelidade exata ao modelo original, evitando versões comprimidas que perdem qualidade).
+            // Null: usa o balanceamento padrão da OpenRouter, que combina preço, estabilidade e disponibilidade sem forçar um critério único.
+            by: 'latency',
+            partition: 'none' // Estratégia de particionamento para ordenação: "model" (padrão) agrupa os endpoints por modelo antes da ordenação (modelos de fallback permanecem como fallback); "none" ordena todos os endpoints em conjunto, independentemente do modelo.
+        },
+        zdr: false // Define se o roteamento deve ser restrito apenas a endpoints ZDR (Zero Data Retention — Retenção Zero de Dados). Quando definido como verdadeiro, apenas endpoints que não retêm prompts serão utilizados.
+    }
+  }
+};
+
 
 export const buildJorSystemPrompt: string =  
     `

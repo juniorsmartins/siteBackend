@@ -4,7 +4,7 @@ import { contactRouter } from "./contact-route.ts";
 import { customerRouter } from "./customer-route.ts";
 import { loginRouter } from "./login-route.ts";
 import { fileRouter } from "./file-route.ts";
-import { iaRouter } from "../ia/routes/ia-route.ts";
+import { iaRouter } from "../ias/routes/ia-route.ts";
 
 const router = Router();
 

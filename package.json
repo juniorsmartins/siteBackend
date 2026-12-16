@@ -13,12 +13,14 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@openrouter/sdk": "^1.5.218",
+    "@langchain/core": "^1.5.5",
+    "@openrouter/sdk": "^1.5.237",
     "@tensorflow/tfjs-node": "4.22",
     "bcrypt": "^6.0.0",
     "cors": "^2.8.6",
     "express": "^5.3.0",
     "jsonwebtoken": "^9.0.3",
+    "langchain": "^1.6.12",
     "mongoose": "^9.12.2",
     "multer": "^2.5.0",
     "zod": "^4.6.7"
@@ -26,8 +28,9 @@
   "allowScripts": {
     "@tensorflow/tfjs-node@4.22.0": true,
     "core-js": false,
-    "mongodb-memory-server@11.3.0": true,
-    "bcrypt@6.0.0": true
+    "bcrypt@6.0.0": true,
+    "@openrouter/sdk@1.5.237": true,
+    "mongodb-memory-server@11.5.0": true
   },
   "devDependencies": {
     "@types/bcrypt": "^6.0.0",
@@ -37,7 +40,7 @@
     "@types/multer": "^2.3.0",
     "@types/node": "^22.20.8",
     "@types/supertest": "^7.2.1",
-    "mongodb-memory-server": "^11.3.0",
+    "mongodb-memory-server": "^11.5.0",
     "supertest": "^7.3.2",
     "typescript": "^6.0.3",
     "vitest": "^5.1.1"
