@@ -100,7 +100,7 @@ npm install @openrouter/sdk
 
 # instala LangChain.js
 npm install langchain @langchain/core
-npm install langchain @langchain/openrouter
+# npm install langchain @langchain/openrouter
 
 
 Obs¹: não esqueça de criar o .gitignore
@@ -196,17 +196,10 @@ npm audit fix --force
 ## Package.json
 
 ```bash
-"scripts": {
-    "start": "node --env-file=.env --watch src/server.ts",
-    "dev": "node --inspect --env-file=.env --watch src/server.ts",
-    "test": "node --env-file=.env ./node_modules/vitest/vitest.mjs run",
-    "test:watch": "vitest"
-  },
-
-# --inspect
+# Scripts com --inspect
 Serve para conectar automaticamente a IDE, via Javascript Debug Terminal, com a aplicação. 
 
-# --env-file=.env
+# Scripts com --env-file=.env
 Para rodar as variáveis do arquivo .env com a aplicação
 ```
 

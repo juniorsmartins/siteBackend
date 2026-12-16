@@ -8,12 +8,14 @@
   "type": "module",
   "scripts": {
     "start": "node --env-file=.env --watch src/server.ts",
-    "dev": "node --inspect --env-file=.env --watch src/server.ts",
+    "dev": "node --env-file=.env --inspect --watch src/server.ts",
+    "langgraph:serve": "npx @langchain/langgraph-cli@latest dev",
     "test": "node --env-file=.env ./node_modules/vitest/vitest.mjs run",
     "test:watch": "vitest"
   },
   "dependencies": {
     "@langchain/core": "^1.5.5",
+    "@langchain/openrouter": "^0.4.29",
     "@openrouter/sdk": "^1.5.237",
     "@tensorflow/tfjs-node": "4.22",
     "bcrypt": "^6.0.0",

@@ -120,7 +120,23 @@ npm install @tensorflow/tfjs-node@4.22
 
 # instala SDK do Cliente - encapsula a API OpenRouter com segurança de tipos e tipos gerados automaticamente. OpenRouter é serviço unificado que oferece acesso a centenas de LLMs por meio de uma única API.
 npm install @openrouter/sdk
-npm install @openrouter/sdk@1.5.218
+npm install @openrouter/sdk@1.5.237
+
+# Estrutura
+ia-config.ts
+ia-validation.ts
+ia-route.ts
+ia-controller.ts
+openrouter-resp-service.ts
+
+# instala LangChain.js
+npm install langchain @langchain/core
+# instala
+npm install @langchain/openrouter
+
+# Estrutura
+langchain/factory.ts
+langchain/graph.ts
 
 
 # Passo 1 (ter notícias no database) - captura esses dados
@@ -150,6 +166,9 @@ npm start
 
 # abra a busca e digite MCP. Aparecem as opções
 Crtl + Shift + p
+
+# Roda o arquivo agent.ts com agente LangChain
+node --env-file=.env src/ias/langchain/agent.ts
 ```
 
 
