@@ -98,6 +98,10 @@ npm install @tensorflow/tfjs-node@4.22
 # instala SDK do Cliente - encapsula a API OpenRouter com segurança de tipos e tipos gerados automaticamente
 npm install @openrouter/sdk
 
+# instala LangChain.js
+npm install langchain @langchain/core
+npm install langchain @langchain/openrouter
+
 
 Obs¹: não esqueça de criar o .gitignore
 Obs²: não esqueça de criar o .env e o .env.example

@@ -66,7 +66,9 @@
 
 + Transformers.js: versão em JavaScript/TypeScript equivalente à biblioteca Transformers da Hugging Face, permitindo executar modelos pré-treinados diretamente no ecossistema JS.
 
-+ LangChain.js: é um framework em JavaScript/TypeScript usado para construir aplicações com modelos de linguagem (LLMs), facilitando a integração com diferentes provedores de IA (como a própria OpenRouter), fontes de dados externas (bancos vetoriais, APIs, documentos) e o encadeamento de fluxos complexos em etapas (chains e agentes).
++ LangChain.js: O LangChain fornece ferramentas de código aberto e independentes de modelo para a criação de agentes. É um framework em JavaScript/TypeScript usado para construir aplicações com modelos de linguagem (LLMs), facilitando a integração com diferentes provedores de IA (como a própria OpenRouter), fontes de dados externas (bancos vetoriais, APIs, documentos) e o encadeamento de fluxos complexos em etapas (chains e agentes).
+
++ LangSmith: é a plataforma independente de framework para testar, implantar, monitorar e aprimorar seus agentes.
 
 
 ## TensorFlow.js
@@ -101,6 +103,8 @@ O treinamento de modelos, chamado de backpropagation, é um processo estruturado
 
 
 ## LangChain.js
+
+O LangChain fornece ferramentas de código aberto e independentes de modelo para a criação de agentes.
 
 
 
