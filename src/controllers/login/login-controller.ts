@@ -1,4 +1,4 @@
-import type { ILoginService } from "../../services/login/login-service";
+import type { ILoginService } from "../../services/login/login-service.ts";
 import type { Request, Response, NextFunction } from "express";
 
 export class LoginController {

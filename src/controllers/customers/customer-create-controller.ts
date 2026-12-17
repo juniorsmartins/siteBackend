@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from "express";
-import type { ICustomerCreateService } from "../../services/customers/customer-create-service";
+import type { ICustomerCreateService } from "../../services/customers/customer-create-service.ts";
 
 export class CustomerCreateController {
 

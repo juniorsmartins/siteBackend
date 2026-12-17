@@ -18,8 +18,19 @@ export class NewsCreateService implements INewsCreateService {
         const { chapeu, titulo, linhaFina, conteudo, autor, imagemUrl, imagemLegenda, 
             linkOriginal, destaquePrincipal, destaqueSecundario, editoria } = newsInput;
 
-        const newsCreated = await this.newsRepository.create({ chapeu, titulo, linhaFina, conteudo, autor, imagemUrl, imagemLegenda, 
-            linkOriginal, destaquePrincipal, destaqueSecundario, editoria });
+        const newsCreated = await this.newsRepository.create({ 
+            chapeu, 
+            titulo, 
+            linhaFina, 
+            conteudo, 
+            autor, 
+            imagemUrl, 
+            ...(imagemLegenda !== undefined && { imagemLegenda }),
+            ...(linkOriginal !== undefined && { linkOriginal }),
+            ...(destaquePrincipal !== undefined && { destaquePrincipal }),
+            ...(destaqueSecundario !== undefined && { destaqueSecundario }),
+            editoria 
+        });
 
         return newsCreated;
     }

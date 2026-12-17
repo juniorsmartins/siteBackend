@@ -18,9 +18,9 @@ export class NewsSearchController {
             const { section, title, subHeadLine, numPage, numLimitItemsPerPage } = searchQueryValidation.parse(request.query);
 
             const newsPaginated = await this.newsSearchService.searchOffsetBased({
-                section,
-                title,
-                subHeadLine,
+                ...(section !== undefined && { section }),
+                ...(title !== undefined && { title }),
+                ...(subHeadLine !== undefined && { subHeadLine }),
                 numPage,
                 numLimitItemsPerPage
             })
