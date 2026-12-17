@@ -27,7 +27,7 @@ export const agentChatGoogle = createDeepAgent({
 });
 
 export const agentGoogleGenAi = createAgent({
-    model: "google:gemini-3.5-flash-lite",
+    model: modelChatGoogleGenAi,
     tools: [toolFetchTextFromUrl],
     systemPrompt: SYSTEM_PROMPT,
     checkpointer,
