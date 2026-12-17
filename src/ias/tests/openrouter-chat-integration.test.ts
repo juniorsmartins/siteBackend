@@ -1,7 +1,7 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import request from 'supertest';
 import { app } from '../../server.ts';
-import { OpenRouterRespService } from '../services/openrouter-resp-service.ts';
+import { OpenRouterChatService } from '../services/openrouter-chat-service.ts';
 
 describe('IA Integration Tests', () => {
 
@@ -21,7 +21,7 @@ describe('IA Integration Tests', () => {
         }, 60000);
 
         it('Deve retornar uma resposta com configuração alternativa.', async () => {
-            const service = new OpenRouterRespService({
+            const service = new OpenRouterChatService({
                 client: {
                     apiKey: process.env.OPENROUTER_API_KEY!,
                     appTitle: 'IA Test',

@@ -1,15 +1,22 @@
 import { Router } from "express";
-import { IAController } from "../controllers/ia-controller.ts";
-import { OpenRouterRespService } from "../services/openrouter-resp-service.ts";
-import { openRouterConfigDefaults } from "../configs/ia-config.ts";
-import { iaSchemaValidation } from "../validations/ia-validation.ts";
+import { OpenRouterChatController } from "../controllers/openrouter-chat-controller.ts";
+import { OpenRouterChatService } from "../services/openrouter-chat-service.ts";
+import { openRouterConfigDefaults } from "../configs/openrouter-config.ts";
+import { openrouterChatSchemaValidation } from "../validations/ia-validation.ts";
 import { validateSchemaMiddleware } from "../../middlewares/validate-schema-middleware.ts";
+import { LangchainDeepAgentController } from "../controllers/langchain-agent-controller.ts";
+import { LangchainDeepAgentService } from "../services/langchain-agent-service.ts";
+import { langchainAgentSchemaValidation } from "../validations/ia-validation.ts";
 
 const iaRouter = Router();
 
-const openRouterRespService = new OpenRouterRespService(openRouterConfigDefaults);
-const iaController = new IAController(openRouterRespService);
+const openRouterRespService = new OpenRouterChatService(openRouterConfigDefaults);
+const iaController = new OpenRouterChatController(openRouterRespService);
 
-iaRouter.post("/", validateSchemaMiddleware(iaSchemaValidation), iaController.process.bind(iaController));
+const langchainDeepAgentService = new LangchainDeepAgentService();
+const langchainDeepAgentController = new LangchainDeepAgentController(langchainDeepAgentService);
+
+iaRouter.post("/", validateSchemaMiddleware(openrouterChatSchemaValidation), iaController.process.bind(iaController));
+iaRouter.post("/agent", validateSchemaMiddleware(langchainAgentSchemaValidation), langchainDeepAgentController.agentAction.bind(langchainDeepAgentController));
 
 export { iaRouter };

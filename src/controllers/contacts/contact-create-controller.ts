@@ -20,7 +20,7 @@ export class ContactCreateController {
                 email,
                 reason,
                 message,
-                senderIpAddress: senderIpAddress ? String(senderIpAddress) : undefined
+                senderIpAddress: String(senderIpAddress)
             });
 
             response.status(201).json(contactCreated);
