@@ -1,11 +1,11 @@
 import type { Request, Response, NextFunction } from 'express';
-import { OpenRouterRespService } from '../services/openrouter-resp-service.ts';
+import { OpenRouterChatService } from '../services/openrouter-chat-service.ts';
 
-export class IAController {
+export class OpenRouterChatController {
 
-    private openRouterRespService: OpenRouterRespService;
+    private openRouterRespService: OpenRouterChatService;
 
-    constructor(openRouterRespService: OpenRouterRespService) {
+    constructor(openRouterRespService: OpenRouterChatService) {
         this.openRouterRespService = openRouterRespService;
     }
 

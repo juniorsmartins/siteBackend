@@ -292,6 +292,6 @@ webServer: {
 12. [Tensorflow.js](https://www.tensorflow.org/js?hl=pt-br);
 13. [Transformers.js](https://huggingface.co/docs/transformers.js/index);
 14. [LangChain.js](https://docs.langchain.com/oss/javascript/langchain/overview);
-15. []();
-16. []();
+15. [DeepAgents LangChain.js](https://docs.langchain.com/oss/javascript/langchain/quickstart#deep-agents);
+16. [Memória persistente para DeepAgents](https://docs.langchain.com/oss/javascript/deepagents/memory);
 17. []();
