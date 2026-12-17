@@ -137,6 +137,8 @@ npm install @langchain/core
 npm install @langchain/openrouter
 # instala o pacote deepagents do ecossistema LangChain (em JavaScript/TypeScript), que fornece um harness pronto para criar agentes mais complexos e autônomos (como createDeepAgent), construídos sobre o LangGraph.
 npm install deepagents
+# 
+npm install @langchain/google
 
 
 # Estrutura
@@ -174,6 +176,9 @@ Crtl + Shift + p
 
 # Roda o arquivo agents.ts com agente LangChain
 node --env-file=.env src/ias/langchain/agents.ts
+
+# para ver o link do site oficial ou repositório da biblioteca instalada no package.json (ex: deepagents)
+npm view deepagents homepage repository
 ```
 
 
@@ -289,9 +294,12 @@ webServer: {
 9. [Open Router](https://openrouter.ai/);
 10. [Configuração de OpenRouter](https://openrouter.ai/docs/quickstart#using-the-client-sdks);
 11. [Configuração de OpenRouter](https://openrouter.ai/docs/api/api-reference/responses/create-a-response);
-12. [Tensorflow.js](https://www.tensorflow.org/js?hl=pt-br);
-13. [Transformers.js](https://huggingface.co/docs/transformers.js/index);
-14. [LangChain.js](https://docs.langchain.com/oss/javascript/langchain/overview);
-15. [DeepAgents LangChain.js](https://docs.langchain.com/oss/javascript/langchain/quickstart#deep-agents);
-16. [Memória persistente para DeepAgents](https://docs.langchain.com/oss/javascript/deepagents/memory);
-17. []();
+12. [Ranking de modelos](https://openrouter.ai/models);
+13. [Tensorflow.js](https://www.tensorflow.org/js?hl=pt-br);
+14. [Transformers.js](https://huggingface.co/docs/transformers.js/index);
+15. [LangChain.js](https://docs.langchain.com/oss/javascript/langchain/overview);
+16. [DeepAgents LangChain.js](https://docs.langchain.com/oss/javascript/langchain/quickstart#deep-agents);
+17. [Memória persistente para DeepAgents](https://docs.langchain.com/oss/javascript/deepagents/memory);
+18. [Visão geral de DeepAgents](https://docs.langchain.com/oss/python/deepagents/overview);
+19. [Repositório DeepAgents Langchain.js - v1.17.3](https://github.com/langchain-ai/deepagentsjs);
+20. [Integrações do Google com Langchain](https://docs.langchain.com/oss/javascript/integrations/providers/google);

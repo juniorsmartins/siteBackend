@@ -195,6 +195,9 @@ npm audit fix
 
 # Força atualizações maiores que podem exigir alterações no seu código. Use com cuidado e teste o projeto depois.
 npm audit fix --force 
+
+# para ver o link do site oficial ou repositório da biblioteca instalada no package.json (ex: deepagents)
+npm view deepagents homepage repository
 ```
 
 

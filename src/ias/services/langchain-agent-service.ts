@@ -1,4 +1,4 @@
-import { deepAgent } from "../langchain/agents.ts";
+import { deepAgentGoogleGenAi, agentGoogleGenAi, agentChatGoogle } from "../langchain/agents.ts";
 import { AppError } from "../../errors/app-error.ts";
 
 export interface ILangchainDeepAgentService {
@@ -10,9 +10,12 @@ export class LangchainDeepAgentService implements ILangchainDeepAgentService {
     public async agentAction(task: string, threadId?: string): Promise<string> {
 
         try {
-            const deepAgentResult = await deepAgent.invoke(
+            const deepAgentResult = await agentGoogleGenAi.invoke(
                 { messages: [{ role: "user", content: task }] },
-                { configurable: { thread_id: threadId ?? crypto.randomUUID() } },
+                { 
+                    configurable: { thread_id: threadId ?? crypto.randomUUID() },
+                    signal: AbortSignal.timeout(120_000) 
+                },
             );
 
             const lastMessage = deepAgentResult.messages.at(-1);
