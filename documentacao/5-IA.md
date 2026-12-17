@@ -172,7 +172,7 @@ npm start
 # abra a busca e digite MCP. Aparecem as opções
 Crtl + Shift + p
 
-# Roda o arquivo agent.ts com agente LangChain
+# Roda o arquivo agents.ts com agente LangChain
 node --env-file=.env src/ias/langchain/agents.ts
 ```
 

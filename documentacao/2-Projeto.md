@@ -98,9 +98,14 @@ npm install @tensorflow/tfjs-node@4.22
 # instala SDK do Cliente - encapsula a API OpenRouter com segurança de tipos e tipos gerados automaticamente
 npm install @openrouter/sdk
 
-# instala LangChain.js
-npm install langchain @langchain/core
-# npm install langchain @langchain/openrouter
+# Instala o pacote principal de alto nível do LangChain.js (agentes, cadeias, utilitários e inicializadores como createAgent e initChatModel).
+npm install langchain 
+# Instala as abstrações base e interfaces fundamentais do ecossistema (mensagens, runnables, tools, esquemas e tipos compartilhados entre pacotes).
+npm install @langchain/core
+# Instala a integração oficial com a OpenRouter (como ChatOpenRouter), permitindo conectar modelos da OpenRouter ao LangChain.js.
+npm install @langchain/openrouter
+# instala o pacote deepagents do ecossistema LangChain (em JavaScript/TypeScript), que fornece um harness pronto para criar agentes mais complexos e autônomos (como createDeepAgent), construídos sobre o LangGraph.
+npm install deepagents
 
 
 Obs¹: não esqueça de criar o .gitignore
