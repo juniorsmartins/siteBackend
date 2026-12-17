@@ -129,10 +129,15 @@ ia-route.ts
 ia-controller.ts
 openrouter-resp-service.ts
 
-# instala LangChain.js
-npm install langchain @langchain/core
-# instala
+# Instala o pacote principal de alto nível do LangChain.js (agentes, cadeias, utilitários e inicializadores como createAgent e initChatModel).
+npm install langchain 
+# Instala as abstrações base e interfaces fundamentais do ecossistema (mensagens, runnables, tools, esquemas e tipos compartilhados entre pacotes).
+npm install @langchain/core
+# Instala a integração oficial com a OpenRouter (como ChatOpenRouter), permitindo conectar modelos da OpenRouter ao LangChain.js.
 npm install @langchain/openrouter
+# instala o pacote deepagents do ecossistema LangChain (em JavaScript/TypeScript), que fornece um harness pronto para criar agentes mais complexos e autônomos (como createDeepAgent), construídos sobre o LangGraph.
+npm install deepagents
+
 
 # Estrutura
 langchain/factory.ts
@@ -168,7 +173,7 @@ npm start
 Crtl + Shift + p
 
 # Roda o arquivo agent.ts com agente LangChain
-node --env-file=.env src/ias/langchain/agent.ts
+node --env-file=.env src/ias/langchain/agents.ts
 ```
 
 
