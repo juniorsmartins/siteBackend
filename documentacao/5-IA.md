@@ -137,7 +137,7 @@ npm install @langchain/core
 npm install @langchain/openrouter
 # instala o pacote deepagents do ecossistema LangChain (em JavaScript/TypeScript), que fornece um harness pronto para criar agentes mais complexos e autônomos (como createDeepAgent), construídos sobre o LangGraph.
 npm install deepagents
-# 
+# instala o pacote oficial unificado de integração do LangChain.js com modelos e serviços do Google (como Google AI Studio e Gemini Enterprise Agent Platform), substituindo os pacotes legados @langchain/google-genai e @langchain/google-vertexai para novos projetos.
 npm install @langchain/google
 
 
