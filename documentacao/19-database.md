@@ -62,7 +62,7 @@
 
     + Propriedades ACID: Atomicidade (tudo ou nada), Consistência (de um estado válido para outro, respeitando restrições), Isolamento (transações concorrentes não interferem indevidamente) e Durabilidade (efeitos confirmados persistem, mesmo com falhas - log/wal).
 
-    + ![Níveis de Isolamento](./imgs/database-acid-nivel-isolamento.png);
+![Níveis de Isolamento](./imgs/database-acid-nivel-isolamento.png);
 
 
 **PL/SQL**: 
