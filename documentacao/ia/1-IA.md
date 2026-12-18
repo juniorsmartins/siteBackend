@@ -66,10 +66,6 @@
 
 + Transformers.js: versão em JavaScript/TypeScript equivalente à biblioteca Transformers da Hugging Face, permitindo executar modelos pré-treinados diretamente no ecossistema JS.
 
-+ LangChain.js: O LangChain fornece ferramentas de código aberto e independentes de modelo para a criação de agentes. É um framework em JavaScript/TypeScript usado para construir aplicações com modelos de linguagem (LLMs), facilitando a integração com diferentes provedores de IA (como a própria OpenRouter), fontes de dados externas (bancos vetoriais, APIs, documentos) e o encadeamento de fluxos complexos em etapas (chains e agentes).
-
-+ LangSmith: é a plataforma independente de framework para testar, implantar, monitorar e aprimorar seus agentes.
-
 
 ## TensorFlow.js
 
@@ -101,16 +97,6 @@ O treinamento de modelos, chamado de backpropagation, é um processo estruturado
 3. Atualização dos pesos: o backpropagation utiliza o erro calculado para ajustar os pesos da rede neural. Essa etapa é baseada na regra da cadeia da derivada, permitindo que o erro se propague do final da rede para as camadas anteriores. Durante o backpropagation, o TensorFlow calcula automaticamente os gradientes dos pesos em relação à função de perda. 
 
 
-
-## LangChain.js
-
-O LangChain fornece ferramentas de código aberto e independentes de modelo para a criação de agentes.
-
-
-
-
-
-
 ## Criar Projeto
 
 ```bash
@@ -139,6 +125,8 @@ npm install @langchain/openrouter
 npm install deepagents
 # instala o pacote oficial unificado de integração do LangChain.js com modelos e serviços do Google (como Google AI Studio e Gemini Enterprise Agent Platform), substituindo os pacotes legados @langchain/google-genai e @langchain/google-vertexai para novos projetos.
 npm install @langchain/google
+# instalar o ambiente de execução de orquestração: execução durável, streaming, interação humana e persistência.
+npm install @langchain/langgraph
 
 
 # Estrutura
