@@ -21,7 +21,15 @@ npm install @langchain/langgraph
 npm install @langchain/google
 ```
 
+## Fluxo do Agente
 
+START 
+-> Nó 1 - Roteador de Intenção: Entender a pergunta e direcionar para pesquisa na Web ou no Banco de Dados
+-> DBSearch (consultar no banco de dados) ou -> WebSearch (consultar na internet)
+-> Gerar resposta 
+-> Persistir resposta no banco de dados do Mongo
+-> Responder o usuário
+-> END
 
 
 ## Referências
