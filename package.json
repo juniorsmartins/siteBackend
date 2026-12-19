@@ -16,6 +16,7 @@
   "dependencies": {
     "@langchain/core": "^1.5.5",
     "@langchain/google": "^0.2.22",
+    "@langchain/langgraph": "^1.8.1",
     "@langchain/openrouter": "^0.4.29",
     "@openrouter/sdk": "^1.5.237",
     "@tensorflow/tfjs-node": "4.22",

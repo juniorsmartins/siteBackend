@@ -66,10 +66,6 @@
 
 + Transformers.js: versão em JavaScript/TypeScript equivalente à biblioteca Transformers da Hugging Face, permitindo executar modelos pré-treinados diretamente no ecossistema JS.
 
-+ LangChain.js: O LangChain fornece ferramentas de código aberto e independentes de modelo para a criação de agentes. É um framework em JavaScript/TypeScript usado para construir aplicações com modelos de linguagem (LLMs), facilitando a integração com diferentes provedores de IA (como a própria OpenRouter), fontes de dados externas (bancos vetoriais, APIs, documentos) e o encadeamento de fluxos complexos em etapas (chains e agentes).
-
-+ LangSmith: é a plataforma independente de framework para testar, implantar, monitorar e aprimorar seus agentes.
-
 
 ## TensorFlow.js
 
@@ -101,16 +97,6 @@ O treinamento de modelos, chamado de backpropagation, é um processo estruturado
 3. Atualização dos pesos: o backpropagation utiliza o erro calculado para ajustar os pesos da rede neural. Essa etapa é baseada na regra da cadeia da derivada, permitindo que o erro se propague do final da rede para as camadas anteriores. Durante o backpropagation, o TensorFlow calcula automaticamente os gradientes dos pesos em relação à função de perda. 
 
 
-
-## LangChain.js
-
-O LangChain fornece ferramentas de código aberto e independentes de modelo para a criação de agentes.
-
-
-
-
-
-
 ## Criar Projeto
 
 ```bash
@@ -139,6 +125,8 @@ npm install @langchain/openrouter
 npm install deepagents
 # instala o pacote oficial unificado de integração do LangChain.js com modelos e serviços do Google (como Google AI Studio e Gemini Enterprise Agent Platform), substituindo os pacotes legados @langchain/google-genai e @langchain/google-vertexai para novos projetos.
 npm install @langchain/google
+# instalar o ambiente de execução de orquestração: execução durável, streaming, interação humana e persistência.
+npm install @langchain/langgraph
 
 
 # Estrutura
@@ -286,20 +274,21 @@ webServer: {
 1. [Livro1: Aprenda Tensorflow](https://images-na.ssl-images-amazon.com/images/I/61zJPZMV1yL._AC_UL600_SR600,600_.jpg);
 2. [Introdução ao Protocolo de Contexto do Modelo - MCP](https://www.anthropic.com/news/model-context-protocol);
 3. [Construa um servidor MCP](https://modelcontextprotocol.io/docs/2026-07-28/develop/build-server);
-4. [Playwright](https://playwright.dev/docs/intro);
-5. [Context7](https://context7.com/);
-6. [Hugging Face](https://huggingface.co/);
-7. [Ollama](https://ollama.com/);
-8. [Machine Learning Compilation](https://mlc.ai/);
-9. [Open Router](https://openrouter.ai/);
-10. [Configuração de OpenRouter](https://openrouter.ai/docs/quickstart#using-the-client-sdks);
-11. [Configuração de OpenRouter](https://openrouter.ai/docs/api/api-reference/responses/create-a-response);
-12. [Ranking de modelos](https://openrouter.ai/models);
-13. [Tensorflow.js](https://www.tensorflow.org/js?hl=pt-br);
-14. [Transformers.js](https://huggingface.co/docs/transformers.js/index);
-15. [LangChain.js](https://docs.langchain.com/oss/javascript/langchain/overview);
-16. [DeepAgents LangChain.js](https://docs.langchain.com/oss/javascript/langchain/quickstart#deep-agents);
-17. [Memória persistente para DeepAgents](https://docs.langchain.com/oss/javascript/deepagents/memory);
-18. [Visão geral de DeepAgents](https://docs.langchain.com/oss/python/deepagents/overview);
-19. [Repositório DeepAgents Langchain.js - v1.17.3](https://github.com/langchain-ai/deepagentsjs);
-20. [Integrações do Google com Langchain](https://docs.langchain.com/oss/javascript/integrations/providers/google);
+4. [MCP Playwright](https://playwright.dev/docs/intro);
+5. [MCP Context7](https://context7.com/);
+6. [MCP Langchain](https://docs.langchain.com/use-these-docs);
+7. [Hugging Face](https://huggingface.co/);
+8. [Ollama](https://ollama.com/);
+9. [Machine Learning Compilation](https://mlc.ai/);
+10. [Open Router](https://openrouter.ai/);
+11. [Configuração de OpenRouter](https://openrouter.ai/docs/quickstart#using-the-client-sdks);
+12. [Configuração de OpenRouter](https://openrouter.ai/docs/api/api-reference/responses/create-a-response);
+13. [Ranking de modelos](https://openrouter.ai/models);
+14. [Tensorflow.js](https://www.tensorflow.org/js?hl=pt-br);
+15. [Transformers.js](https://huggingface.co/docs/transformers.js/index);
+16. [LangChain.js](https://docs.langchain.com/oss/javascript/langchain/overview);
+17. [DeepAgents LangChain.js](https://docs.langchain.com/oss/javascript/langchain/quickstart#deep-agents);
+18. [Memória persistente para DeepAgents](https://docs.langchain.com/oss/javascript/deepagents/memory);
+19. [Visão geral de DeepAgents](https://docs.langchain.com/oss/python/deepagents/overview);
+20. [Repositório DeepAgents Langchain.js - v1.17.3](https://github.com/langchain-ai/deepagentsjs);
+21. [Integrações do Google com Langchain](https://docs.langchain.com/oss/javascript/integrations/providers/google);

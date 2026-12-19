@@ -108,6 +108,8 @@ npm install @langchain/openrouter
 npm install deepagents
 # instala o pacote oficial unificado de integração do LangChain.js com modelos e serviços do Google (como Google AI Studio e Gemini Enterprise Agent Platform), substituindo os pacotes legados @langchain/google-genai e @langchain/google-vertexai para novos projetos.
 npm install @langchain/google
+# instalar o ambiente de execução de orquestração: execução durável, streaming, interação humana e persistência.
+npm install @langchain/langgraph
 
 
 Obs¹: não esqueça de criar o .gitignore
