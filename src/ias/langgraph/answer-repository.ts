@@ -1,8 +1,8 @@
-import { AnswerModel, type AnswerSchemaType } from "./answer-schema.ts";
+import { AnswerModel, type AnswerSchemaType, type AnswerInputData } from "./answer-schema.ts";
 
 export interface IAnswerRepository {
 
-    create(answer: AnswerSchemaType): Promise<AnswerSchemaType>;
+    create(answer: AnswerInputData): Promise<AnswerSchemaType>;
     findByThreadId(threadId: string): Promise<AnswerSchemaType[]>;
 }
 
@@ -12,7 +12,7 @@ export const AnswerRepository = {
     // CRUD
     // ---------------------------------------------------------------------
 
-    async create(answer: AnswerSchemaType): Promise<AnswerSchemaType> {
+    async create(answer: AnswerInputData): Promise<AnswerSchemaType> {
         const createdAnswer = await AnswerModel.create(answer);
         return createdAnswer.toObject() as AnswerSchemaType;
     },

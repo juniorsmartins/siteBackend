@@ -1,9 +1,10 @@
-import { llmRouterDecisionModel, llmModelChatGoogle } from "./models.ts";
-import { SystemMessage, HumanMessage, AIMessage } from "langchain";
+import { llmRouterDecisionModel, llmGeneralModel } from "./models.ts";
+import { SystemMessage, HumanMessage, AIMessage } from "@langchain/core/messages";
 import { kortexStateSchema } from "./kortex-graph.ts";
 import { escapeRegex } from "../../utils/general-utils.ts";
 import { newsRepository } from "../../repositories/news-repository.ts";
 import { searchWebWithGoogle } from "./tools.ts";
+import { type AnswerInputData } from "./answer-schema.ts";
 import { AnswerRepository } from "./answer-repository.ts";
 import { routerDecisionPrompt, searchKeywordPrompt, editorialAssistantPrompt } from "./prompts.ts";
 import { z } from "zod";
@@ -43,15 +44,15 @@ export async function routerDecisionNode(state: typeof kortexStateSchema.State) 
 const searchKeywordSchema = z.object({
   keyword: z.string()
     .trim()
-    .min(3)
-    .max(20)
+    .min(2)
+    .max(50)
     .describe("Apenas 1 a 3 palavras-chave canônicas (nome próprio, entidade ou tema central) para $regex em 'conteudo'. Sem verbos, artigos, pontuação ou frases.")
 });
 
 export async function dbSearchNode(state: typeof kortexStateSchema.State) {
 
   // 1. Refina a pergunta do usuário em um termo de busca curto
-  const keywordExtractor = llmModelChatGoogle.withStructuredOutput(searchKeywordSchema);
+  const keywordExtractor = llmGeneralModel.withStructuredOutput(searchKeywordSchema);
   const { keyword } = await keywordExtractor.invoke([
     new SystemMessage(searchKeywordPrompt),
     new HumanMessage(state.question),
@@ -166,7 +167,7 @@ export async function generateNode(state: typeof kortexStateSchema.State) {
   );
 
   // 3. Invoca o modelo passando histórico + contexto
-  const response = await llmModelChatGoogle.invoke([
+  const response = await llmGeneralModel.invoke([
     systemPrompt,
     ...state.messages,
     contextMessage,
@@ -187,17 +188,18 @@ export async function generateNode(state: typeof kortexStateSchema.State) {
 
 export async function persistMongoNode(state: typeof kortexStateSchema.State) {
 
-  // Garante que o `model` seja sempre uma string não vazia (exigido pelo schema)
-  const modelName = state.route === "db" ? "google-db" : "google-search-grounding";
+    // 1. Garante um valor concreto ("db" | "web"), eliminando o `undefined` para o TypeScript
+    const route: "db" | "web" = state.route ?? "web";
 
-  await AnswerRepository.create({
-    thread_id: state.threadId,
-    question: state.question,
-    route: state.route ?? "web",
-    context: state.context,
-    answer: state.answer,
-    model: modelName,
-  } as any);
+    const payload: AnswerInputData = {
+        thread_id: state.threadId,
+        question: state.question,
+        route,
+        context: state.context,
+        answer: state.answer
+    };
 
-  return {};
+    await AnswerRepository.create(payload);
+
+    return {};
 }

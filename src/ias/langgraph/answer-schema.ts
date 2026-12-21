@@ -10,9 +10,6 @@ const answerSchema = new mongoose.Schema(
     route: { type: String, enum: ["db", "web"], required: true },
     context: { type: String, default: "" },
     answer: { type: String, required: true },
-
-    // Metadados opcionais para auditoria/observabilidade
-    model: { type: String, required: true },
   },
   { timestamps: true }
 );
@@ -21,6 +18,7 @@ const answerSchema = new mongoose.Schema(
 answerSchema.index({ thread_id: 1, createdAt: 1 });
 
 export type AnswerSchemaType = mongoose.InferSchemaType<typeof answerSchema>;
+export type AnswerInputData = Omit<AnswerSchemaType, "createdAt" | "updatedAt">;
 
 const AnswerModel = mongoose.model('Answers', answerSchema);
 export { AnswerModel };

@@ -12,7 +12,7 @@ const checkpointer = new MemorySaver();
 export const kortexStateSchema = new StateSchema({
   messages: MessagesValue, 
   question: z.string().default(""),
-  threadId: z.string(), // Guarda o UUID da conversa dentro da prancheta para que o último nó (persistMongoNode) saiba em qual threadId salvar o documento no AnswerModel do MongoDB.
+  threadId: z.string().default(""), // Guarda o UUID da conversa dentro da prancheta para que o último nó (persistMongoNode) saiba em qual threadId salvar o documento no AnswerModel do MongoDB.
   route: z.enum(["db", "web"]).optional(),
   context: z.string().default(""), // É a "bandeja de rascunho" onde o nó de busca (dbSearch ou webSearch) deposita as notícias ou resultados encontrados.
   answer: z.string().default("")
