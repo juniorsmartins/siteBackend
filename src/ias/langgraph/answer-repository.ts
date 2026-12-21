@@ -3,7 +3,7 @@ import { AnswerModel, type AnswerSchemaType } from "./answer-schema.ts";
 export interface IAnswerRepository {
 
     create(answer: AnswerSchemaType): Promise<AnswerSchemaType>;
-    findByConversationId(conversationId: string): Promise<AnswerSchemaType[]>;
+    findByThreadId(threadId: string): Promise<AnswerSchemaType[]>;
 }
 
 export const AnswerRepository = {
@@ -17,8 +17,8 @@ export const AnswerRepository = {
         return createdAnswer.toObject() as AnswerSchemaType;
     },
 
-    async findByConversationId(conversationId: string): Promise<AnswerSchemaType[]> {
-        const answers = await AnswerModel.find({ conversationId }).sort({ createdAt: 1 });
+    async findByThreadId(threadId: string): Promise<AnswerSchemaType[]> {
+        const answers = await AnswerModel.find({ thread_id: threadId }).sort({ createdAt: 1 });
         return answers.map(answer => answer.toObject() as AnswerSchemaType);
     }
 }

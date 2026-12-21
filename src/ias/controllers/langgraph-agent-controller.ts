@@ -12,13 +12,13 @@ export class LangGraphAgentController {
     public async agentAction(request: Request, response: Response, next: Function): Promise<void> {
         try {
 
-            const { question, conversation_id } = request.body;
-            const { conversationId, graphResult } = await this.langGraphAgentService.answerQuestion(question, conversation_id);
+            const { question, thread_id } = request.body;
+            const { threadId, result } = await this.langGraphAgentService.answerQuestion(question, thread_id);
 
             response.status(200).json({ 
                 question, 
-                conversation_id: conversationId, 
-                result: graphResult 
+                thread_id: threadId, 
+                result: result 
             });
 
         } catch (error) {

@@ -2,32 +2,32 @@ import { kortexGraph } from "../langgraph/kortex-graph.ts";
 import { HumanMessage } from "@langchain/core/messages";
 
 export interface ITaskResult {
-    conversationId: string;
-    graphResult: unknown;
+    threadId: string;
+    result: unknown;
 }
 
 export interface ILangGraphAgentService {
-    answerQuestion(question: string, conversation_id?: string): Promise<ITaskResult>;
+    answerQuestion(question: string, thread_id?: string): Promise<ITaskResult>;
 }
 
 export class LangGraphAgentService implements ILangGraphAgentService {
 
-    public async answerQuestion(question: string, conversation_id?: string): Promise<ITaskResult> {
+    public async answerQuestion(question: string, thread_id?: string): Promise<ITaskResult> {
 
-        const conversationId = conversation_id ?? crypto.randomUUID();
+        const threadId = thread_id ?? crypto.randomUUID();
         
         const result = await kortexGraph.invoke(
             {
                 messages: [new HumanMessage(question)],
                 question,
-                conversationId
+                threadId
             },
-            { configurable: { thread_id: conversationId }} // thread_id é a chave esperada pelo checkpointer
+            { configurable: { thread_id: threadId }} // thread_id é a chave esperada pelo checkpointer
         );
 
         return {
-            conversationId: conversationId,
-            graphResult: result
+            threadId: result.threadId,
+            result: result
         };
     }
 }

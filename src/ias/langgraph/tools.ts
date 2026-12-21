@@ -1,5 +1,6 @@
 import { llmSearchModel } from './models.ts';
 import { SystemMessage, HumanMessage } from 'langchain';
+import { searchWebPrompt } from './prompts.ts';
 
 export interface GoogleWebSearchResult {
     summary: string;
@@ -8,14 +9,11 @@ export interface GoogleWebSearchResult {
 
 /**
  * Executa uma pesquisa na web usando o recurso nativo de Grounding do Google Search
- * via @langchain/google.
  */
 export async function searchWebWithGoogle(question: string): Promise<GoogleWebSearchResult> {
 
     const response = await llmSearchModel.invoke([
-        new SystemMessage(
-           "Você é um assistente de apuração do Kortex News. Pesquise fatos atuais na web e devolva um resumo objetivo em pt-BR com os pontos principais."
-        ),
+        new SystemMessage(searchWebPrompt),
         new HumanMessage(question),
     ]);
 
