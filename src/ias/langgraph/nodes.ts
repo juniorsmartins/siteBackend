@@ -7,34 +7,41 @@ import { searchWebWithGoogle } from "./tools.ts";
 import { type AnswerInputData } from "./answer-schema.ts";
 import { AnswerRepository } from "./answer-repository.ts";
 import { routerDecisionPrompt, searchKeywordPrompt, editorialAssistantPrompt } from "./prompts.ts";
+import { withTimeout } from "../../utils/general-utils.ts";
 import { z } from "zod";
 
 // -------------------------------------------------------------------------------
 // NÓ 1: roteador de intenção
 // -------------------------------------------------------------------------------
 
-// Schema estruturado para forçar o roteador a escolher apenas "db" ou "web"
+// Schema do roteador com as 3 rotas
 const routerDecisionSchema = z.object({
-  route: z.enum(["db", "web"])
-    .describe("Rota 'db' para acervo interno do Kortex News; 'web' para fatos externos ou recentes.")
+  route: z
+    .enum(["db", "web", "direct"])
+    .describe(
+      "Rota 'direct' para conceitos gerais e definições; 'db' para acervo do Kortex News; 'web' para fatos atuais."
+    ),
 });
 
 // NÓ 1: Roteador de intenção
 export async function routerDecisionNode(state: typeof kortexStateSchema.State) {
 
-  // 3. Acopla o schema ao modelo 
-  const structuredRouter = llmRouterDecisionModel.withStructuredOutput(routerDecisionSchema);
+    // 3. Acopla o schema ao modelo 
+    const structuredRouter = llmRouterDecisionModel.withStructuredOutput(routerDecisionSchema);
 
-  // Enviamos a instrução de sistema + o histórico de mensagens da conversa
-  const decision = await structuredRouter.invoke([
-    new SystemMessage(routerDecisionPrompt),
-    ...state.messages, 
-  ]);
+    try {
+    // Enviamos a instrução de sistema + o histórico de mensagens da conversa
+        const decision = await withTimeout(structuredRouter.invoke([
+            new SystemMessage(routerDecisionPrompt),
+            ...state.messages, 
+        ]), 6_000, "routerDecisionNode");
 
-  // Retorna APENAS os campos da prancheta que este nó altera
-  return {
-    route: decision.route,
-  };
+        // Retorna APENAS os campos da prancheta que este nó altera
+        return { route: decision.route };
+
+    } catch (error) {
+        return { route: "web" as const };
+    }
 }
 
 // -------------------------------------------------------------------------------
@@ -154,32 +161,39 @@ export function extractTextContent(content: unknown): string {
 
 export async function generateNode(state: typeof kortexStateSchema.State) {
 
-  const sourceLabel = state.route === "db"
-      ? "Acervo interno do Kortex News (MongoDB)"
-      : "Pesquisa externa na Web (Google Search)";
+    const sourceLabels: Record<"db" | "web" | "direct", string> = {
+        db: "Acervo interno do Kortex News (MongoDB)",
+        web: "Pesquisa externa na Web (Google Search)",
+        direct: "Conhecimento conceitual direto (sem busca externa)",
+    };
 
-  // 1. Instrução editorial clara para manter o tom jornalístico e evitar invenções
-  const systemPrompt = new SystemMessage(editorialAssistantPrompt);
+    const route = state.route ?? "direct";
+    const sourceLabel = sourceLabels[route];
 
-  // 2. Mensagem de apoio com o contexto apurado pelo Nó 2A (db) ou Nó 2B (web)
-  const contextMessage = new HumanMessage(
-    `Fonte utilizada: ${sourceLabel}\nPergunta atual: ${state.question}\n\nContexto:\n${state.context || "Sem contexto adicional."}`
-  );
+    // 1. Instrução editorial clara para manter o tom jornalístico e evitar invenções
+    const systemPrompt = new SystemMessage(editorialAssistantPrompt);
 
-  // 3. Invoca o modelo passando histórico + contexto
-  const response = await llmGeneralModel.invoke([
-    systemPrompt,
-    ...state.messages,
-    contextMessage,
-  ]);
+    // 2. Mensagem de apoio com o contexto apurado pelo Nó 2A (db) ou Nó 2B (web)
+    const contextMessage = new HumanMessage(
+        `Fonte utilizada: ${sourceLabel}\nRota: ${route}\nPergunta atual: ${state.question}\n\nContexto:\n${
+            state.context || "Consulta não necessária para pergunta conceitual."
+        }`
+    );
 
-  const answerText = extractTextContent(response.content);
+    // 3. Invoca o modelo passando histórico + contexto
+    const response = await llmGeneralModel.invoke([
+        systemPrompt,
+        ...state.messages,
+        contextMessage,
+    ]);
 
-  // 4. Atualiza `answer` (para persistência/API) e anexa `AIMessage` (para o checkpointer)
-  return {
-    answer: answerText,
-    messages: [new AIMessage(answerText)], // garante que o próximo turno da conversa tenha a resposta do assistente no histórico.
-  };
+    const answerText = extractTextContent(response.content);
+
+    // 4. Atualiza `answer` (para persistência/API) e anexa `AIMessage` (para o checkpointer)
+    return {
+        answer: answerText,
+        messages: [new AIMessage(answerText)], // garante que o próximo turno da conversa tenha a resposta do assistente no histórico.
+    };
 }
 
 // -------------------------------------------------------------------------------
@@ -189,7 +203,7 @@ export async function generateNode(state: typeof kortexStateSchema.State) {
 export async function persistMongoNode(state: typeof kortexStateSchema.State) {
 
     // 1. Garante um valor concreto ("db" | "web"), eliminando o `undefined` para o TypeScript
-    const route: "db" | "web" = state.route ?? "web";
+    const route: "db" | "web" | "direct" = state.route ?? "direct";
 
     const payload: AnswerInputData = {
         thread_id: state.threadId,

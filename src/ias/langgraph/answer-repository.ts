@@ -27,7 +27,7 @@ export const AnswerRepository = {
 
         // 1. Monta a query filtrando por thread_id e ordenando cronologicamente
         let query = AnswerModel.find({ thread_id: threadId })
-            .sort({ createdAt: 1 })
+            .sort({ createdAt: -1 })
             .maxTimeMS(maxTimeMs); // pede ao MongoDB para abortar se passar do limite
 
         // 2. Opcional: limita quantidade de registros quando usado para hidratação
@@ -35,7 +35,7 @@ export const AnswerRepository = {
             query = query.limit(limit);
         }
 
-        const answers = await query;
-        return answers;
+        const answers = await query.lean<AnswerOutputData[]>();
+        return answers.reverse();
     }
 }

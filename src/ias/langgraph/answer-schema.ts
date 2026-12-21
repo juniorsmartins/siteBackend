@@ -7,7 +7,7 @@ const answerSchema = new mongoose.Schema(
     thread_id: { type: String, required: true, index: true },
 
     question: { type: String, required: true },
-    route: { type: String, enum: ["db", "web"], required: true },
+    route: { type: String, enum: ["db", "web", "direct"], required: true },
     context: { type: String, default: "" },
     answer: { type: String, required: true },
   },
