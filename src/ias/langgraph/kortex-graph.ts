@@ -1,6 +1,6 @@
 import { MemorySaver, StateSchema, MessagesValue, StateGraph, START, END } from "@langchain/langgraph";
 import { HumanMessage, SystemMessage, AIMessage } from "langchain";
-import { llmModelChatGoogle } from "./models.ts";
+import { llmModelChatGoogle, llmModelRouterChatGoogle } from "./models.ts";
 import { escapeRegex } from "../../utils/general-utils.ts";
 import { newsRepository } from "../../repositories/news-repository.ts";
 import { searchWebWithGoogle } from "./tools.ts";
@@ -36,7 +36,7 @@ const routerDecisionSchema = z.object({
 async function routerNode(state: typeof kortexStateSchema.State) {
 
   // Envolve o modelo para garantir retorno tipado conforme o schema Zod
-  const structuredRouter = llmModelChatGoogle.withStructuredOutput(routerDecisionSchema);
+  const structuredRouter = llmModelRouterChatGoogle.withStructuredOutput(routerDecisionSchema);
 
   // Enviamos a instrução de sistema + o histórico de mensagens da conversa
   const decision = await structuredRouter.invoke([
