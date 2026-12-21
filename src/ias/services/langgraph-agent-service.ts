@@ -39,8 +39,13 @@ export class LangGraphAgentService implements ILangGraphAgentService {
             {
                 runName: "kornets-news",
                 tags: ["kornets-news", "production"],
+                // 1. Mantém o metadado para filtros na aba Runs
                 metadata: {
                     thread_id: threadId
+                },
+                // 2. Faz o LangSmith agrupar os turnos automaticamente na aba "Threads" da UI
+                configurable: {
+                    thread_id: threadId,
                 }
             }
         );
