@@ -1,6 +1,6 @@
-import { MemorySaver, StateSchema, MessagesValue, StateGraph, START, END } from "@langchain/langgraph";
+import { StateSchema, MessagesValue, StateGraph, START, END } from "@langchain/langgraph";
+import { routerDecisionNode, dbSearchNode, webSearchNode, generateNode, persistMongoNode } from "./nodes/nodes.ts";
 import { z } from "zod";
-import { routerDecisionNode, dbSearchNode, webSearchNode, generateNode, persistMongoNode } from "./nodes.ts";
 
 // Estado do grafo:
 // - messages: histórico acumulativo gerenciado pelo checkpointer via MessagesValue

@@ -1,6 +1,7 @@
 import type { Request, Response, NextFunction } from "express";
 import type { ILangGraphAgentService } from "../services/langgraph-agent-service.ts";
 import { threadIdSchemaValidation } from "../validations/ia-validation.ts";
+import { awaitAllCallbacks } from "@langchain/core/callbacks/promises";
 
 export class LangGraphAgentController {
 
@@ -19,11 +20,16 @@ export class LangGraphAgentController {
             response.status(200).json({ 
                 question, 
                 thread_id: threadId, 
-                result: result 
+                result: result
             });
 
         } catch (error) {
             next(error);
+
+        } finally {
+            // 3. Essencial em ambiente serverless (Vercel): aguarda o envio assíncrono dos logs ao LangSmith
+            // antes de a função HTTP encerrar o ciclo de vida.
+            await awaitAllCallbacks();
         }
     }
 
