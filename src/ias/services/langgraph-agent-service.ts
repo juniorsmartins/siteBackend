@@ -30,11 +30,20 @@ export class LangGraphAgentService implements ILangGraphAgentService {
         const inputMessages = [...historyMessages, new HumanMessage(question)];
         
         // 3. Executa o grafo passando o histórico recuperado
-        const result = await kortexGraph.invoke({
-            messages: inputMessages,
-            question,
-            threadId,
-        });
+        const result = await kortexGraph.invoke(
+            {
+                messages: inputMessages,
+                question,
+                threadId,
+            },
+            {
+                runName: "kornets-news",
+                tags: ["kornets-news", "production"],
+                metadata: {
+                    thread_id: threadId
+                }
+            }
+        );
 
         return {
             threadId: result.threadId,
