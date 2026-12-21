@@ -1,5 +1,6 @@
 import type { Request, Response, NextFunction } from "express";
 import type { ILangGraphAgentService } from "../services/langgraph-agent-service.ts";
+import { threadIdSchemaValidation } from "../validations/ia-validation.ts";
 
 export class LangGraphAgentController {
 
@@ -19,6 +20,23 @@ export class LangGraphAgentController {
                 question, 
                 thread_id: threadId, 
                 result: result 
+            });
+
+        } catch (error) {
+            next(error);
+        }
+    }
+
+    public async findHistoryByThreadId(request: Request, response: Response, next: NextFunction): Promise<void> {
+        try {
+            const { thread_id } = threadIdSchemaValidation.parse(request.params);
+            
+            const history = await this.langGraphAgentService.findHistoryByThreadId(thread_id);
+
+            response.status(200).json({
+                thread_id,
+                total: history.length,
+                history,
             });
 
         } catch (error) {

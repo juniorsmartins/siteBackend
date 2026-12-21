@@ -15,10 +15,11 @@ const answerSchema = new mongoose.Schema(
 );
 
 // Índice composto para buscar o histórico de uma conversa em ordem cronológica
-answerSchema.index({ thread_id: 1, createdAt: 1 });
+answerSchema.index({ thread_id: 1, createdAt: -1 });
 
 export type AnswerSchemaType = mongoose.InferSchemaType<typeof answerSchema>;
 export type AnswerInputData = Omit<AnswerSchemaType, "createdAt" | "updatedAt">;
+export type AnswerOutputData = Omit<AnswerSchemaType, "createdAt" | "updatedAt">;
 
 const AnswerModel = mongoose.model('Answers', answerSchema);
 export { AnswerModel };
