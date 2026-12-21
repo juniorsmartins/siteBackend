@@ -16,8 +16,7 @@ import { z } from "zod";
 
 // Schema do roteador com as 3 rotas
 const routerDecisionSchema = z.object({
-  route: z
-    .enum(["db", "web", "direct"])
+  route: z.enum(["db", "web", "direct"])
     .describe(
       "Rota 'direct' para conceitos gerais e definições; 'db' para acervo do Kortex News; 'web' para fatos atuais."
     ),
@@ -40,7 +39,7 @@ export async function routerDecisionNode(state: typeof kortexStateSchema.State) 
         return { route: decision.route };
 
     } catch (error) {
-        return { route: "web" as const };
+        return { route: "direct" as const };
     }
 }
 

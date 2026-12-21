@@ -38,7 +38,7 @@ export class LangGraphAgentService implements ILangGraphAgentService {
 
         return {
             threadId: result.threadId,
-            result
+            result: result.answer
         };
     }
 

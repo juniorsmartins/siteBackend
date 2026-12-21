@@ -19,7 +19,7 @@ export class LangGraphAgentController {
             response.status(200).json({ 
                 question, 
                 thread_id: threadId, 
-                result: result 
+                result: result
             });
 
         } catch (error) {
