@@ -9,6 +9,10 @@ export const langchainAgentSchemaValidation = z.object({
 });
 
 export const langgraphAgentSchemaValidation = z.object({
-    question: z.string().min(5),
-    conversation_id: z.uuid().optional()
+    question: z.string().trim().min(5),
+    thread_id: z.uuid().optional()
+});
+
+export const threadIdSchemaValidation = z.object({
+    thread_id: z.uuid()
 });

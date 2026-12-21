@@ -1,7 +1,15 @@
 # Banco de Dados
 
+**Descrição**: um banco de dados é um repositório — físico ou virtual — para armazenar, organizar, consultar e gerenciar dados de forma estruturada e indexada.   
 
-## SQL
+    + Relacional: organiza os dados em tabelas (relações) compostas por linhas (tuplas) e colunas (atributos), com esquema definido e foco em integridade e relacionamentos entre tabelas (ex.: MySQL, PostgreSQL).   
+    
+    + Não relacional (NoSQL): dispensa tabelas e esquemas rígidos, usando formatos flexíveis como documentos (ex.: MongoDB), chave-valor (ex.: Redis, DynamoDB) ou grafos (ex.: Neo4j), favorecendo escalabilidade e grandes volumes de dados.   
+
+
+## Banco de Dados Relacional
+
+Um banco de dados relacional organiza os dados em uma ou mais tabelas de colunas e linhas. Ele é chamado de "relacional" porque estabelece relações específicas e predefinidas entre essas tabelas. A ideia principal é dividir informações complexas em partes menores e gerenciáveis, evitando a necessidade de armazenar as mesmas informações várias vezes.
 
 **Modelagem ER**: 
 
@@ -19,16 +27,38 @@
 
     + Chaves (superchave, candidata, primária, estrangeira, alternativa): 
 
+        - Chave Primária: é uma coluna com valor que serve como identificador único para cada registro.
 
-**Normalização**: é o processo de organização e validação do modelo lógico para eliminar redundâncias, evitar anomalias e garantir a integridade dos dados. 
+        - Chave Primária Composta: consiste em duas colunas com valores identificadores únicos para cada registro.
+
+        - Super Chave: embora semelhante às chaves primárias compostas, consistem em mais colunas do que o necessário pra identificar registros de forma exclusiva.
+
+        - Chave Candidata: é uma coluna que reúne as características de chave-primária, mas não recebeu esse status.
+
+        - Chave Estrangeira: é uma referência numa tabela a uma chave-primária em outra tabela. Servem para estabelecer associação entre tabelas.
+
+
+**Normalização**: é o processo de organização e validação do modelo lógico para eliminar redundâncias, evitar anomalias e garantir a integridade dos dados. A normalização de banco de dados é um processo usado no design de banco de dados para organizar os dados de maneira eficiente. Ela pode ajudar a reduzir a redundância de dados (dados duplicados) e melhorar a integridade de dados (precisão e consistência dos dados). É como organizar um arquivo bagunçado: em vez de ter as mesmas informações em vários lugares, você coloca cada informação em um só lugar e usa um sistema de referências cruzadas para conectá-las.
 
     + Dependência funcional (X -> Y): o valor de X determina univocamente o de Y.
 
-    + 1ª Forma Nornal (1FN): exige que a tabela possua uma chave primária e que todos os seus atributos contenham apenas valores atômicos (indivisíveis). Não são permitidos atributos compostos (como um campo único de "Endereço" que deveria ser quebrado em Logradouro, Número, CEP, etc.) nem atributos multivalorados ou tabelas aninhadas (como listas de telefones na mesma célula).
+    + 1ª Forma Nornal (1FN - a base estrutural): exige que a tabela possua uma chave primária e que todos os seus atributos contenham apenas valores atômicos (indivisíveis). Não são permitidos atributos compostos (como um campo único de "Endereço" que deveria ser quebrado em Logradouro, Número, CEP, etc.) nem atributos multivalorados ou tabelas aninhadas (como listas de telefones na mesma célula).
 
-    + 2ª Forma Normal (2FN): 
+        - Regra: cada coluna precisa ter um nome exclusivo, e cada célula precisa conter apenas um valor único e indivisível.
 
-    + 3ª Forma Normal (3FN): a tabela deve estar na 2FN e não pode conter dependências funcionais transitivas. Nenhum atributo não-chave pode depender de outro atributo não-chave; todos devem depender diretamente e exclusivamente da chave primária.
+        - O que ele resolve: não é possível colocar uma lista de itens em uma única célula. Por exemplo, em uma tabela "Pedidos", você não pode listar "Leite, Ovos, Pão" em uma célula na coluna "Produtos pedidos". Em vez disso, cada produto precisa ter sua própria linha, o que garante que os dados sejam pesquisáveis e gerenciáveis.
+
+    + 2ª Forma Normal (2FN - eliminação de dependências parciais): a regra da 2FN só se aplica se a tabela usa uma chave composta, ou seja, uma chave primária formada por duas ou mais colunas combinadas (como um ID do pedido mais um ID do produto).
+
+        - Regra: uma tabela já precisa estar na 1FN e todas as colunas não chave precisam depender da chave composta inteira, não apenas de parte dela.
+
+        - O que resolve: você só deve armazenar dados onde eles pertencem. Se você tem uma tabela em que a chave é (OrderID, ProductID), uma coluna como Product Price não deve estar nela porque o preço depende apenas do ProductID, não do OrderID. A solução é mover o ProductID e o Product Price para uma tabela de produtos separada, em que o ProductID é a única chave primária. Isso evita que o preço do produto seja repetido desnecessariamente em todos os pedidos que contêm esse produto.
+
+    + 3ª Forma Normal (3FN - eliminação de dependências transitivas): a tabela deve estar na 2FN e não pode conter dependências funcionais transitivas. Nenhum atributo não-chave pode depender de outro atributo não-chave; todos devem depender diretamente e exclusivamente da chave primária.
+
+        - Regra: uma tabela precisa estar na 2FN e as colunas não principais precisam depender apenas da chave primária, não de outras colunas não principais.
+
+        - O que ela resolve: evitar que um dado não chave determine o valor de outro dado não chave. Considere uma tabela "Employees" que armazena um ID de escritório (uma coluna não chave) e o local do escritório (outra coluna não chave). O local do escritório é determinado pelo ID do escritório, não pelo ID do funcionário (a chave primária da tabela). Esse link indireto é uma dependência transitiva. Para corrigir isso, você cria uma nova tabela "Offices" contendo apenas o ID do escritório e a localização do escritório e, em seguida, vincula as duas tabelas usando o ID do escritório. Isso garante que você só precise atualizar a localização do escritório em um lugar se ela mudar.
 
     + FNBC: é uma versão mais rigorosa da 3FN, aplicada quando uma tabela possui múltiplas chaves candidatas compostas que se sobrepõem (compartilham atributos).
 
@@ -98,6 +128,17 @@
     + H2 Database: banco Java leve, com modo em memória e embarcado, muito usado em testes automatizados e desenvolvimento (ex.: testes de integração com Spring Boot), com modos de compatibilidade (PostgreSQL, Oracle) e console web.
 
 
-## NoSQL
+## Banco de Dados NoSQL
 
 
+
+
+## Referências
+
+1. [Google Cloud - Normalização](https://cloud.google.com/discover/what-is-database-normalization?hl=pt-BR);
+2. [IBM - Normalização](https://www.ibm.com/think/topics/database-normalization);
+3. []();
+4. []();
+5. []();
+6. []();
+7. []();

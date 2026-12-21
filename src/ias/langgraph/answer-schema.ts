@@ -4,23 +4,22 @@ import mongoose from 'mongoose';
 const answerSchema = new mongoose.Schema(
   {
     // UUID da conversa
-    conversationId: { type: String, required: true, index: true },
+    thread_id: { type: String, required: true, index: true },
 
     question: { type: String, required: true },
-    route: { type: String, enum: ["db", "web"], required: true },
+    route: { type: String, enum: ["db", "web", "direct"], required: true },
     context: { type: String, default: "" },
     answer: { type: String, required: true },
-
-    // Metadados opcionais para auditoria/observabilidade
-    model: { type: String, required: true },
   },
   { timestamps: true }
 );
 
 // Índice composto para buscar o histórico de uma conversa em ordem cronológica
-answerSchema.index({ conversationId: 1, createdAt: 1 });
+answerSchema.index({ thread_id: 1, createdAt: -1 });
 
 export type AnswerSchemaType = mongoose.InferSchemaType<typeof answerSchema>;
+export type AnswerInputData = Omit<AnswerSchemaType, "createdAt" | "updatedAt">;
+export type AnswerOutputData = Omit<AnswerSchemaType, "createdAt" | "updatedAt">;
 
-const AnswerModel = mongoose.model('Answer', answerSchema);
+const AnswerModel = mongoose.model('Answers', answerSchema);
 export { AnswerModel };

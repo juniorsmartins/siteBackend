@@ -11,7 +11,6 @@ import { LangGraphAgentController } from "../controllers/langgraph-agent-control
 import { LangGraphAgentService } from "../services/langgraph-agent-service.ts";
 import { langgraphAgentSchemaValidation } from "../validations/ia-validation.ts";
 
-
 const iaRouter = Router();
 
 const openRouterRespService = new OpenRouterChatService(openRouterConfigDefaults);
@@ -25,6 +24,7 @@ const langGraphAgentController = new LangGraphAgentController(langGraphAgentServ
 
 iaRouter.post("/", validateSchemaMiddleware(openrouterChatSchemaValidation), iaController.process.bind(iaController));
 iaRouter.post("/agent", validateSchemaMiddleware(langchainAgentSchemaValidation), langchainDeepAgentController.agentAction.bind(langchainDeepAgentController));
+iaRouter.get("/graph/:thread_id", langGraphAgentController.findHistoryByThreadId.bind(langGraphAgentController));
 iaRouter.post("/graph", validateSchemaMiddleware(langgraphAgentSchemaValidation), langGraphAgentController.agentAction.bind(langGraphAgentController));
 
 export { iaRouter };
