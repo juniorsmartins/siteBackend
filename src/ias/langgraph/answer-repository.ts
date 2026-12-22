@@ -11,7 +11,7 @@ export interface IAnswerRepository {
     findByThreadId(threadId: string): Promise<AnswerOutputData[]>;
 }
 
-export const AnswerRepository = {
+export const answerRepository = {
 
     // ---------------------------------------------------------------------
     // CRUD

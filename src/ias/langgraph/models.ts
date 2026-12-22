@@ -25,6 +25,7 @@ export const llmGeneralModel = new ChatGoogle({
   model: getEnvironmentVariable("GEMINI_GENERAL_MODEL"), // Uso geral e redação — rápido, multimodal e ótimo para raciocínio equilibrado.
   apiKey: getEnvironmentVariable("GOOGLE_API_KEY"),
   platformType: "gai", 
+  temperature: 0.2
 });
 
 
