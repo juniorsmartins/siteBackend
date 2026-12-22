@@ -1,0 +1,39 @@
+import { z } from "zod";
+import { llmRouterDecisionModel } from "../models.ts";
+import { SystemMessage } from "@langchain/core/messages";
+import { kortexStateSchema } from "../kortex-graph.ts";
+import { routerDecisionPrompt } from "../prompts.ts";
+import { withTimeout } from "../../../utils/general-utils.ts";
+
+// -------------------------------------------------------------------------------
+// NÓ 1: roteador de intenção
+// -------------------------------------------------------------------------------
+
+// Schema do roteador com as 3 rotas
+const routerDecisionSchema = z.object({
+  route: z.enum(["db", "web", "direct"])
+    .describe(
+      "Rota 'direct' para conceitos gerais e definições; 'db' para acervo do Kortex News; 'web' para fatos atuais."
+    ),
+});
+
+// NÓ 1: Roteador de intenção
+export async function routerDecisionNode(state: typeof kortexStateSchema.State) {
+
+    // 3. Acopla o schema ao modelo 
+    const structuredRouter = llmRouterDecisionModel.withStructuredOutput(routerDecisionSchema);
+
+    try {
+    // Enviamos a instrução de sistema + o histórico de mensagens da conversa
+        const decision = await withTimeout(structuredRouter.invoke([
+            new SystemMessage(routerDecisionPrompt),
+            ...state.messages, 
+        ]), 6_000, "routerDecisionNode");
+
+        // Retorna APENAS os campos da prancheta que este nó altera
+        return { route: decision.route };
+
+    } catch (error) {
+        return { route: "direct" as const };
+    }
+}

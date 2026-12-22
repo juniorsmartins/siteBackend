@@ -1,5 +1,9 @@
 import { StateSchema, MessagesValue, StateGraph, START, END } from "@langchain/langgraph";
-import { routerDecisionNode, dbSearchNode, webSearchNode, generateNode, persistMongoNode } from "./nodes/nodes.ts";
+import { routerDecisionNode } from "./nodes/router-decision-node.ts";
+import { searchDatabaseNode } from "./nodes/search-database-node.ts";
+import { searchWebNode } from "./nodes/search-web-node.ts";
+import { generateNode } from "./nodes/generate-node.ts";
+import { persistDatabaseNode } from "./nodes/persist-database-node.ts";
 import { z } from "zod";
 
 // Estado do grafo:
@@ -17,18 +21,18 @@ export const kortexStateSchema = new StateSchema({
 // Montagem do grafo (roteamento condicional + buscas)
 export const kortexGraph = new StateGraph(kortexStateSchema)
   .addNode("router", routerDecisionNode)
-  .addNode("dbSearch", dbSearchNode)
-  .addNode("webSearch", webSearchNode)
+  .addNode("searchDatabase", searchDatabaseNode)
+  .addNode("searchWeb", searchWebNode)
   .addNode("generate", generateNode)
-  .addNode("persistMongo", persistMongoNode)
+  .addNode("persistDatabase", persistDatabaseNode)
   .addEdge(START, "router")
   .addConditionalEdges("router", (state) => state.route ?? "direct", {
-    db: "dbSearch",
-    web: "webSearch",
+    db: "searchDatabase",
+    web: "searchWeb",
     direct: "generate",
   })
-  .addEdge("dbSearch", "generate")
-  .addEdge("webSearch", "generate")
-  .addEdge("generate", "persistMongo")
-  .addEdge("persistMongo", END)
+  .addEdge("searchDatabase", "generate")
+  .addEdge("searchWeb", "generate")
+  .addEdge("generate", "persistDatabase")
+  .addEdge("persistDatabase", END)
   .compile();
