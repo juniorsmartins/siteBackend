@@ -1,5 +1,5 @@
-import type { AboutInputData, AboutOutputData } from "../../ias/langgraph/about-schema.ts";
-import type { IAboutRepository } from "../../ias/langgraph/about-repository.ts";
+import type { AboutInputData, AboutOutputData } from "../../schemas/about-schema.ts";
+import type { IAboutRepository } from "../../repositories/about-repository.ts";
 
 export interface IAboutCreateService {
     create(about: AboutInputData): Promise<AboutOutputData>;

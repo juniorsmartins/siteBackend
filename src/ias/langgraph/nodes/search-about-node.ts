@@ -1,5 +1,5 @@
 import { kortexStateSchema } from "../agent-graph.ts";
-import { aboutRepository } from "../about-repository.ts";
+import { aboutRepository } from "../../../repositories/about-repository.ts";
 import { AppError } from "../../../errors/app-error.ts";
 import { MESSAGES_ERROR } from "../../../errors/messages-error.ts";
 

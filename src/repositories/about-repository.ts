@@ -1,4 +1,4 @@
-import { type AboutInputData, type AboutOutputData, AboutModel } from "./about-schema.ts";
+import { type AboutInputData, type AboutOutputData, AboutModel } from "../schemas/about-schema.ts";
 
 export interface IAboutRepository {
     create(about: AboutInputData): Promise<AboutOutputData>;
