@@ -1,4 +1,4 @@
-import { kortexStateSchema } from "../kortex-graph.ts";
+import { kortexStateSchema } from "../agent-graph.ts";
 import { llmGeneralModel } from "../models.ts";
 import { SystemMessage, HumanMessage, AIMessage } from "@langchain/core/messages";
 import { editorialAssistantPrompt } from "../prompts.ts";

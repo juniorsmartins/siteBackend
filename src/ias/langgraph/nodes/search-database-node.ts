@@ -1,6 +1,6 @@
 import { llmGeneralModel } from "../models.ts";
 import { SystemMessage, HumanMessage } from "@langchain/core/messages";
-import { kortexStateSchema } from "../kortex-graph.ts";
+import { kortexStateSchema } from "../agent-graph.ts";
 import { escapeRegex } from "../../../utils/general-utils.ts";
 import { newsRepository } from "../../../repositories/news-repository.ts";
 import { searchKeywordPrompt } from "../prompts.ts";

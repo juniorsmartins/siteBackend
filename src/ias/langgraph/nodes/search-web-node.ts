@@ -1,4 +1,4 @@
-import { kortexStateSchema } from "../kortex-graph.ts";
+import { kortexStateSchema } from "../agent-graph.ts";
 import { searchWebWithGoogle } from "../tools.ts";
 
 // -------------------------------------------------------------------------------

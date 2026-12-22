@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { llmRouterDecisionModel } from "../models.ts";
 import { SystemMessage } from "@langchain/core/messages";
-import { kortexStateSchema } from "../kortex-graph.ts";
+import { kortexStateSchema } from "../agent-graph.ts";
 import { routerDecisionPrompt } from "../prompts.ts";
 import { withTimeout } from "../../../utils/general-utils.ts";
 

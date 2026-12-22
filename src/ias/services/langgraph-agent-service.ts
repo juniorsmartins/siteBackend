@@ -1,4 +1,4 @@
-import { kortexGraph } from "../langgraph/kortex-graph.ts";
+import { kortexGraph } from "../langgraph/agent-graph.ts";
 import { HumanMessage, AIMessage, BaseMessage } from "@langchain/core/messages";
 import { type AnswerOutputData } from "../langgraph/answer-schema.ts";
 import { AnswerRepository } from "../langgraph/answer-repository.ts";
