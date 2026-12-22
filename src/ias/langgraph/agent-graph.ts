@@ -5,6 +5,7 @@ import { searchWebNode } from "./nodes/search-web-node.ts";
 import { generateNode } from "./nodes/generate-node.ts";
 import { persistDatabaseNode } from "./nodes/persist-database-node.ts";
 import { z } from "zod";
+import { pipeline } from "stream/promises";
 
 // Estado do grafo:
 // - messages: histórico acumulativo gerenciado pelo checkpointer via MessagesValue
@@ -20,19 +21,29 @@ export const kortexStateSchema = new StateSchema({
 
 // Montagem do grafo (roteamento condicional + buscas)
 export const kortexGraph = new StateGraph(kortexStateSchema)
+
+  // 1. Registro dos nós do pipeline
   .addNode("router", routerDecisionNode)
   .addNode("searchDatabase", searchDatabaseNode)
   .addNode("searchWeb", searchWebNode)
   .addNode("generate", generateNode)
   .addNode("persistDatabase", persistDatabaseNode)
+
+  // 2. Entrada no roteador
   .addEdge(START, "router")
+
+  // 3. Roteamento condicional
   .addConditionalEdges("router", (state) => state.route ?? "direct", {
     db: "searchDatabase",
     web: "searchWeb",
     direct: "generate",
   })
+
+  // 4. Convergência das rotas com busca para o mesmo nó de geração
   .addEdge("searchDatabase", "generate")
   .addEdge("searchWeb", "generate")
+
+  // 5. Persistência e encerramento comuns a todas as rotas
   .addEdge("generate", "persistDatabase")
   .addEdge("persistDatabase", END)
   .compile();

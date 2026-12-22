@@ -1,10 +1,14 @@
 # LangChain.js
 
-**Deep Agents**: é uma plataforma que engloba agentes - planejamento, subagentes, ferramentas de sistema de arquivos e gerenciamento de contexto, tudo isso baseado no LangGraph.
++ Deep Agents: é uma plataforma que engloba agentes - planejamento, subagentes, ferramentas de sistema de arquivos e gerenciamento de contexto, tudo isso baseado no LangGraph.
 
 + LangChain.js: fornece ferramentas de código aberto e independentes de modelo para a criação de agentes. É um framework em JavaScript/TypeScript usado para construir aplicações com modelos de linguagem (LLMs), facilitando a integração com diferentes provedores de IA (como a própria OpenRouter), fontes de dados externas (bancos vetoriais, APIs, documentos) e o encadeamento de fluxos complexos em etapas (chains e agentes).
 
 + LangGraph: é uma estrutura de orquestração de baixo nível e um ambiente de execução para agentes de longa duração e com estado. Você define fluxos de trabalho como grafos de estado compartilhado, nós e arestas, e pode combinar etapas determinísticas com etapas orientadas por LLM no mesmo grafo.
+
+    - State: um instantâneo compartilhado da aplicação. Geralmente um esquema tipado.
+    - Nodes: funções que leem o estado, executam tarefas e retornam atualizações.
+    - Edges: transições fixas ou condicionais que determinam o próximo nó.
 
 + LangSmith: é a plataforma independente de framework para testar, implantar, monitorar e aprimorar seus agentes.
 
@@ -18,7 +22,14 @@ npm install @langchain/core
 npm install @langchain/langgraph
 
 # instala o pacote oficial unificado de integração do LangChain.js com modelos e serviços do Google.
-npm install @langchain/google
+npm install @langchain/
+
+# instala e fornece um servidor de desenvolvimento local (servidor agente) que conecta seu agente ao LangSmith Studio. 
+npx @langchain/langgraph-cli
+
+# aciona o servidor agente para conectar seu agente ao LangSmith Studio
+npx @langchain/langgraph-cli dev
+
 ```
 
 ## Fluxo do Agente
@@ -43,3 +54,10 @@ START
 7. [Visão Geral Langgraph.js](https://docs.langchain.com/oss/javascript/langgraph/overview);
 8. [Langgraph.js - API Reference](https://langchain-ai.github.io/langgraphjs/reference/);
 9. [Langgraph.js - Modelos](https://docs.langchain.com/oss/javascript/langchain/models#google-gemini);
+10. [LangSmith Studio](https://docs.langchain.com/oss/javascript/langchain/studio);
+11. [LangSmith Studio - configuração do langgraph.json](https://docs.langchain.com/langsmith/cli#configuration-file);
+12. []();
+13. []();
+14. []();
+15. []();
+

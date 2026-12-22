@@ -8,7 +8,7 @@ import { AnswerRepository } from "../answer-repository.ts";
 
 export async function persistDatabaseNode(state: typeof kortexStateSchema.State) {
 
-    // 1. Garante um valor concreto ("db" | "web"), eliminando o `undefined` para o TypeScript
+    // 1. Garante um valor concreto ("db" | "web" | "direct")
     const route: "db" | "web" | "direct" = state.route ?? "direct";
 
     const payload: AnswerInputData = {
