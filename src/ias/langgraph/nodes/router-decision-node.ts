@@ -4,6 +4,7 @@ import { SystemMessage } from "@langchain/core/messages";
 import { kortexStateSchema } from "../agent-graph.ts";
 import { routerDecisionPrompt } from "../prompts.ts";
 import { withTimeout } from "../../../utils/general-utils.ts";
+import { AGENT_ROUTES } from "../constants.ts";
 
 // -------------------------------------------------------------------------------
 // NÓ 1: roteador de intenção
@@ -11,9 +12,9 @@ import { withTimeout } from "../../../utils/general-utils.ts";
 
 // Schema do roteador com as 3 rotas
 const routerDecisionSchema = z.object({
-  route: z.enum(["db", "web", "direct"])
+  route: z.enum(AGENT_ROUTES)
     .describe(
-      "Rota 'direct' para conceitos gerais e definições; 'db' para acervo do Kortex News; 'web' para fatos atuais."
+      "Rota 'direct' para conceitos gerais e definições; 'db' para acervo de matérias do Kortex News; 'web' para fatos atuais; 'about' para informações institucionais sobre o Kortex News."
     ),
 });
 

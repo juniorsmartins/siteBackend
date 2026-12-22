@@ -1,6 +1,7 @@
 import { kortexStateSchema } from "../agent-graph.ts";
 import { type AnswerInputData } from "../answer-schema.ts";
-import { AnswerRepository } from "../answer-repository.ts";
+import { answerRepository } from "../answer-repository.ts";
+import { type AgentRoute } from "../constants.ts";
 
 // -------------------------------------------------------------------------------
 // NÓ 4: persistência da resposta no MongoDB vinculada ao UUID da conversa
@@ -8,8 +9,8 @@ import { AnswerRepository } from "../answer-repository.ts";
 
 export async function persistDatabaseNode(state: typeof kortexStateSchema.State) {
 
-    // 1. Garante um valor concreto ("db" | "web" | "direct")
-    const route: "db" | "web" | "direct" = state.route ?? "direct";
+    // Garante um valor concreto 
+    const route: AgentRoute = state.route ?? "direct";
 
     const payload: AnswerInputData = {
         thread_id: state.threadId,
@@ -19,7 +20,7 @@ export async function persistDatabaseNode(state: typeof kortexStateSchema.State)
         answer: state.answer
     };
 
-    await AnswerRepository.create(payload);
+    await answerRepository.create(payload);
 
     return {};
 }

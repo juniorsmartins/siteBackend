@@ -2,6 +2,7 @@ import { kortexStateSchema } from "../agent-graph.ts";
 import { llmGeneralModel } from "../models.ts";
 import { SystemMessage, HumanMessage, AIMessage } from "@langchain/core/messages";
 import { editorialAssistantPrompt } from "../prompts.ts";
+import { type AgentRoute } from "../constants.ts";
 
 // -------------------------------------------------------------------------------
 // NÓ 3: geração da resposta editorial final usando histórico + contexto recuperado
@@ -32,10 +33,11 @@ export function extractTextContent(content: unknown): string {
 
 export async function generateNode(state: typeof kortexStateSchema.State) {
 
-    const sourceLabels: Record<"db" | "web" | "direct", string> = {
-        db: "Acervo interno do Kortex News (MongoDB)",
-        web: "Pesquisa externa na Web (Google Search)",
-        direct: "Conhecimento conceitual direto (sem busca externa)",
+    const sourceLabels: Record<AgentRoute, string> = {
+        db: "Acervo interno do Kortex News (MongoDB).",
+        web: "Pesquisa externa na Web (Google Search).",
+        direct: "Conhecimento conceitual direto (sem busca externa).",
+        about: "Informações institucionais (About) sobre o Kortex News."
     };
 
     const route = state.route ?? "direct";

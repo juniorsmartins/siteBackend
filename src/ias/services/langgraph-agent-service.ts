@@ -1,7 +1,7 @@
 import { kortexGraph } from "../langgraph/agent-graph.ts";
 import { HumanMessage, AIMessage, BaseMessage } from "@langchain/core/messages";
 import { type AnswerOutputData } from "../langgraph/answer-schema.ts";
-import { AnswerRepository } from "../langgraph/answer-repository.ts";
+import { answerRepository } from "../langgraph/answer-repository.ts";
 import { withTimeout } from "../../utils/general-utils.ts";
 
 export interface ITaskResult {
@@ -63,14 +63,14 @@ export class LangGraphAgentService implements ILangGraphAgentService {
             return [];
         }
 
-        return AnswerRepository.findByThreadId(cleanThreadId);
+        return answerRepository.findByThreadId(cleanThreadId);
     }
 
     private async loadRecentHistory(threadId: string, limit: number, timeoutMs: number): Promise<AnswerOutputData[]> {
         try {
             // 1. Aplica timeout no lado do Node + maxTimeMS no MongoDB
             return await withTimeout(
-                AnswerRepository.findByThreadId(threadId, { limit, maxTimeMs: timeoutMs }),
+                answerRepository.findByThreadId(threadId, { limit, maxTimeMs: timeoutMs }),
                 timeoutMs,
                 `findByThreadId(${threadId})`
             );
