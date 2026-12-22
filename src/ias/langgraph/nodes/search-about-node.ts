@@ -12,7 +12,7 @@ export async function searchAboutNode(state: typeof kortexStateSchema.State) {
     const aboutInfo = await aboutRepository.findBySlug("kortex-news");
     if (!aboutInfo) {
         return {
-            context: 'Não encontradas informações sobre o Kortex News.'
+            context: "Nenhuma informação institucional encontrada no banco de dados do Kortex News."
         }
     }
 

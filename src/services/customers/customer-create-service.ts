@@ -1,5 +1,5 @@
-import type { ICustomerCreateRepository } from "../../repositories/customer-repository";
-import type { CustomerInputData, CustomerOutputLean } from "../../schemas/customer-schema";
+import type { ICustomerCreateRepository } from "../../repositories/customer-repository.ts";
+import type { CustomerInputData, CustomerOutputLean } from "../../schemas/customer-schema.ts";
 import { CUSTOMER_ROLES } from "../../constants/customer-constants.ts";
 import { AppError } from "../../errors/app-error.ts";
 import { MESSAGES_ERROR } from "../../errors/messages-error.ts";
