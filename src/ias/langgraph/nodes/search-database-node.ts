@@ -5,6 +5,7 @@ import { escapeRegex } from "../../../utils/general-utils.ts";
 import { newsRepository } from "../../../repositories/news-repository.ts";
 import { searchKeywordPrompt } from "../prompts.ts";
 import { z } from "zod";
+import { MESSAGES_ERROR } from "../../../errors/messages-error.ts";
 
 // -------------------------------------------------------------------------------
 // NÓ 2A: busca no acervo interno (MongoDB)
@@ -41,7 +42,7 @@ export async function searchDatabaseNode(state: typeof kortexStateSchema.State) 
 
   if (!news || news.length === 0) {
     return {
-      context: `Nenhuma matéria encontrada no acervo para o termo "${keyword}".`,
+      context: MESSAGES_ERROR.IA.NODES.NO_REFERENCE_FOUND_IN_DATABASE(keyword),
     };
   }
 

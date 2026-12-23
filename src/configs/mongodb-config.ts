@@ -7,7 +7,7 @@ import mongoose from 'mongoose';
 */
 let connecting: Promise<typeof mongoose> | null = null;
 
-export const connectMongoDB = async (uri: string | undefined = process.env.DB_KEY): Promise<void> => {
+export const connectMongoDB = async (uri: string | undefined = process.env.MONGODB_ATLAS_URI): Promise<void> => {
 
     // 1. Já conectado: não faz nada (caminho comum, custo quase zero)
     if (mongoose.connection.readyState === 1) {

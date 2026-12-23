@@ -1,5 +1,6 @@
 import { kortexStateSchema } from "../agent-graph.ts";
 import { aboutRepository } from "../../../repositories/about-repository.ts";
+import { MESSAGES_ERROR } from "../../../errors/messages-error.ts";
 
 // -------------------------------------------------------------------------------
 // NÓ 2C: busca sobre informações da seção "about" (MongoDB)
@@ -12,7 +13,7 @@ export async function searchAboutNode(state: typeof kortexStateSchema.State) {
         const aboutInfo = await aboutRepository.findBySlug("kortex-news");
         if (!aboutInfo) {
             return {
-                context: "Nenhuma informação institucional encontrada no banco de dados do Kortex News."
+                context: MESSAGES_ERROR.IA.NODES.ABOUT_NOT_FOUND
             }
         }
 
@@ -58,10 +59,8 @@ export async function searchAboutNode(state: typeof kortexStateSchema.State) {
         }
 
     } catch (error) {
-        // Fallback seguro: evita que falhas de rede/banco derrubem a resposta ao leitor
-        console.error("[searchAboutNode] Erro ao consultar dados institucionais:", error);
         return {
-            context: "Não foi possível carregar os dados institucionais do Kortex News no momento.",
+            context: MESSAGES_ERROR.IA.NODES.ABOUT_UNAVAILABLE
         };
     }    
 }

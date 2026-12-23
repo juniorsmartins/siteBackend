@@ -1,6 +1,5 @@
 import { OpenRouter } from "@openrouter/sdk";
-import {
-  openRouterConfigDefaults,
+import { openRouterConfigDefaults,
   type OpenRouterRespServiceConfig,
   type OpenRouterRequestConfig
 } from '../configs/openrouter-config.ts';

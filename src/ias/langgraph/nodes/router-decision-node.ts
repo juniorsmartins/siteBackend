@@ -10,7 +10,7 @@ import { AGENT_ROUTES } from "../constants.ts";
 // NÓ 1: roteador de intenção
 // -------------------------------------------------------------------------------
 
-// Schema do roteador com as 3 rotas
+// Schema do roteador com as rotas. Garante que a decisão do roteador siga um formato estruturado.
 const routerDecisionSchema = z.object({
   route: z.enum(AGENT_ROUTES)
     .describe(
@@ -25,7 +25,7 @@ export async function routerDecisionNode(state: typeof kortexStateSchema.State) 
     const structuredRouter = llmRouterDecisionModel.withStructuredOutput(routerDecisionSchema);
 
     try {
-    // Enviamos a instrução de sistema + o histórico de mensagens da conversa
+        // Enviamos a instrução de sistema + o histórico de mensagens da conversa
         const decision = await withTimeout(structuredRouter.invoke([
             new SystemMessage(routerDecisionPrompt),
             ...state.messages, 

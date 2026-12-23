@@ -3,6 +3,7 @@ import { llmGeneralModel } from "../models.ts";
 import { SystemMessage, HumanMessage, AIMessage } from "@langchain/core/messages";
 import { editorialAssistantPrompt } from "../prompts.ts";
 import { type AgentRoute } from "../constants.ts";
+import { MESSAGES_ERROR } from "../../../errors/messages-error.ts";
 
 // -------------------------------------------------------------------------------
 // NÓ 3: geração da resposta editorial final usando histórico + contexto recuperado
@@ -34,10 +35,10 @@ export function extractTextContent(content: unknown): string {
 export async function generateNode(state: typeof kortexStateSchema.State) {
 
     const sourceLabels: Record<AgentRoute, string> = {
-        db: "Acervo interno do Kortex News (MongoDB).",
+        db: "Acervo interno da empresa no banco de dados.",
         web: "Pesquisa externa na Web (Google Search).",
         direct: "Conhecimento conceitual direto (sem busca externa).",
-        about: "Informações institucionais (About) sobre o Kortex News."
+        about: "Informações institucionais sobre a empresa."
     };
 
     const route = state.route ?? "direct";
@@ -46,10 +47,10 @@ export async function generateNode(state: typeof kortexStateSchema.State) {
     // 1. Instrução editorial clara para manter o tom jornalístico e evitar invenções
     const systemPrompt = new SystemMessage(editorialAssistantPrompt);
 
-    // 2. Mensagem de apoio com o contexto apurado pelo Nó 2A (db) ou Nó 2B (web)
+    // 2. Mensagem de apoio com o contexto apurado pelo Nó 2A (db) ou Nó 2B (web) ou Nó 2C (about)
     const contextMessage = new HumanMessage(
         `Fonte utilizada: ${sourceLabel}\nRota: ${route}\nPergunta atual: ${state.question}\n\nContexto:\n${
-            state.context || "Consulta não necessária para pergunta conceitual."
+            state.context || MESSAGES_ERROR.IA.NODES.NO_CONTEXT_NEEDED
         }`
     );
 
