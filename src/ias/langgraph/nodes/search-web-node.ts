@@ -1,5 +1,6 @@
 import { kortexStateSchema } from "../agent-graph.ts";
 import { searchWebWithGoogle } from "../tools.ts";
+import { MESSAGES_ERROR } from "../../../errors/messages-error.ts";
 
 // -------------------------------------------------------------------------------
 // NÓ 2B: pesquisa externa na Web (Google Search Grounding)
@@ -34,7 +35,7 @@ export async function searchWebNode(state: typeof kortexStateSchema.State) {
     // 6. Resiliência: não derruba o grafo inteiro se a API externa falhar
     const message = error instanceof Error ? error.message : String(error);
     return {
-      context: `Busca web indisponível no momento: (${message}).`,
+      context: MESSAGES_ERROR.IA.NODES.WEB_SEARCH_UNAVAILABLE
     };
   }
 }
