@@ -167,6 +167,11 @@ node --env-file=.env src/ias/langchain/agents.ts
 
 # para ver o link do site oficial ou repositório da biblioteca instalada no package.json (ex: deepagents)
 npm view deepagents homepage repository
+
+# adicione esse script no package.json ("typecheck": "tsc --noEmit")
+# acione verificação de tipagem para saber quantos erros existem
+ npm run typecheck
+
 ```
 
 

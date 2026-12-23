@@ -1,5 +1,9 @@
-import { type AboutInputData, type AboutOutputData, AboutModel } from "./about-schema.ts";
-import { type Types } from "mongoose";
+import { type AboutInputData, type AboutOutputData, AboutModel } from "../schemas/about-schema.ts";
+
+export interface IAboutRepository {
+    create(about: AboutInputData): Promise<AboutOutputData>;
+    findBySlug(slug: string): Promise<AboutOutputData | null>;
+}
 
 export const aboutRepository = {
 

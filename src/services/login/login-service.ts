@@ -50,13 +50,25 @@ export class LoginService implements ILoginService {
     }
 
     private async generateToken(customer: CustomerOutputLean): Promise<string> {
+        // 1. Recupera o segredo e o tempo de expiração configurado
         const { SECRET, EXPIRES_IN } = retrievesSecretAndExpiresIn();
 
-        const token = jwt.sign({ roles: customer.roles }, SECRET, {
-            subject: String(customer._id),
-            expiresIn: EXPIRES_IN as SignOptions["expiresIn"]
-        });
+        // 2. Valida e estreita EXPIRES_IN fora do objeto de opções
+        const normalizedExpiresIn: SignOptions["expiresIn"] | undefined =
+            typeof EXPIRES_IN === "number"
+                ? EXPIRES_IN
+                : typeof EXPIRES_IN === "string" && EXPIRES_IN.trim().length > 0
+                  ? (EXPIRES_IN.trim() as NonNullable<SignOptions["expiresIn"]>)
+                  : undefined;
 
-        return token;
+        // 3. Monta as opções sem incluir a chave `expiresIn` quando for `undefined`
+        //    (evita conflito com `exactOptionalPropertyTypes: true`)
+        const signOptions: SignOptions = {
+            subject: String(customer._id),
+            ...(normalizedExpiresIn !== undefined ? { expiresIn: normalizedExpiresIn } : {}),
+        };
+
+        // 4. Assina o JWT usando o payload e o segredo
+        return jwt.sign({ roles: customer.roles }, SECRET, signOptions);
     }
 }

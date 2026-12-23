@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from "express";
-import type { IContactCreateService } from '../../services/contact/contact-create-service.ts';
+import type { IContactCreateService } from '../../services/contacts/contact-create-service.ts';
 
 export class ContactCreateController {
 
