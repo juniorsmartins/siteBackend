@@ -26,8 +26,7 @@ npm install @langchain/
 
 # instala e fornece um servidor de desenvolvimento local (servidor agente) que conecta seu agente ao LangSmith Studio. 
 npx @langchain/langgraph-cli
-
-# aciona o servidor agente para conectar seu agente ao LangSmith Studio
+# aciona o servidor agente para conectar seu agente ao LangSmith Studio. Precisa ter posto isso "langgraph:serve": "npx @langchain/langgraph-cli@latest dev" no scripts do package.json
 npx @langchain/langgraph-cli dev
 
 ```

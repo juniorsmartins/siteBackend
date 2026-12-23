@@ -83,7 +83,7 @@ export const examplePrompt = () => {
             ],
             frontend: ["JavaScript", "TypeScript", "React", "Vite", "HTML", "CSS", "Axios"],
             backend: ["JavaScript", "TypeScript", "Node.js", "Express", "Zod", "Multer", "Cors"],
-            database: ["MongoDB", "PostgreSQL", "MySQL", "Redis", "Neo4j"],
+            database: ["MongoDB", "PostgreSQL", "Redis", "Neo4j"],
             devops: ["Docker", "Kubernetes", "CI/CD", "Git", "GitHub", "Grafana", "Prometheus"],
             quality_assurance: ["Supertest", "Vitest", "Playwright"],
             cloud: ["Vercel", "MongoDB Atlas"],
