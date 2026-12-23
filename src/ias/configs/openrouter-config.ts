@@ -48,9 +48,12 @@ export type OpenRouterRespServiceConfig = {
 
 // Lista de modelos de IA disponíveis para uso com o OpenRouter. Máximo recomendado: 3 modelos por solicitação.
 export const AI_MODELS: string[] = [
-  'prime-intellect/intellect-4:free',
-  'nvidia/nemotron-3.5-super-vl:free',
-  'recursive/flint-v1.1:free'
+    'nvidia/nemotron-3.5-super-vl:free',
+    'nvidia/nemotron-3.5-lightning:free',
+    'google/gemma-4-31b-it:free'
+//   'prime-intellect/intellect-4:free',
+//   'nvidia/nemotron-3.5-super-vl:free',
+//   'recursive/flint-v1.1:free'
 ];
 
 export const buildDevSystemPrompt: string =  

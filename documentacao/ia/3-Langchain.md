@@ -1,16 +1,20 @@
 # LangChain.js
 
-+ Deep Agents: é uma plataforma que engloba agentes - planejamento, subagentes, ferramentas de sistema de arquivos e gerenciamento de contexto, tudo isso baseado no LangGraph.
+**Deep Agents**: é uma plataforma que engloba agentes - planejamento, subagentes, ferramentas de sistema de arquivos e gerenciamento de contexto, tudo isso baseado no LangGraph.
 
-+ LangChain.js: fornece ferramentas de código aberto e independentes de modelo para a criação de agentes. É um framework em JavaScript/TypeScript usado para construir aplicações com modelos de linguagem (LLMs), facilitando a integração com diferentes provedores de IA (como a própria OpenRouter), fontes de dados externas (bancos vetoriais, APIs, documentos) e o encadeamento de fluxos complexos em etapas (chains e agentes).
+**LangChain.js**: fornece ferramentas de código aberto e independentes de modelo para a criação de agentes. É um framework em JavaScript/TypeScript usado para construir aplicações com modelos de linguagem (LLMs), facilitando a integração com diferentes provedores de IA (como a própria OpenRouter), fontes de dados externas (bancos vetoriais, APIs, documentos) e o encadeamento de fluxos complexos em etapas (chains e agentes).
 
-+ LangGraph: é uma estrutura de orquestração de baixo nível e um ambiente de execução para agentes de longa duração e com estado. Você define fluxos de trabalho como grafos de estado compartilhado, nós e arestas, e pode combinar etapas determinísticas com etapas orientadas por LLM no mesmo grafo.
+**LangGraph**: é uma estrutura de orquestração de baixo nível e um ambiente de execução para agentes de longa duração e com estado. Você define fluxos de trabalho como grafos de estado compartilhado, nós e arestas, e pode combinar etapas determinísticas com etapas orientadas por LLM no mesmo grafo.
 
-    - State: um instantâneo compartilhado da aplicação. Geralmente um esquema tipado.
-    - Nodes: funções que leem o estado, executam tarefas e retornam atualizações.
-    - Edges: transições fixas ou condicionais que determinam o próximo nó.
+    + State: um instantâneo compartilhado da aplicação. Geralmente um esquema tipado.
+    + Nodes: funções que leem o estado, executam tarefas e retornam atualizações.
+    + Edges: transições fixas ou condicionais que determinam o próximo nó.
 
-+ LangSmith: é a plataforma independente de framework para testar, implantar, monitorar e aprimorar seus agentes.
+    + Memory: memória de curto prazo (MongoDBSaver / PostgresSaver); memória de longo prazo (MongoDBStore / PostgresStore).
+        - MongoDBSaver / PostgresSaver: usado para retomar contexto de conversa. Conversas dentro de uma thread.
+        - MongoDBStore / PostgresStore: usado para armazenar preferências do usuário. Informações entre threads/sessões.
+
+**LangSmith**: é a plataforma independente de framework para testar, implantar, monitorar e aprimorar seus agentes.
 
 
 ### Comandos
@@ -28,6 +32,11 @@ npm install @langchain/
 npx @langchain/langgraph-cli
 # aciona o servidor agente para conectar seu agente ao LangSmith Studio. Precisa ter posto isso "langgraph:serve": "npx @langchain/langgraph-cli@latest dev" no scripts do package.json
 npx @langchain/langgraph-cli dev
+
+# Instala o checkpointer (persistência de curto prazo) e store (memória de longo prazo) do LangGraph baseados em PostgreSQL.
+npm install @langchain/langgraph-checkpoint-postgres
+# Instala o checkpointer e store do LangGraph baseados em MongoDB.
+npm install @langchain/langgraph-checkpoint-mongodb
 
 ```
 
@@ -55,8 +64,13 @@ START
 9. [Langgraph.js - Modelos](https://docs.langchain.com/oss/javascript/langchain/models#google-gemini);
 10. [LangSmith Studio](https://docs.langchain.com/oss/javascript/langchain/studio);
 11. [LangSmith Studio - configuração do langgraph.json](https://docs.langchain.com/langsmith/cli#configuration-file);
-12. []();
-13. []();
-14. []();
-15. []();
+12. [LangGraph - memória](https://docs.langchain.com/oss/javascript/langgraph/add-memory#postgres);
+13. [LangGraph - memória de curto prazo](https://docs.langchain.com/oss/javascript/integrations/memory/mongodb-short-term-memory);
+14. [LangGraph - memória de longo prazo](https://docs.langchain.com/oss/javascript/integrations/memory/mongodb-long-term-memory);
+15. [MongoDB Atlas](https://www.mongodb.com/pt-br/docs/atlas/);
+16. []();
+17. []();
+18. []();
+19. []();
+20. []();
 
