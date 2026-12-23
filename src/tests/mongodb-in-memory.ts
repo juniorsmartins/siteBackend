@@ -15,10 +15,9 @@ export async function connectInMemoryMongoDB(): Promise<void> {
 
 export async function clearInMemoryMongoDB(): Promise<void> {
     if (mongoose.connection.readyState === 1) {
-        const collections = mongoose.connection.collections;
-        for (const key in collections) {
-            await collections[key].deleteMany({});
-        }
+        const collections = Object.values(mongoose.connection.collections);
+        
+        await Promise.all(collections.map(collection => collection.deleteMany({})));
     }
 }
 

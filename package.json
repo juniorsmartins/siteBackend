@@ -11,7 +11,8 @@
     "dev": "node --env-file=.env --inspect --watch src/server.ts",
     "langgraph:serve": "npx @langchain/langgraph-cli@latest dev",
     "test": "node --env-file=.env ./node_modules/vitest/vitest.mjs run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@langchain/core": "^1.5.5",
