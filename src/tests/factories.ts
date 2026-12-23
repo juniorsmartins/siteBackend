@@ -1,6 +1,6 @@
-import { NewsInputData } from "../schemas/news-schema";
-import { ContactInputData } from "../schemas/contact-schema";
-import { CustomerInputData } from "../schemas/customer-schema";
+import { type NewsInputData } from "../schemas/news-schema.ts";
+import { type ContactInputData } from "../schemas/contact-schema.ts";
+import { type CustomerInputData } from "../schemas/customer-schema.ts";
 import jwt from "jsonwebtoken";
 import { retrievesSecretAndExpiresIn } from "../configs/auth-config.ts";
 import { CUSTOMER_ROLES } from "../constants/customer-constants.ts";
