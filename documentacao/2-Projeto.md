@@ -202,6 +202,20 @@ npm audit fix --force
 
 # para ver o link do site oficial ou repositório da biblioteca instalada no package.json (ex: deepagents)
 npm view deepagents homepage repository
+
+# adicione esse script no package.json ("typecheck": "tsc --noEmit")
+# acione verificação de tipagem para saber quantos erros existem
+ npm run typecheck
+# Diagnóstico de tempo/arquivos no typecheck
+npx tsc --noEmit --extendedDiagnostics
+
+# Lista o que está defasado sem alterar package.json nem package-lock.json
+# Verifica quais pacotes têm updates menores/patches sem forçar major
+npm outdated
+
+# Atualiza apenas os tipos do Node em uma etapa isolada (exemplo)
+npm install -D @types/node@latest
+
 ```
 
 
