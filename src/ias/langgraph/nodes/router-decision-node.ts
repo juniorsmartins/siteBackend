@@ -1,40 +1,50 @@
+import { type BaseMessage } from "langchain";
+import { getAgent } from "../agents.ts";
+import { AGENT_ROUTES, type AgentRoute } from "../constants.ts";
+import { routerDecisionSystemPrompt } from "../prompts.ts";
+import { stateSchema } from "../graphs.ts";
+import { getEnvironmentVariable } from "../configs.ts";
+import { withTimeout } from '../../../utils/general-utils.ts';
 import { z } from "zod";
-import { llmRouterDecisionModel } from "../models.ts";
-import { SystemMessage } from "@langchain/core/messages";
-import { kortexStateSchema } from "../agent-graph.ts";
-import { routerDecisionPrompt } from "../prompts.ts";
-import { withTimeout } from "../../../utils/general-utils.ts";
-import { AGENT_ROUTES } from "../constants.ts";
 
 // -------------------------------------------------------------------------------
 // NÓ 1: roteador de intenção
 // -------------------------------------------------------------------------------
 
-// Schema do roteador com as rotas. Garante que a decisão do roteador siga um formato estruturado.
-const routerDecisionSchema = z.object({
+const routerDecisionResponseFormat = z.object({
   route: z.enum(AGENT_ROUTES)
     .describe(
       "Rota 'direct' para conceitos gerais e definições; 'db' para acervo de matérias do Kortex News; 'web' para fatos atuais; 'about' para informações institucionais sobre o Kortex News."
     ),
 });
 
-// NÓ 1: Roteador de intenção
-export async function routerDecisionNode(state: typeof kortexStateSchema.State) {
+function sliceRecentMessages(messages: readonly BaseMessage[], maxMessages: number): BaseMessage[] {
+    if (messages.length <= maxMessages) {
+        return [...messages];
+    }
+    return messages.slice(-maxMessages);
+}
 
-    // 3. Acopla o schema ao modelo 
-    const structuredRouter = llmRouterDecisionModel.withStructuredOutput(routerDecisionSchema);
+export async function routerDecisionNode(state: typeof stateSchema.State): Promise<{ route: AgentRoute }> {
+
+    const model = getEnvironmentVariable("GENERAL_AGENT_MODEL");
+    const agent = getAgent("router-decision", model, routerDecisionSystemPrompt, routerDecisionResponseFormat);
+
+    const recentMessages = sliceRecentMessages(state.messages, 10);
 
     try {
         // Enviamos a instrução de sistema + o histórico de mensagens da conversa
-        const decision = await withTimeout(structuredRouter.invoke([
-            new SystemMessage(routerDecisionPrompt),
-            ...state.messages, 
-        ]), 6_000, "routerDecisionNode");
+        const decision = await withTimeout(agent.invoke({
+            messages: [
+                ...recentMessages
+            ]
+        }), 10_000, "routerDecisionNode");
 
-        // Retorna APENAS os campos da prancheta que este nó altera
-        return { route: decision.route };
+        // Retorna APENAS o campo da prancheta que este nó altera
+        return { route: decision.structuredResponse.route };
 
     } catch (error) {
+        console.info("[routerDecisionNode] falha ao decidir rota:", error);
         return { route: "direct" as const };
     }
 }

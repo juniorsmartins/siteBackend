@@ -1,38 +1,33 @@
-import { kortexStateSchema } from "../agent-graph.ts";
-import { llmGeneralModel } from "../models.ts";
-import { SystemMessage, HumanMessage, AIMessage } from "@langchain/core/messages";
-import { editorialAssistantPrompt } from "../prompts.ts";
+import { stateSchema } from "../graphs.ts";
+import { getAgent } from "../agents.ts";
+import { HumanMessage, AIMessage, BaseMessage } from "@langchain/core/messages";
+import { generateSystemPrompt } from "../prompts.ts";
 import { type AgentRoute } from "../constants.ts";
 import { MESSAGES_ERROR } from "../../../errors/messages-error.ts";
+import { getEnvironmentVariable } from "../configs.ts";
+import { withTimeout } from '../../../utils/general-utils.ts';
+import { z } from "zod";
 
 // -------------------------------------------------------------------------------
 // NÓ 3: geração da resposta editorial final usando histórico + contexto recuperado
 // -------------------------------------------------------------------------------
 
-// Helper para converter response.content em string com segurança
-// (em alguns modelos/SDKs, content pode vir como array de blocos em vez de string pura)
-export function extractTextContent(content: unknown): string {
-  if (typeof content === "string") {
-    return content.trim();
-  }
+const generateResponseFormat = z.object({
+    answer: z.string()
+        .trim()
+        .min(1)
+        .describe("Resposta final em pt-BR."),
+});
 
-  if (Array.isArray(content)) {
-    return content
-      .map((part) => {
-        if (typeof part === "string") return part;
-        if (part && typeof part === "object" && "text" in part) {
-          return String((part as { text?: unknown }).text ?? "");
-        }
-        return "";
-      })
-      .join("")
-      .trim();
-  }
-
-  return content ? String(content).trim() : "";
+function sanitizeMessages(messages: readonly BaseMessage[]): BaseMessage[] {
+    return messages.filter((msg) => {
+       if (typeof msg.content === "string") return msg.content.trim().length > 0;
+       if (Array.isArray(msg.content)) return msg.content.length > 0;
+       return false;
+    });
 }
 
-export async function generateNode(state: typeof kortexStateSchema.State) {
+export async function generateNode(state: typeof stateSchema.State) {
 
     const sourceLabels: Record<AgentRoute, string> = {
         db: "Acervo interno da empresa no banco de dados.",
@@ -44,28 +39,27 @@ export async function generateNode(state: typeof kortexStateSchema.State) {
     const route = state.route ?? "direct";
     const sourceLabel = sourceLabels[route];
 
-    // 1. Instrução editorial clara para manter o tom jornalístico e evitar invenções
-    const systemPrompt = new SystemMessage(editorialAssistantPrompt);
-
-    // 2. Mensagem de apoio com o contexto apurado pelo Nó 2A (db) ou Nó 2B (web) ou Nó 2C (about)
     const contextMessage = new HumanMessage(
         `Fonte utilizada: ${sourceLabel}\nRota: ${route}\nPergunta atual: ${state.question}\n\nContexto:\n${
             state.context || MESSAGES_ERROR.IA.NODES.NO_CONTEXT_NEEDED
         }`
     );
 
-    // 3. Invoca o modelo passando histórico + contexto
-    const response = await llmGeneralModel.invoke([
-        systemPrompt,
-        ...state.messages,
-        contextMessage,
-    ]);
+    const historyMessages = sanitizeMessages(state.messages); 
+    const messages = [...historyMessages, contextMessage];
 
-    const answerText = extractTextContent(response.content);
+    const model = getEnvironmentVariable("GENERAL_AGENT_MODEL");
+    const agent = getAgent("generate", model, generateSystemPrompt, generateResponseFormat)
 
-    // 4. Atualiza `answer` (para persistência/API) e anexa `AIMessage` (para o checkpointer)
+    const response = await withTimeout(agent.invoke(
+      { messages }
+    ), 12_000, "generateNode");
+
+    // Extrai string limpa do structuredResponse (nunca o objeto `response` inteiro)
+    const answerText = response?.structuredResponse?.answer?.trim() || MESSAGES_ERROR.IA.NODES.NO_CONTEXT_NEEDED;
+
     return {
         answer: answerText,
-        messages: [new AIMessage(answerText)], // garante que o próximo turno da conversa tenha a resposta do assistente no histórico.
+        messages: [new AIMessage(answerText)]
     };
 }

@@ -1,4 +1,4 @@
-import { llmSearchModel } from './models.ts';
+import { llmSearchModel } from './agents.ts';
 import { SystemMessage, HumanMessage } from 'langchain';
 import { searchWebPrompt } from './prompts.ts';
 import { withTimeout } from '../../utils/general-utils.ts';

@@ -1,4 +1,4 @@
-import { kortexStateSchema } from "../agent-graph.ts";
+import { stateSchema } from "../graphs.ts";
 import { aboutRepository } from "../../../repositories/about-repository.ts";
 import { MESSAGES_ERROR } from "../../../errors/messages-error.ts";
 
@@ -6,10 +6,9 @@ import { MESSAGES_ERROR } from "../../../errors/messages-error.ts";
 // NÓ 2C: busca sobre informações da seção "about" (MongoDB)
 // -------------------------------------------------------------------------------
 
-export async function searchAboutNode(state: typeof kortexStateSchema.State) {
+export async function searchAboutNode(state: typeof stateSchema.State): Promise<{ context: string }> {
 
     try {
-
         const aboutInfo = await aboutRepository.findBySlug("kortex-news");
         if (!aboutInfo) {
             return {
@@ -28,7 +27,7 @@ export async function searchAboutNode(state: typeof kortexStateSchema.State) {
             ? team.map((member) => `- ${member.name} (${member.job_title})`).join("\n")
             : "Não informado.";
 
-        // Serializa o documento para `string` (compatível com `context: z.string()` do kortexStateSchema)
+        // Serializa o documento para `string` (compatível com `context: z.string()` do stateSchema)
         const formattedContext = `
             Portal: ${marketing?.name ?? "Não informado"} (${marketing?.url ?? "Não informado"})
             Slogan: ${marketing?.slogan ?? "Não informado"}
