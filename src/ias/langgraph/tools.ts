@@ -2,41 +2,41 @@ import { llmSearchModel } from './agents.ts';
 import { SystemMessage, HumanMessage } from 'langchain';
 import { searchWebPrompt } from './prompts.ts';
 import { withTimeout } from '../../utils/general-utils.ts';
+import { getEnvironmentVariable } from './configs.ts';
+import { AppError } from '../../errors/app-error.ts';
 
-export interface GoogleWebSearchResult {
+export interface SearchWebResult {
     summary: string;
     sources: Array<{ title: string; uri: string }>;
 }
 
-/**
- * Executa uma pesquisa na web usando o recurso nativo de Grounding do Google Search
- */
-export async function searchWebWithGoogle(question: string): Promise<GoogleWebSearchResult> {
+interface TavilyResponse {
+    results: Array<{ title: string; url: string; content: string }>;
+}
 
-    const response = await withTimeout(llmSearchModel.invoke([
-        new SystemMessage(searchWebPrompt),
-        new HumanMessage(question),
-    ]), 12_000, "searchWebWithGoogle");
+export async function searchWebWithTavily(question: string): Promise<SearchWebResult> {
 
-    // 2. Log temporário de diagnóstico para inspecionar o retorno bruto do SDK
-    console.info("[DEBUG searchWebWithGoogle] response_metadata:", JSON.stringify(response.response_metadata, null, 2));
-    console.info("[DEBUG searchWebWithGoogle] additional_kwargs:", JSON.stringify(response.additional_kwargs, null, 2));
+    const response = await fetch("https://api.tavily.com/search", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${getEnvironmentVariable("TAVILY_API_KEY")}`,
+        },
+        body: JSON.stringify({ query: question, search_depth: "basic", max_results: 5 }),
+        signal: AbortSignal.timeout(12_000), // cancela a requisição se demorar
+    });
 
-    // Extrai o resumo da resposta do modelo em texto
-    const summary = typeof response.content === "string" 
-        ? response.content
-        : JSON.stringify(response.content);
-    
-    // Extrai URLs/títulos de grounding quando disponíveis nos metadados da resposta
-    const metadata = (response.response_metadata as Record<string, any>) ?? {};
-    const chunks: Array<{ web?: { title?: string; uri?: string } }> =
-        metadata?.groundingMetadata?.groundingChunks ?? [];
+    if (!response.ok) {
+        throw new AppError(`Tavily ${response.status}: ${await response.text()}`, response.status);
+    }
 
-    const uniqueSources = chunks.map((chunk) => ({
-        title: chunk.web?.title?.trim() || "Fonte web",
-        uri: chunk.web?.uri?.trim() || "",
-    }))
-    .filter((item) => item.uri.length > 0);
+    const { results } = (await response.json()) as TavilyResponse;
 
-    return { summary, sources: uniqueSources };
+    return {
+        summary: results.length
+            ? results.map((r, i) => `[${i + 1}] ${r.title}: ${r.content}`).join("\n\n")
+            : "Nenhum resultado encontrado na web.",
+            
+        sources: results.map((r) => ({ title: r.title, uri: r.url })),
+    };
 }
