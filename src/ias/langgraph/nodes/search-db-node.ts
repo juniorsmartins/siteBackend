@@ -22,44 +22,46 @@ const keywordResponseFormat = z.object({
 
 export async function searchDbNode(state: typeof stateSchema.State): Promise<{ context: string }> {
 
-    const model = getEnvironmentVariable("GENERAL_AGENT_MODEL");
-    const agent = getAgent("search-database", model, keywordSystemPrompt, keywordResponseFormat);
-
-    const question = state.question?.trim();
+    const question = state.question.trim();
     if (!question) {
         return { context: MESSAGES_ERROR.IA.NODES.QUESTION_NOT_PROVIDED };
     }
-  
-    const result = await withTimeout(agent.invoke({
-        messages: [new HumanMessage(question)]
-    }), 8_000, "searchDbNode");
 
-    const keyword = result?.structuredResponse?.keyword;
-    if (!keyword) {
-        return { context: MESSAGES_ERROR.IA.NODES.KEYWORD_NOT_PROVIDED };
+    try {
+        const model = getEnvironmentVariable("GENERAL_AGENT_MODEL");
+        const agent = getAgent("search-db", model, keywordSystemPrompt, keywordResponseFormat);
+
+        const result = await withTimeout(
+            agent.invoke({ messages: [new HumanMessage(question)] }), 
+            8_000, 
+            "searchDbNode"
+        );
+
+        const keyword = result?.structuredResponse?.keyword;
+        if (!keyword) {
+            return { context: MESSAGES_ERROR.IA.NODES.KEYWORD_NOT_PROVIDED };
+        }
+
+        const [news] = await newsRepository.searchOffsetBased({
+            filters: {
+                conteudo: { $regex: escapeRegex(keyword), $options: "i" }
+            },
+            skipPage: 0,
+            numLimitItemsPerPage: 3,
+        });
+
+        if (!news?.length) {
+            return { context: MESSAGES_ERROR.IA.NODES.NO_REFERENCE_FOUND_IN_DATABASE(keyword) };
+        }
+
+        const context = news.map((item, index) =>
+            `[${index + 1}] ${item.titulo} (${item.editoria})\nResumo: ${item.linhaFina ?? ""}\nTrecho: ${(item.conteudo ?? "").slice(0, 500)}`
+        ).join("\n\n");
+
+        return { context };
+
+    } catch (error) {
+        console.error("[searchDbNode]", error);
+        return { context: MESSAGES_ERROR.IA.NODES.DB_SEARCH_UNAVAILABLE };
     }
-    const safeKeyword = escapeRegex(keyword);
-
-    // 3. Busca usando apenas o filtro de `conteudo` (mais abrangente)
-    const [news] = await newsRepository.searchOffsetBased({
-        filters: {
-            conteudo: { $regex: safeKeyword, $options: "i" }
-        },
-        skipPage: 0,
-        numLimitItemsPerPage: 3,
-    });
-
-    if (!news || news.length === 0) {
-        return { context: MESSAGES_ERROR.IA.NODES.NO_REFERENCE_FOUND_IN_DATABASE(safeKeyword) };
-    }
-
-    // 4. Formata um contexto enxuto para o nó de geração
-    const formattedContext = news.map((news, index) =>
-        `[${index + 1}] ${news.titulo} (${news.editoria})\nResumo: ${
-          news.linhaFina ?? ""
-        }\nTrecho: ${(news.conteudo ?? "").slice(0, 500)}`
-    )
-    .join("\n\n");
-
-    return { context: formattedContext };
 }
