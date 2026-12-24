@@ -1,5 +1,5 @@
-import { kortexStateSchema } from "../agent-graph.ts";
-import { llmGeneralModel } from "../models.ts";
+import { kortexStateSchema } from "../graphs.ts";
+import { llmGeneralModel } from "../agents.ts";
 import { SystemMessage, HumanMessage, AIMessage } from "@langchain/core/messages";
 import { editorialAssistantPrompt } from "../prompts.ts";
 import { type AgentRoute } from "../constants.ts";

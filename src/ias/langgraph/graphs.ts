@@ -1,4 +1,5 @@
 import { StateSchema, MessagesValue, StateGraph, START, END } from "@langchain/langgraph";
+import { buildCheckpointer } from "./memory.ts";
 import { AGENT_ROUTES } from "./constants.ts";
 import { routerDecisionNode } from "./nodes/router-decision-node.ts";
 import { searchDatabaseNode } from "./nodes/search-database-node.ts";
@@ -7,7 +8,6 @@ import { searchAboutNode } from "./nodes/search-about-node.ts";
 import { generateNode } from "./nodes/generate-node.ts";
 import { persistDatabaseNode } from "./nodes/persist-database-node.ts";
 import { z } from "zod";
-import { pipeline } from "stream/promises";
 
 // Estado do grafo:
 // - messages: histórico acumulativo gerenciado pelo checkpointer via MessagesValue
@@ -21,6 +21,8 @@ export const kortexStateSchema = new StateSchema({
   context: z.string().default(""), 
   answer: z.string().default("")
 });
+
+const checkpointer = await buildCheckpointer()
 
 // Montagem do grafo (roteamento condicional + buscas)
 export const kortexGraph = new StateGraph(kortexStateSchema)
@@ -52,4 +54,4 @@ export const kortexGraph = new StateGraph(kortexStateSchema)
   // 5. Persistência e encerramento comuns a todas as rotas
   .addEdge("generate", "persistDatabase")
   .addEdge("persistDatabase", END)
-  .compile();
+  .compile({ checkpointer });

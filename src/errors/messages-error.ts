@@ -43,6 +43,9 @@ export const MESSAGES_ERROR = Object.freeze({
 
     IA: {
         MANDATORY_ENVIRONMENT_VARIABLE: (variable: string) => `Variável de ambiente obrigatória não definida: ${variable}.`,
+        AGENT: {
+            BUILD_ERROR: "Erro ao construir o agente.",
+        },
         NODES: {
             ABOUT_NOT_FOUND: "Nenhuma informação institucional encontrada no banco de dados.",
             ABOUT_UNAVAILABLE: "Não foi possível carregar os dados institucionais no momento.",

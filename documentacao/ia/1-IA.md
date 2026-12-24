@@ -57,8 +57,12 @@
 ### 6. Ecossistema, Frameworks e Protocolos
 
 + MCP (Model Context Protocol): padrão aberto para conexões bidirecionais seguras entre fontes de dados/ferramentas e aplicações de IA através de uma arquitetura cliente-servidor.
+
   - MCP Playwright: integração do framework Playwright para automação e testes web, permitindo que agentes de IA naveguem, preencham formulários e interajam com sites.
+
   - MCP Context7: ferramenta que fornece documentação e exemplos de código atualizados e específicos por versão diretamente aos agentes de codificação.
+
+  - [MCP Paper](https://paper.design/): a função é permitir que agentes de IA leiam e escrevam diretamente em arquivos de design no Paper. Paper é uma ferramenta de design com canvas HTML/CSS, e o "Paper MCP" é um servidor local exposto por seu aplicativo desktop, permitindo que agentes de codificação como Claude Code, Cursor e Codex se conectem através do protocolo MCP. O núcleo é permitir que agentes de IA operem designs diretamente: Leitura: o agente pode capturar telas de design, exportar JSX, ler estruturas HTML/CSS; Escrita: o agente pode escrever código HTML de volta no canvas, gerar layouts e modificar conteúdo; 
 
 + OpenRouter: serviço unificado que oferece acesso a centenas de LLMs por meio de uma única API, gerenciando fallbacks e otimizando custos por requisição.
 
@@ -178,13 +182,14 @@ npm view deepagents homepage repository
 3. WindSurf (baseado no VsCode)
 4. Antigravity (baseado no VsCode): desenvolvida pela Google.
 5. Zed 
+6. [Cmux](https://cmux.com/pt-BR) 
 
 
 ## MCPs (Model Context Protocol)
 
 MCP é um protocolo para conectar LLMs a arquivos, bancos de dados, APIs e automações, entre outros. Pluga a IA em ferramentas e dados.
 
-### MCPs Playwright e Context7
+### Instalação de MCPs
 
 1. Instalação do Playwright
 

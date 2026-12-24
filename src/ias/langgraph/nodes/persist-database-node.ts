@@ -1,4 +1,4 @@
-import { kortexStateSchema } from "../agent-graph.ts";
+import { kortexStateSchema } from "../graphs.ts";
 import { type AnswerInputData } from "../answer-schema.ts";
 import { answerRepository } from "../answer-repository.ts";
 import { type AgentRoute } from "../constants.ts";
