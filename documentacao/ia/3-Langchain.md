@@ -64,13 +64,14 @@ START
 9. [Langgraph.js - Modelos](https://docs.langchain.com/oss/javascript/langchain/models#google-gemini);
 10. [LangSmith Studio](https://docs.langchain.com/oss/javascript/langchain/studio);
 11. [LangSmith Studio - configuração do langgraph.json](https://docs.langchain.com/langsmith/cli#configuration-file);
-12. [LangGraph - memória](https://docs.langchain.com/oss/javascript/langgraph/add-memory#postgres);
-13. [LangGraph - memória de curto prazo](https://docs.langchain.com/oss/javascript/integrations/memory/mongodb-short-term-memory);
-14. [LangGraph - memória de longo prazo](https://docs.langchain.com/oss/javascript/integrations/memory/mongodb-long-term-memory);
-15. [MongoDB Atlas](https://www.mongodb.com/pt-br/docs/atlas/);
-16. []();
+12. [Visão Geral da Memória](https://docs.langchain.com/oss/javascript/concepts/memory#long-term-memory);
+13. [LangGraph - memória](https://docs.langchain.com/oss/javascript/langgraph/add-memory#postgres);
+14. [LangGraph - memória de curto prazo](https://docs.langchain.com/oss/javascript/integrations/memory/mongodb-short-term-memory);
+15. [LangGraph - memória de longo prazo](https://docs.langchain.com/oss/javascript/integrations/memory/mongodb-long-term-memory);
+16. [MongoDB Atlas](https://www.mongodb.com/pt-br/docs/atlas/);
 17. []();
 18. []();
 19. []();
 20. []();
+21. []();
 

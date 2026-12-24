@@ -51,7 +51,9 @@ export const MESSAGES_ERROR = Object.freeze({
             ABOUT_UNAVAILABLE: "Não foi possível carregar os dados institucionais no momento.",
             WEB_SEARCH_UNAVAILABLE: "Não foi possível realizar a pesquisa na Web no momento.",
             NO_REFERENCE_FOUND_IN_DATABASE: (term: string) => `Nenhuma referência encontrada no banco de dados para o termo: ${term}.`,
-            NO_CONTEXT_NEEDED: "Não houve necessidade de buscar contexto."
+            NO_CONTEXT_NEEDED: "Não houve necessidade de buscar contexto.",
+            QUESTION_NOT_PROVIDED: "A pergunta não foi fornecida.",
+            KEYWORD_NOT_PROVIDED: "A palavra-chave não foi fornecida."
         }
     },
 

@@ -15,12 +15,16 @@ export class LangGraphAgentController {
         try {
 
             const { question, thread_id } = request.body;
-            const { threadId, result } = await this.langGraphAgentService.answerQuestion(question, thread_id);
+            const { 
+                threadId, route, question: questionAnswer, answer, result 
+            } = await this.langGraphAgentService.answerQuestion(question, thread_id);
 
             response.status(200).json({ 
-                question, 
-                thread_id: threadId, 
-                result: result
+                threadId,
+                route,
+                question: questionAnswer,
+                answer,
+                result
             });
 
         } catch (error) {

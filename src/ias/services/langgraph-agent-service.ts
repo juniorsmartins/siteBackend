@@ -2,9 +2,13 @@ import { kortexGraph } from "../langgraph/graphs.ts";
 import { HumanMessage } from "@langchain/core/messages";
 import { type AnswerOutputData } from "../langgraph/answer-schema.ts";
 import { answerRepository } from "../langgraph/answer-repository.ts";
+import { type AgentRoute } from "../langgraph/constants.ts";
 
 export interface ITaskResult {
     threadId: string;
+    route: AgentRoute;
+    question: string;
+    answer: string;
     result: unknown;
 }
 
@@ -22,9 +26,9 @@ export class LangGraphAgentService implements ILangGraphAgentService {
         // Executa o grafo com a pergunta atual e o threadId
         const result = await kortexGraph.invoke(
             {
-                messages: [new HumanMessage(question)],
-                question,
                 threadId,
+                question,
+                messages: [new HumanMessage(question)]
             },
             {
                 runName: "kornets-news",
@@ -42,7 +46,10 @@ export class LangGraphAgentService implements ILangGraphAgentService {
 
         return {
             threadId: result.threadId,
-            result: result.answer
+            route: result.route!,
+            question: result.question,
+            answer: result.answer,
+            result: result
         };
     }
 

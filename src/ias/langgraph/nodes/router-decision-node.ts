@@ -1,8 +1,8 @@
 import { type BaseMessage } from "langchain";
 import { getAgent } from "../agents.ts";
 import { AGENT_ROUTES, type AgentRoute } from "../constants.ts";
-import { routerDecisionPrompt } from "../prompts.ts";
-import { kortexStateSchema } from "../graphs.ts";
+import { routerDecisionSystemPrompt } from "../prompts.ts";
+import { stateSchema } from "../graphs.ts";
 import { getEnvironmentVariable } from "../configs.ts";
 import { withTimeout } from '../../../utils/general-utils.ts';
 import { z } from "zod";
@@ -11,7 +11,7 @@ import { z } from "zod";
 // NÓ 1: roteador de intenção
 // -------------------------------------------------------------------------------
 
-const routerDecisionSchema = z.object({
+const routerDecisionResponseFormat = z.object({
   route: z.enum(AGENT_ROUTES)
     .describe(
       "Rota 'direct' para conceitos gerais e definições; 'db' para acervo de matérias do Kortex News; 'web' para fatos atuais; 'about' para informações institucionais sobre o Kortex News."
@@ -25,10 +25,10 @@ function sliceRecentMessages(messages: readonly BaseMessage[], maxMessages: numb
     return messages.slice(-maxMessages);
 }
 
-export async function routerDecisionNode(state: typeof kortexStateSchema.State): Promise<{ route: AgentRoute }> {
+export async function routerDecisionNode(state: typeof stateSchema.State): Promise<{ route: AgentRoute }> {
 
     const model = getEnvironmentVariable("GENERAL_AGENT_MODEL");
-    const agent = getAgent("router-decision", model, routerDecisionPrompt, routerDecisionSchema);
+    const agent = getAgent("router-decision", model, routerDecisionSystemPrompt, routerDecisionResponseFormat);
 
     const recentMessages = sliceRecentMessages(state.messages, 10);
 
