@@ -7,52 +7,43 @@ export interface CheckpointerResources {
     checkpointer: MongoDBSaver;
 }
 
-let cachedResources: CheckpointerResources | null = null;
-let pendingInit: Promise<CheckpointerResources> | null = null;
+let resources: Promise<CheckpointerResources> | null = null;
 
-export async function getCheckpointerResources(): Promise<CheckpointerResources> {
-    // 1. Reutiliza a instância já inicializada no processo
-    if (cachedResources) {
-        return cachedResources;
+async function init(): Promise<CheckpointerResources> {
+    const client = new MongoClient(getEnvironmentVariable("MONGODB_ATLAS_URI"));
+
+    try {
+        await client.connect();
+        const checkpointer = new MongoDBSaver({ client });
+        if (typeof checkpointer.setup === "function") {
+            await checkpointer.setup();
+        }
+        return { client, checkpointer };
+        
+    } catch (error) {
+        // ALTERADO: fecha a conexão se a inicialização falhar.
+        await client.close();
+        throw error;
     }
+}
 
-    // 2. Evita corridas (race conditions) se dois módulos pedirem o checkpointer em simultâneo
-    if (!pendingInit) {
-        pendingInit = (async () => {
-            const uri = getEnvironmentVariable('MONGODB_ATLAS_URI');
-            const client = new MongoClient(uri);
-
-            // 3. Abre e valida a ligação explicitamente antes de configurar índices
-            await client.connect();
-
-            const checkpointer = new MongoDBSaver({ client });
-
-            if (typeof checkpointer.setup === 'function') {
-                await checkpointer.setup();
-            }
-
-            const resources = { client, checkpointer };
-            cachedResources = resources;
-            return resources;
-        })().finally(() => {
-            pendingInit = null;
-        });
-    }
-
-    return pendingInit;
+export function getCheckpointerResources(): Promise<CheckpointerResources> {
+    // Em caso de falha, limpa o cache para permitir nova tentativa.
+    resources ??= init().catch((error) => {
+        resources = null;
+        throw error;
+    });
+    return resources;
 }
 
 export async function buildCheckpointer(): Promise<MongoDBSaver> {
-    const { checkpointer } = await getCheckpointerResources();
-    return checkpointer;
+    return (await getCheckpointerResources()).checkpointer;
 }
 
 export async function closeCheckpointerClient(): Promise<void> {
-    if (!cachedResources) {
-        return;
-    }
+    if (!resources) return;
 
-    const { client } = cachedResources;
-    cachedResources = null;
-    await client.close();
+    const pending = resources;
+    resources = null;
+    await (await pending).client.close();
 }

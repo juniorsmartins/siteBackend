@@ -6,60 +6,47 @@ import { MESSAGES_ERROR } from "../../../errors/messages-error.ts";
 // NÓ 2C: busca sobre informações da seção "about" (MongoDB)
 // -------------------------------------------------------------------------------
 
+const show = (value: unknown) => value || "Não informado";
+
 export async function searchAboutNode(state: typeof stateSchema.State): Promise<{ context: string }> {
 
     try {
-        const aboutInfo = await aboutRepository.findBySlug("kortex-news");
-        if (!aboutInfo) {
+        const about = await aboutRepository.findBySlug("kortex-news");
+        if (!about) {
             return {
                 context: MESSAGES_ERROR.IA.NODES.ABOUT_NOT_FOUND
             }
         }
 
-        const { marketing, policy, contact, location, team, history, business_hours } = aboutInfo;
+        const { marketing, policy, contact, location, team, history, business_hours } = about;
 
-        // Converte arrays de subdocumentos em listas legíveis (economiza tokens vs JSON bruto)
-        const historyText = history?.length
-            ? history.map((item) => `- ${item.year}: ${item.event}`).join("\n")
-            : "Não informado.";
+        const historyText = history?.map((item) => `- ${item.year}: ${item.event}`).join("\n");
 
-        const teamText = team?.length
-            ? team.map((member) => `- ${member.name} (${member.job_title})`).join("\n")
-            : "Não informado.";
+        const teamText = team?.map((member) => `- ${member.name} (${member.job_title})`).join("\n");
 
         // Serializa o documento para `string` (compatível com `context: z.string()` do stateSchema)
-        const formattedContext = `
-            Portal: ${marketing?.name ?? "Não informado"} (${marketing?.url ?? "Não informado"})
-            Slogan: ${marketing?.slogan ?? "Não informado"}
-            Missão: ${marketing?.mission ?? "Não informado"}
+        const context = [
+            `Portal: ${show(marketing?.name)} (${show(marketing?.url)})`,
+            `Slogan: ${show(marketing?.slogan)}`,
+            `Missão: ${show(marketing?.mission)}`,
+            "\nPolíticas Institucionais:",
+            `- Editorial: ${show(policy?.editorial)}`,
+            `- Correções: ${show(policy?.corrections)}`,
+            `- Privacidade: ${show(policy?.privacy)}`,
+            `\nHistória:\n${show(historyText)}`,
+            `\nEquipe:\n${show(teamText)}`,
+            "\nContato:",
+            `- E-mail: ${show(contact?.email)}`,
+            `- WhatsApp: ${show(contact?.whatsapp)}`,
+            "\nLocalização e Horário:",
+            `- Endereço: ${show(location?.address)}, ${show(location?.city)} - ${show(location?.state)} (CEP: ${show(location?.zip_code)})`,
+            `- Horário de funcionamento: ${show(business_hours)}`,
+        ].join("\n");
 
-            Políticas Institucionais:
-            - Editorial: ${policy?.editorial ?? "Não informado"}
-            - Correções: ${policy?.corrections ?? "Não informado"}
-            - Privacidade: ${policy?.privacy ?? "Não informado"}
-
-            História:
-            ${historyText}
-
-            Equipe:
-            ${teamText}
-
-            Contato:
-            - E-mail: ${contact?.email ?? "Não informado"}
-            - WhatsApp: ${contact?.whatsapp ?? "Não informado"}
-
-            Localização e Horário:
-            - Endereço: ${location?.address ?? "Não informado"}, ${location?.city ?? "Não informado"} - ${location?.state ?? "Não informado"} (CEP: ${location?.zip_code ?? "Não informado"})
-            - Horário de funcionamento: ${business_hours ?? "Não informado"}
-        `.trim();
-
-        return {
-            context: formattedContext
-        }
+        return { context }
 
     } catch (error) {
-        return {
-            context: MESSAGES_ERROR.IA.NODES.ABOUT_UNAVAILABLE
-        };
+        console.error("[searchAboutNode]", error);
+        return { context: MESSAGES_ERROR.IA.NODES.ABOUT_UNAVAILABLE };
     }    
 }
