@@ -69,7 +69,7 @@ START
 14. [LangGraph - memória de curto prazo](https://docs.langchain.com/oss/javascript/integrations/memory/mongodb-short-term-memory);
 15. [LangGraph - memória de longo prazo](https://docs.langchain.com/oss/javascript/integrations/memory/mongodb-long-term-memory);
 16. [MongoDB Atlas](https://www.mongodb.com/pt-br/docs/atlas/);
-17. []();
+17. [Tavily - Conecte seu agente de IA à Web](https://docs.tavily.com/?ref_domain=www.google.com&landing=www.tavily.com%2F);
 18. []();
 19. []();
 20. []();
