@@ -23,20 +23,15 @@ export class LangGraphAgentService implements ILangGraphAgentService {
         
         // Executa o grafo com a pergunta atual e o threadId
         const result = await kortexGraph.invoke(
-            { 
+            {
                 userId: customerId,
-                threadId, 
-                question, 
-                messages: [new HumanMessage(question)] 
+                threadId,
+                question,
+                messages: [new HumanMessage(question)]
             },
             {
                 runName: "kortex-news",
-                tags: ["kortex-news", "production"],
-                metadata: { 
-                    user_id: customerId,
-                    thread_id: threadId 
-                },
-                configurable: { thread_id: threadId, userId: customerId }
+                configurable: { thread_id: threadId, user_id: customerId }
             }
         );
 
