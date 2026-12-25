@@ -1,6 +1,5 @@
 import type { Request, Response, NextFunction } from "express";
 import type { ILangGraphAgentService } from "../services/langgraph-agent-service.ts";
-import { threadIdSchemaValidation } from "../validations/ia-validation.ts";
 import { awaitAllCallbacks } from "@langchain/core/callbacks/promises";
 
 export class LangGraphAgentController {
@@ -14,16 +13,17 @@ export class LangGraphAgentController {
     public async agentAction(request: Request, response: Response, next: Function): Promise<void> {
         try {
 
-            const { question, thread_id } = request.body;
-            const { 
-                threadId, route, question: questionAnswer, answer 
-            } = await this.langGraphAgentService.answerQuestion(question, thread_id);
+            const { customer_id, thread_id, question } = request.body;
+
+            const { customerId, threadId, question: questionAnswer, answer, route } = 
+                await this.langGraphAgentService.answerQuestion(question, customer_id, thread_id );
 
             response.status(200).json({ 
+                customerId,
                 threadId,
-                route,
                 question: questionAnswer,
-                answer
+                answer,
+                route
             });
 
         } catch (error) {
@@ -33,23 +33,6 @@ export class LangGraphAgentController {
             // 3. Essencial em ambiente serverless (Vercel): aguarda o envio assíncrono dos logs ao LangSmith
             // antes de a função HTTP encerrar o ciclo de vida.
             await awaitAllCallbacks();
-        }
-    }
-
-    public async findHistoryByThreadId(request: Request, response: Response, next: NextFunction): Promise<void> {
-        try {
-            const { thread_id } = threadIdSchemaValidation.parse(request.params);
-            
-            const history = await this.langGraphAgentService.findHistoryByThreadId(thread_id);
-
-            response.status(200).json({
-                thread_id,
-                total: history.length,
-                history,
-            });
-
-        } catch (error) {
-            next(error);
         }
     }
 }

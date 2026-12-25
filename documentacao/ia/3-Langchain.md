@@ -12,7 +12,18 @@
 
     + Memory: memória de curto prazo (MongoDBSaver / PostgresSaver); memória de longo prazo (MongoDBStore / PostgresStore).
         - MongoDBSaver / PostgresSaver: usado para retomar contexto de conversa. Conversas dentro de uma thread.
+            - Tipos: por invocação, por tópico e sem estado.
+                - Por invocação: Cada chamada começa do zero e herda o ponteiro de verificação da chamada pai para suportar interrupções e execução persistente dentro de uma única chamada.
+                - Por tópico: O estado se acumula ao longo das chamadas na mesma thread. Cada chamada continua de onde a anterior parou.
+                - Sem estado: Sem nenhum ponto de verificação — executa como uma chamada de função simples. Sem interrupções ou execução persistente.
         - MongoDBStore / PostgresStore: usado para armazenar preferências do usuário. Informações entre threads/sessões.
+            - Tipos: semântica, episódica e procedimental.
+                - Semântica: a memória semântica , tanto em humanos quanto em agentes de IA, envolve a retenção de fatos e conceitos específicos. Em humanos, pode incluir informações aprendidas na escola e a compreensão de conceitos e suas relações. Para agentes de IA, a memória semântica é frequentemente usada para personalizar aplicativos, lembrando fatos ou conceitos de interações passadas.
+                    - Perfil: as memórias podem ser um único "perfil" continuamente atualizado, contendo informações bem definidas e específicas sobre um usuário, organização ou outra entidade. Um perfil geralmente é apenas um documento JSON com vários pares de chave-valor que você selecionou para representar seu domínio.
+                    - Coleção: as memórias podem ser uma coleção de documentos que são continuamente atualizados e ampliados ao longo do tempo. Cada memória individual pode ter um escopo mais restrito e ser mais fácil de gerar, o que significa que é menos provável que você perca informações ao longo do tempo. É mais fácil para um LLM gerar novos objetos para novas informações do que conciliar novas informações com um perfil existente. Como resultado, uma coleção de documentos tende a levar a uma maior recuperação de informações posteriormente .
+                - Episódica: a memória episódica , tanto em humanos quanto em agentes de IA, envolve a recordação de eventos ou ações passadas. O artigo da CoALA define isso bem: fatos podem ser registrados na memória semântica, enquanto experiências podem ser registradas na memória episódica. Para agentes de IA, a memória episódica é frequentemente usada para ajudar o agente a lembrar como realizar uma tarefa.
+                - Procedimental: a memória procedural , tanto em humanos quanto em agentes de IA, envolve a memorização das regras utilizadas para executar tarefas. Em humanos, a memória procedural é como o conhecimento internalizado de como realizar tarefas, como andar de bicicleta por meio de habilidades motoras básicas e equilíbrio. 
+            - Métodos: caminho principal (in the hot path) e segundo plano (in the background).
 
 **LangSmith**: é a plataforma independente de framework para testar, implantar, monitorar e aprimorar seus agentes.
 
@@ -37,6 +48,7 @@ npx @langchain/langgraph-cli dev
 npm install @langchain/langgraph-checkpoint-postgres
 # Instala o checkpointer e store do LangGraph baseados em MongoDB.
 npm install @langchain/langgraph-checkpoint-mongodb
+
 
 ```
 
@@ -69,9 +81,16 @@ START
 14. [LangGraph - memória de curto prazo](https://docs.langchain.com/oss/javascript/integrations/memory/mongodb-short-term-memory);
 15. [LangGraph - memória de longo prazo](https://docs.langchain.com/oss/javascript/integrations/memory/mongodb-long-term-memory);
 16. [MongoDB Atlas](https://www.mongodb.com/pt-br/docs/atlas/);
-17. [Tavily - Conecte seu agente de IA à Web](https://docs.tavily.com/?ref_domain=www.google.com&landing=www.tavily.com%2F);
-18. []();
-19. []();
-20. []();
+17. [LangGraph - Memória em subgraphs](https://docs.langchain.com/oss/javascript/langgraph/use-subgraphs);
+18. [LangGraph - workflows](https://docs.langchain.com/oss/javascript/langgraph/workflows-agents);
+19. [LangGraph - persistência](https://docs.langchain.com/oss/javascript/langgraph/persistence);
+20. [LangGraph - store](https://docs.langchain.com/oss/javascript/langgraph/stores);
+
 21. []();
+22. []();
+23. []();
+24. []();
+25. []();
+26. []();
+27. []();
 

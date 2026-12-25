@@ -1,5 +1,5 @@
 import { stateSchema } from "../graphs.ts";
-import { searchWebWithTavily } from "../tools.ts";
+import { webSearchTool } from "../tools.ts";
 import { MESSAGES_ERROR } from "../../../errors/messages-error.ts";
 
 // -------------------------------------------------------------------------------
@@ -14,7 +14,7 @@ export async function searchWebNode(state: typeof stateSchema.State): Promise<{ 
     }
 
     try {
-        const { summary, sources } = await searchWebWithTavily(question);
+        const { summary, sources } = await webSearchTool(question);
 
         const uniqueSources = [...new Map(sources.map((s) => [s.uri, s])).values()];
 

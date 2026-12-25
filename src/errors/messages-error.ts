@@ -56,6 +56,10 @@ export const MESSAGES_ERROR = Object.freeze({
             NO_CONTEXT_NEEDED: "Não houve necessidade de buscar contexto.",
             QUESTION_NOT_PROVIDED: "A pergunta não foi fornecida.",
             KEYWORD_NOT_PROVIDED: "A palavra-chave não foi fornecida."
+        },
+        TOOLS: {
+            TAVILY_LIMIT_REACHED: "Atingido limite de uso do Tavily.",
+            TAVILY_SEARCH_ERROR: (message: unknown) => `Erro na pesquisa do Tavily: ${message}.`
         }
     },
 

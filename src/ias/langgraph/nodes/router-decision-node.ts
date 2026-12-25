@@ -24,8 +24,10 @@ export async function routerDecisionNode(state: typeof stateSchema.State): Promi
 
     try {
         const decision = await withTimeout(
-            agent.invoke({ messages: state.messages.slice(-10) }), 
-            10_000, 
+            agent.invoke(
+                { messages: state.messages.slice(-10) }
+            ), 
+            8_000, 
             "routerDecisionNode"
         );
 

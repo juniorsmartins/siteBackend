@@ -70,6 +70,8 @@
 
 + Transformers.js: versão em JavaScript/TypeScript equivalente à biblioteca Transformers da Hugging Face, permitindo executar modelos pré-treinados diretamente no ecossistema JS.
 
++ Tavily: O cliente oficial em JavaScript e TypeScript para Tavily Search, Extract, Crawl, Map, Research e Feedback.
+
 
 ## TensorFlow.js
 
@@ -131,6 +133,9 @@ npm install deepagents
 npm install @langchain/google
 # instalar o ambiente de execução de orquestração: execução durável, streaming, interação humana e persistência.
 npm install @langchain/langgraph
+
+# instala Tavily para acesso a internet (search, extract, crawl, map, research e feedback)
+npm install @tavily/core
 
 
 # Estrutura
@@ -298,3 +303,7 @@ webServer: {
 19. [Visão geral de DeepAgents](https://docs.langchain.com/oss/python/deepagents/overview);
 20. [Repositório DeepAgents Langchain.js - v1.17.3](https://github.com/langchain-ai/deepagentsjs);
 21. [Integrações do Google com Langchain](https://docs.langchain.com/oss/javascript/integrations/providers/google);
+22. [Tavily - Conecte seu agente de IA à Web](https://docs.tavily.com/?ref_domain=www.google.com&landing=www.tavily.com%2F);
+23. [Tavily - Início rápido](https://docs.tavily.com/sdk/javascript/quick-start?ref_domain=www.google.com&landing=www.tavily.com%2F);
+24. [Tavily - repositório](https://github.com/tavily-ai/tavily-js);
+25. [Tavily - npm](https://www.npmjs.com/package/tavily-mcp);

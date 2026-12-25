@@ -21,6 +21,7 @@
     "@langchain/langgraph-checkpoint-mongodb": "^2.0.0",
     "@langchain/openrouter": "^0.4.31",
     "@openrouter/sdk": "^1.5.286",
+    "@tavily/core": "^1.1.0",
     "@tensorflow/tfjs-node": "4.22",
     "bcrypt": "^6.0.0",
     "cors": "^2.8.6",
