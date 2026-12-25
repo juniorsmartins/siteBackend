@@ -9,6 +9,7 @@ import { generateNode } from "./nodes/generate-node.ts";
 import { z } from "zod";
 
 export const stateSchema = new StateSchema({
+  userId: z.string().optional(),
   threadId: z.string(), 
   route: z.enum(AGENT_ROUTES).optional(),
   question: z.string().default(""),

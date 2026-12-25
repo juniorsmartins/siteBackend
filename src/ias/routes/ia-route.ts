@@ -24,7 +24,6 @@ const langGraphAgentController = new LangGraphAgentController(langGraphAgentServ
 
 iaRouter.post("/", validateSchemaMiddleware(openrouterChatSchemaValidation), iaController.process.bind(iaController));
 iaRouter.post("/agent", validateSchemaMiddleware(langchainAgentSchemaValidation), langchainDeepAgentController.agentAction.bind(langchainDeepAgentController));
-iaRouter.get("/graph/:thread_id", langGraphAgentController.findHistoryByThreadId.bind(langGraphAgentController));
 iaRouter.post("/graph", validateSchemaMiddleware(langgraphAgentSchemaValidation), langGraphAgentController.agentAction.bind(langGraphAgentController));
 
 export { iaRouter };

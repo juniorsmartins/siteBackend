@@ -32,7 +32,9 @@ export async function searchDbNode(state: typeof stateSchema.State): Promise<{ c
         const agent = getAgent("search-db", model, keywordSystemPrompt, keywordResponseFormat);
 
         const result = await withTimeout(
-            agent.invoke({ messages: [new HumanMessage(question)] }), 
+            agent.invoke(
+                { messages: [new HumanMessage(question)] }
+            ), 
             8_000, 
             "searchDbNode"
         );

@@ -2,7 +2,6 @@ import { getEnvironmentVariable } from './configs.ts';
 import { AppError } from '../../errors/app-error.ts';
 import { tavily, TavilyKeylessLimitError } from '@tavily/core';
 import { MESSAGES_ERROR } from '../../errors/messages-error.ts';
-import { withTimeout } from '../../utils/general-utils.ts';
 
 export interface SearchWebResult {
     summary: string;
