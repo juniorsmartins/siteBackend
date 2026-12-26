@@ -20,7 +20,7 @@
     "@langchain/langgraph": "^1.8.2",
     "@langchain/langgraph-checkpoint-mongodb": "^2.0.0",
     "@langchain/openrouter": "^0.4.31",
-    "@openrouter/sdk": "^1.5.286",
+    "@openrouter/sdk": "^1.5.290",
     "@tavily/core": "^1.1.0",
     "@tensorflow/tfjs-node": "4.22",
     "bcrypt": "^6.0.0",
@@ -37,7 +37,7 @@
     "@tensorflow/tfjs-node@4.22.0": true,
     "core-js": false,
     "bcrypt@6.0.0": true,
-    "@openrouter/sdk@1.5.286": true,
+    "@openrouter/sdk@1.5.290": true,
     "mongodb-memory-server@12.1.0": true
   },
   "devDependencies": {
