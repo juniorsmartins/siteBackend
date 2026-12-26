@@ -35,7 +35,7 @@ export async function searchDbNode(state: typeof stateSchema.State): Promise<{ c
             agent.invoke(
                 { messages: [new HumanMessage(question)] }
             ), 
-            8_000, 
+            15_000, 
             "searchDbNode"
         );
 

@@ -20,7 +20,7 @@ const generateResponseFormat = z.object({
         .describe("Resposta final em pt-BR."),
 
     memories: memoriesSchema
-        .describe("Dados que o cliente informou sobre si na pergunta atual. Lista vazia se não houver.")
+        .describe("Dados que o usuário informou sobre si na pergunta atual. Objeto vazio se não houver."),
 });
 
 const sourceLabels: Record<AgentRoute, string> = {
@@ -62,7 +62,7 @@ export async function generateNode(state: typeof stateSchema.State) {
     const answer = response?.structuredResponse?.answer?.trim()
         || MESSAGES_ERROR.IA.NODES.NO_GENERATED_ANSWER;
 
-    await saveCustomerMemory(state.userId, response?.structuredResponse?.memories ?? []);
+    await saveCustomerMemory(state.userId, response?.structuredResponse?.memories ?? {});
 
     return { answer, messages: [new AIMessage(answer)] };
 }

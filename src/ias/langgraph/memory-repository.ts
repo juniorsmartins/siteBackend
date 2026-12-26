@@ -1,17 +1,47 @@
-import { MEMORY_KEYS } from "./constants.ts";
 import { buildStore } from "./memory.ts";
 import { z } from "zod";
 
-export const memoriesSchema = z.array(
-    z.object({
-        key: z.enum(MEMORY_KEYS),
-
-        value: z.string()
+export const memoriesSchema = z.object(
+    {
+        name: z.string()
             .trim()
             .min(1)
-            .max(200)
-    })
+            .max(120)
+            .optional()
+            .describe("O nome do usuário"),
+        
+        age: z.number()
+            .int()
+            .min(0)
+            .max(150)
+            .optional()
+            .describe("A idade do usuário"),
+        
+        profession: z.string()
+            .trim()
+            .min(1)
+            .max(100)
+            .optional()
+            .describe("A profissão do usuário"),
+
+        favoriteSection: z.array(z.string().trim().min(1).max(100))
+            .max(10)
+            .optional()
+            .describe("As editorias de notícias favoritas do usuário"),
+
+        favoriteTopics: z.array(z.string().trim().min(1).max(100))
+            .max(10)
+            .optional()
+            .describe("Os tópicos favoritos do usuário"),
+
+        hobbies: z.array(z.string().trim().min(1).max(100))
+            .max(10)
+            .optional()
+            .describe("Os hobbies do usuário")
+    }
 );
+
+export type CustomerMemories = z.infer<typeof memoriesSchema>;
 
 function namespaceFor(userId?: string): string[] | null {
     if (!userId || userId === "anonymous") {
@@ -21,14 +51,27 @@ function namespaceFor(userId?: string): string[] | null {
     return ["customers", userId.replaceAll("%", "%25").replaceAll(".", "%2E")];
 }
 
-export async function saveCustomerMemory(userId: string | undefined, memories: z.infer<typeof memoriesSchema>): Promise<void> {
+export async function saveCustomerMemory(userId: string | undefined, memories: CustomerMemories): Promise<void> {
     const namespace = namespaceFor(userId);
-    if (!namespace || !memories.length) return;
+    if (!namespace) return;
+
+    const entries = Object.entries(memories).filter(
+        ([, value]) => value !== undefined && !(Array.isArray(value) && !value.length)
+    );
+    if (!entries.length) return;
 
     try {
         const store = await buildStore();
-        // A mesma chave é sobrescrita, então a informação fica atualizada.
-        await Promise.all(memories.map(({ key, value }) => store.put(namespace, key, { text: value })));
+
+        await Promise.all(entries.map(async ([key, value]) => {
+            let next: unknown = value;
+
+            if (Array.isArray(value)) {
+                const saved = (await store.get(namespace, key))?.value.value ?? [];
+                next = [...new Set([...saved, ...value])].slice(-10);
+            }
+            await store.put(namespace, key, { value: next });
+        }));
         
     } catch (error) {
         console.error("[saveCustomerMemory]", error);
@@ -41,11 +84,14 @@ export async function loadCustomerMemory(userId?: string): Promise<string> {
 
     try {
         const store = await buildStore();
-        const items = await store.search(namespace, { limit: 10 });
-        return items.map((item) => `- ${item.key}: ${item.value.text}`).join("\n");
+        const items = await store.search(namespace, { limit: 20 });
+
+        return items
+            .map(({ key, value }) => `- ${key}: ${[value.value].flat().join(", ")}`)
+            .join("\n");
 
     } catch (error) {
-        console.error("[loadCustomerMemory]", error); // a resposta segue sem memória
+        console.error("[loadCustomerMemory]", error);
         return "";
     }
 }

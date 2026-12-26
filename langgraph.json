@@ -1,7 +1,7 @@
 {
     "dependencies": ["."],
     "graphs": {
-        "agent": "./src/ias/langgraph/agent-graph.ts:kortexGraph"
+        "agent": "./src/ias/langgraph/graphs.ts:kortexGraph"
     },
     "env": ".env"
 }
