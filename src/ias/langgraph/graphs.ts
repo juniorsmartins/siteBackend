@@ -1,5 +1,5 @@
 import { StateSchema, MessagesValue, StateGraph, START, END } from "@langchain/langgraph";
-import { buildCheckpointer } from "./memory.ts";
+import { buildCheckpointer, buildStore } from "./memory.ts";
 import { AGENT_ROUTES } from "./constants.ts";
 import { routerDecisionNode } from "./nodes/router-decision-node.ts";
 import { searchDbNode } from "./nodes/search-db-node.ts";
@@ -19,6 +19,7 @@ export const stateSchema = new StateSchema({
 });
 
 const checkpointer = await buildCheckpointer();
+const store = await buildStore();
 
 export const kortexGraph = new StateGraph(stateSchema)
 
@@ -39,4 +40,4 @@ export const kortexGraph = new StateGraph(stateSchema)
   .addEdge("searchWeb", "generate")
   .addEdge("searchAbout", "generate")
   .addEdge("generate", END)
-  .compile({ checkpointer });
+  .compile({ checkpointer, store });
