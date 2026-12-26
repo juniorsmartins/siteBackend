@@ -216,6 +216,10 @@ npm outdated
 # Atualiza apenas os tipos do Node em uma etapa isolada (exemplo)
 npm install -D @types/node@latest
 
+# instala globalmente o pacote ntl (Node Task List), um utilitário de linha de comando que abre um menu interativo no terminal para listar e executar os scripts definidos no package.json do projeto. (a opção -g faz instalar para todo o sistema)
+npm install -g ntl
+# abre o menu interativo de scripts do diretório atual. Lista os scripts do package.json
+ntl
 ```
 
 
