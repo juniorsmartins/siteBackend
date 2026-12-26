@@ -1,6 +1,7 @@
+import { type LangGraphRunnableConfig } from "@langchain/langgraph";
+import { HumanMessage, AIMessage } from "@langchain/core/messages";
 import { stateSchema } from "../graphs.ts";
 import { getAgent } from "../agents.ts";
-import { HumanMessage, AIMessage } from "@langchain/core/messages";
 import { generateSystemPrompt } from "../prompts.ts";
 import { type AgentRoute } from "../constants.ts";
 import { MESSAGES_ERROR } from "../../../errors/messages-error.ts";
@@ -30,11 +31,11 @@ const sourceLabels: Record<AgentRoute, string> = {
     about: "Informações institucionais sobre a empresa."
 };
 
-export async function generateNode(state: typeof stateSchema.State) {
+export async function generateNode(state: typeof stateSchema.State, config: LangGraphRunnableConfig) {
 
     const route = state.route ?? "direct";
 
-    const memory = await loadCustomerMemory(state.userId);
+    const memory = await loadCustomerMemory(config.store, state.userId);
 
     const contextMessage = new HumanMessage(
         `Fonte utilizada: ${sourceLabels[route]}\nRota: ${route}\nPergunta atual: ${state.question}\n\nContexto:\n${
@@ -62,7 +63,7 @@ export async function generateNode(state: typeof stateSchema.State) {
     const answer = response?.structuredResponse?.answer?.trim()
         || MESSAGES_ERROR.IA.NODES.NO_GENERATED_ANSWER;
 
-    await saveCustomerMemory(state.userId, response?.structuredResponse?.memories ?? {});
+    await saveCustomerMemory(config.store, state.userId, response?.structuredResponse?.memories ?? {});
 
     return { answer, messages: [new AIMessage(answer)] };
 }

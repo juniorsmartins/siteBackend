@@ -9,7 +9,7 @@
   "scripts": {
     "start": "node --env-file=.env --watch src/server.ts",
     "dev": "node --env-file=.env --inspect --watch src/server.ts",
-    "langgraph:serve": "npx @langchain/langgraph-cli@latest dev",
+    "langgraph:serve": "langgraphjs dev",
     "test": "node --env-file=.env ./node_modules/vitest/vitest.mjs run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit"
@@ -41,6 +41,7 @@
     "mongodb-memory-server@12.1.0": true
   },
   "devDependencies": {
+    "@langchain/langgraph-cli": "^1.10.3",
     "@types/bcrypt": "^6.0.0",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",

@@ -39,10 +39,10 @@ npm install @langchain/langgraph
 # instala o pacote oficial unificado de integração do LangChain.js com modelos e serviços do Google.
 npm install @langchain/
 
-# instala e fornece um servidor de desenvolvimento local (servidor agente) que conecta seu agente ao LangSmith Studio. 
-npx @langchain/langgraph-cli
-# aciona o servidor agente para conectar seu agente ao LangSmith Studio. Precisa ter posto isso "langgraph:serve": "npx @langchain/langgraph-cli@latest dev" no scripts do package.json
-npx @langchain/langgraph-cli dev
+# instala a CLI oficial de desenvolvimento/operação do LangGraph como dependência de desenvolvimento. Subir ambiente local do grafo: permite rodar um servidor local de desenvolvimento para testar seus grafos (como o kortexGraph) com hot reload e inspeção de estado/threads. (adiciona esse script no package.json: "langgraph:serve": "langgraphjs dev")
+npm install -D @langchain/langgraph-cli
+# aciona o servidor do LangSmith
+npm run langgraph:serve
 
 # Instala o checkpointer (persistência de curto prazo) e store (memória de longo prazo) do LangGraph baseados em PostgreSQL.
 npm install @langchain/langgraph-checkpoint-postgres

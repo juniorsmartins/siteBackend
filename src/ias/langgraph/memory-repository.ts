@@ -1,4 +1,4 @@
-import { buildStore } from "./memory.ts";
+import { type BaseStore } from "@langchain/langgraph";
 import { z } from "zod";
 
 export const memoriesSchema = z.object(
@@ -51,9 +51,12 @@ function namespaceFor(userId?: string): string[] | null {
     return ["customers", userId.replaceAll("%", "%25").replaceAll(".", "%2E")];
 }
 
-export async function saveCustomerMemory(userId: string | undefined, memories: CustomerMemories): Promise<void> {
+export async function saveCustomerMemory(
+    store: BaseStore | undefined, userId: string | undefined, memories: CustomerMemories
+): Promise<void> {
+
     const namespace = namespaceFor(userId);
-    if (!namespace) return;
+    if (!namespace || !store) return;
 
     const entries = Object.entries(memories).filter(
         ([, value]) => value !== undefined && !(Array.isArray(value) && !value.length)
@@ -61,8 +64,6 @@ export async function saveCustomerMemory(userId: string | undefined, memories: C
     if (!entries.length) return;
 
     try {
-        const store = await buildStore();
-
         await Promise.all(entries.map(async ([key, value]) => {
             let next: unknown = value;
 
@@ -78,12 +79,12 @@ export async function saveCustomerMemory(userId: string | undefined, memories: C
     }
 }
 
-export async function loadCustomerMemory(userId?: string): Promise<string> {
+export async function loadCustomerMemory(store: BaseStore | undefined, userId?: string): Promise<string> {
+
     const namespace = namespaceFor(userId);
-    if (!namespace) return "";
+    if (!namespace || !store) return "";
 
     try {
-        const store = await buildStore();
         const items = await store.search(namespace, { limit: 20 });
 
         return items
