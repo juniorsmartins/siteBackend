@@ -2,6 +2,12 @@
 
 **MCP**: é um protocolo para conectar LLMs a arquivos, bancos de dados, APIs e automações, entre outros. Pluga a IA em ferramentas e dados.
 
+  - MCP Playwright: integração do framework Playwright para automação e testes web, permitindo que agentes de IA naveguem, preencham formulários e interajam com sites.
+
+  - MCP Context7: ferramenta que fornece documentação e exemplos de código atualizados e específicos por versão diretamente aos agentes de codificação.
+
+  - [MCP Paper](https://paper.design/): a função é permitir que agentes de IA leiam e escrevam diretamente em arquivos de design no Paper. Paper é uma ferramenta de design com canvas HTML/CSS, e o "Paper MCP" é um servidor local exposto por seu aplicativo desktop, permitindo que agentes de codificação como Claude Code, Cursor e Codex se conectem através do protocolo MCP. O núcleo é permitir que agentes de IA operem designs diretamente: Leitura: o agente pode capturar telas de design, exportar JSX, ler estruturas HTML/CSS; Escrita: o agente pode escrever código HTML de volta no canvas, gerar layouts e modificar conteúdo; 
+
 
 ## Instalação de MCPs
 
@@ -65,8 +71,14 @@ webServer: {
 ## Referências
 
 1. [Awesome MCP Servers - coleção](https://mcpservers.org/pt-BR/);
-2. []();
-3. []();
+2. [Repositório Punkpeye - coleção de MCPs](https://github.com/punkpeye/awesome-mcp-servers);
+2. [Introdução ao Protocolo de Contexto do Modelo - MCP](https://www.anthropic.com/news/model-context-protocol);
+3. [Construa um servidor MCP](https://modelcontextprotocol.io/docs/2026-07-28/develop/build-server);
+4. [MCP Playwright](https://playwright.dev/docs/intro);
+5. [MCP Context7](https://context7.com/);
+6. [MCP Langchain](https://docs.langchain.com/use-these-docs);
+2. [npm - Filesystem MCP Server](https://www.npmjs.com/package/@modelcontextprotocol/server-filesystem);
+3. [Langchain - Conecte-se aos servidores MCP](https://docs.langchain.com/langsmith/javascript/managed-agents-mcp-connectors);
 4. []();
 5. []();
 6. [](); 

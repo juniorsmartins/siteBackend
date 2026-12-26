@@ -1,5 +1,5 @@
 import { stateSchema } from "../graphs.ts";
-import { webSearchTool } from "../tools.ts";
+import { webSearchTool } from "../tools/tools.ts";
 import { MESSAGES_ERROR } from "../../../errors/messages-error.ts";
 
 // -------------------------------------------------------------------------------

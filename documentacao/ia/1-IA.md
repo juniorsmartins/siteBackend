@@ -58,12 +58,6 @@
 
 + MCP (Model Context Protocol): padrão aberto para conexões bidirecionais seguras entre fontes de dados/ferramentas e aplicações de IA através de uma arquitetura cliente-servidor.
 
-  - MCP Playwright: integração do framework Playwright para automação e testes web, permitindo que agentes de IA naveguem, preencham formulários e interajam com sites.
-
-  - MCP Context7: ferramenta que fornece documentação e exemplos de código atualizados e específicos por versão diretamente aos agentes de codificação.
-
-  - [MCP Paper](https://paper.design/): a função é permitir que agentes de IA leiam e escrevam diretamente em arquivos de design no Paper. Paper é uma ferramenta de design com canvas HTML/CSS, e o "Paper MCP" é um servidor local exposto por seu aplicativo desktop, permitindo que agentes de codificação como Claude Code, Cursor e Codex se conectem através do protocolo MCP. O núcleo é permitir que agentes de IA operem designs diretamente: Leitura: o agente pode capturar telas de design, exportar JSX, ler estruturas HTML/CSS; Escrita: o agente pode escrever código HTML de volta no canvas, gerar layouts e modificar conteúdo; 
-
 + OpenRouter: serviço unificado que oferece acesso a centenas de LLMs por meio de uma única API, gerenciando fallbacks e otimizando custos por requisição.
 
 + TensorFlow.js: biblioteca JavaScript para treinar e executar modelos de Aprendizado de Máquina no navegador web e em Node.js.
@@ -201,27 +195,22 @@ npm view deepagents homepage repository
 ## Referências
 
 1. [Livro1: Aprenda Tensorflow](https://images-na.ssl-images-amazon.com/images/I/61zJPZMV1yL._AC_UL600_SR600,600_.jpg);
-2. [Introdução ao Protocolo de Contexto do Modelo - MCP](https://www.anthropic.com/news/model-context-protocol);
-3. [Construa um servidor MCP](https://modelcontextprotocol.io/docs/2026-07-28/develop/build-server);
-4. [MCP Playwright](https://playwright.dev/docs/intro);
-5. [MCP Context7](https://context7.com/);
-6. [MCP Langchain](https://docs.langchain.com/use-these-docs);
-7. [Hugging Face](https://huggingface.co/);
-8. [Ollama](https://ollama.com/);
-9. [Machine Learning Compilation](https://mlc.ai/);
-10. [Open Router](https://openrouter.ai/);
-11. [Configuração de OpenRouter](https://openrouter.ai/docs/quickstart#using-the-client-sdks);
-12. [Configuração de OpenRouter](https://openrouter.ai/docs/api/api-reference/responses/create-a-response);
-13. [Ranking de modelos](https://openrouter.ai/models);
-14. [Tensorflow.js](https://www.tensorflow.org/js?hl=pt-br);
-15. [Transformers.js](https://huggingface.co/docs/transformers.js/index);
-16. [LangChain.js](https://docs.langchain.com/oss/javascript/langchain/overview);
-17. [DeepAgents LangChain.js](https://docs.langchain.com/oss/javascript/langchain/quickstart#deep-agents);
-18. [Memória persistente para DeepAgents](https://docs.langchain.com/oss/javascript/deepagents/memory);
-19. [Visão geral de DeepAgents](https://docs.langchain.com/oss/python/deepagents/overview);
-20. [Repositório DeepAgents Langchain.js - v1.17.3](https://github.com/langchain-ai/deepagentsjs);
-21. [Integrações do Google com Langchain](https://docs.langchain.com/oss/javascript/integrations/providers/google);
-22. [Tavily - Conecte seu agente de IA à Web](https://docs.tavily.com/?ref_domain=www.google.com&landing=www.tavily.com%2F);
-23. [Tavily - Início rápido](https://docs.tavily.com/sdk/javascript/quick-start?ref_domain=www.google.com&landing=www.tavily.com%2F);
-24. [Tavily - repositório](https://github.com/tavily-ai/tavily-js);
-25. [Tavily - npm](https://www.npmjs.com/package/tavily-mcp);
+2. [Hugging Face](https://huggingface.co/);
+3. [Ollama](https://ollama.com/);
+4. [Machine Learning Compilation](https://mlc.ai/);
+5. [Open Router](https://openrouter.ai/);
+6. [Configuração de OpenRouter](https://openrouter.ai/docs/quickstart#using-the-client-sdks);
+7. [Configuração de OpenRouter](https://openrouter.ai/docs/api/api-reference/responses/create-a-response);
+8. [Ranking de modelos](https://openrouter.ai/models);
+9. [Tensorflow.js](https://www.tensorflow.org/js?hl=pt-br);
+10. [Transformers.js](https://huggingface.co/docs/transformers.js/index);
+11. [LangChain.js](https://docs.langchain.com/oss/javascript/langchain/overview);
+12. [DeepAgents LangChain.js](https://docs.langchain.com/oss/javascript/langchain/quickstart#deep-agents);
+13. [Memória persistente para DeepAgents](https://docs.langchain.com/oss/javascript/deepagents/memory);
+14. [Visão geral de DeepAgents](https://docs.langchain.com/oss/python/deepagents/overview);
+15. [Repositório DeepAgents Langchain.js - v1.17.3](https://github.com/langchain-ai/deepagentsjs);
+16. [Integrações do Google com Langchain](https://docs.langchain.com/oss/javascript/integrations/providers/google);
+17. [Tavily - Conecte seu agente de IA à Web](https://docs.tavily.com/?ref_domain=www.google.com&landing=www.tavily.com%2F);
+18. [Tavily - Início rápido](https://docs.tavily.com/sdk/javascript/quick-start?ref_domain=www.google.com&landing=www.tavily.com%2F);
+19. [Tavily - repositório](https://github.com/tavily-ai/tavily-js);
+20. [Tavily - npm](https://www.npmjs.com/package/tavily-mcp);
