@@ -48,9 +48,8 @@ npm run langgraph:serve
 npm install @langchain/langgraph-checkpoint-postgres
 # Instala o checkpointer e store do LangGraph baseados em MongoDB.
 npm install @langchain/langgraph-checkpoint-mongodb
-
-
 ```
+
 
 ## Fluxo do Agente
 
