@@ -38,7 +38,8 @@
     "core-js": false,
     "bcrypt@6.0.0": true,
     "@openrouter/sdk@1.5.290": true,
-    "mongodb-memory-server@12.1.0": true
+    "mongodb-memory-server@12.1.0": true,
+    "esbuild@0.28.2": true
   },
   "devDependencies": {
     "@langchain/langgraph-cli": "^1.10.3",

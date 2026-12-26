@@ -282,5 +282,5 @@ error-handler.ts
 
 ## Referências
 
-1. [Depurando Noed.js](https://nodejs.org/learn/getting-started/debugging);
+1. [Depurando Node.js](https://nodejs.org/learn/getting-started/debugging);
 2. []();

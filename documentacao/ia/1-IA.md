@@ -180,14 +180,25 @@ npm view deepagents homepage repository
 ```
 
 
-## IDEs IA First
+## IDEs (Integrated Development Environment — Ambiente de Desenvolvimento Integrado)
+
+**Descrição**: é um ambiente construído para humanos escreverem, depurarem e compilarem código manualmente. Mesmo quando possui plugins de IA (como Copilot), a interface e o fluxo de trabalho são centrados no editor de texto, na árvore de arquivos e no terminal operados pelo desenvolvedor.
 
 1. VsCode
-2. Cursor (baseado no VsCode)
-3. WindSurf (baseado no VsCode)
-4. Antigravity (baseado no VsCode): desenvolvida pela Google.
+2. WindSurf (baseado no VsCode)
+3. Antigravity (baseado no VsCode): desenvolvida pela Google.
+4. Intellij IDEA
 5. Zed 
-6. [Cmux](https://cmux.com/pt-BR) 
+
+
+## ADEs (Agentic Development Environment — Ambiente de Desenvolvimento Agêntico)
+
+**Descrição**: é uma evolução recente de ambientes projetados especificamente para orquestrar agentes autônomos de IA. Em vez de focar apenas na digitação linha a linha, a interface do ADE prioriza o gerenciamento de múltiplos agentes em paralelo, planejamento de tarefas, execução autônoma em terminais/sandboxes, revisão de diffs gerados por IA e integração nativa com protocolos de ferramentas (como MCP).
+
+1. Cursor (baseado no VsCode)
+2. [T3 Codes](https://t3.codes/pt-br);
+3. [Codex](https://chatgpt.com/pt-BR/codex/);
+4. [Cmux](https://cmux.com/pt-BR);
 
 
 ## MCPs (Model Context Protocol)
