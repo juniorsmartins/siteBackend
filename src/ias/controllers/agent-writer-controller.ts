@@ -11,7 +11,8 @@ export class AgentWriterController {
 
     public async writer(request: Request, response: Response, next: NextFunction): Promise<void> {
         try {
-            const result = await this.agentWriterService.writer();
+            const briefing = request.body;
+            const result = await this.agentWriterService.writer(briefing);
 
             response.status(200).json({ result });
 

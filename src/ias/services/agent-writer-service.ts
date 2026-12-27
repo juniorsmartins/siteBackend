@@ -1,11 +1,13 @@
+import { type JournalisticBriefing } from "../validations/writer-validation.ts";
+
 export interface IAgentWriterService {
-    writer(): Promise<string>;
+    writer(briefing: JournalisticBriefing): Promise<JournalisticBriefing>;
 }
 
 export class AgentWriterService implements IAgentWriterService {
 
-    public async writer(): Promise<string> {
+    public async writer(briefing: JournalisticBriefing): Promise<JournalisticBriefing> {
 
-        return "ok";
+        return briefing;
     }
 }
