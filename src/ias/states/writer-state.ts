@@ -1,7 +1,12 @@
 import { StateSchema, MessagesValue, StateGraph, START, END, Annotation } from "@langchain/langgraph";
 import { z } from "zod";
-import { JournalisticBriefingSchema, type JournalisticBriefing } from "../validations/writer-validation.ts";
+import { JournalisticBriefingSchema, SearchWebSchema, SearchDbSchema } from "../validations/writer-validation.ts";
 
 export const writerStateSchema = new StateSchema({
-    briefing: JournalisticBriefingSchema,
+    userId: z.string().optional(),
+    threadId: z.string(), 
+    briefing: JournalisticBriefingSchema, 
+    searchWeb: SearchWebSchema,
+    searchDb: SearchDbSchema,
+    messages: MessagesValue
 });

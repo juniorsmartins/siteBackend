@@ -2,6 +2,10 @@ import { z } from 'zod';
 import { EDITORIAS } from '../../constants/news-constants.ts';
 import { TYPE_PRODUCT_ENUM, TYPE_LEAD_ENUM, TYPE_TEXT_ENUM, PUBLISHING_PLATFORM_ENUM } from '../constants/writer-constants.ts';
 
+// ============================================
+// SCHEMAs parciais
+// ============================================
+
 const MetadataSchema = z.object({
     tone: z.string()
         .min(3, 'Tone must be at least 3 characters long')
@@ -107,7 +111,18 @@ const AdditionalContextSchema = z.object({
     describe: z
         .string()
         .min(10, 'O contexto adicional precisa ser mais detalhado')
-        .max(1000)
+        .max(600)
+}).strict();
+
+const SourcesWebSchema = z.object({
+    publicationDate: z.string().optional(),
+
+    title: z.string()
+        .min(2, 'O título precisa ter pelo menos 2 caracteres')
+        .max(200, 'O título é muito longo')
+        .optional(),
+
+    url: z.string().optional()
 }).strict();
 
 // ============================================
@@ -131,8 +146,30 @@ export const JournalisticBriefingSchema = z.object({
         .default([])
 }).strict() // Garante que nenhum campo extra seja permitido no objeto principal;
 
+export const WriterSchemaInput = z.object({
+    userId: z.string().optional(),
+    threadId: z.string().optional(), 
+    briefing: JournalisticBriefingSchema
+}).strict();
+
+export const WriterSchemaOutput = z.object({
+    userId: z.string().optional(),
+    threadId: z.string().optional(), 
+    answer: z.string()
+}).strict();
+
+export const SearchWebSchema = z.object({
+    searchWeb: z.array(SourcesWebSchema).optional()
+}).strict();
+
+export const SearchDbSchema = z.object({
+    searchDb: z.string().optional()
+}).strict();
+
 // ============================================
 // TIPOS INFERIDOS (TypeScript)
 // ============================================
 
 export type JournalisticBriefing = z.infer<typeof JournalisticBriefingSchema>;
+export type WriterInput = z.infer<typeof WriterSchemaInput>;
+export type WriterOutput = z.infer<typeof WriterSchemaOutput>;

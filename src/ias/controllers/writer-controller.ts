@@ -1,6 +1,5 @@
 import { type IWriterService } from "../services/writer-service.ts";
 import type { Request, Response, NextFunction } from "express";
-import { type JournalisticBriefing } from "../validations/writer-validation.ts";
 
 export class WriterController {
 
@@ -12,10 +11,11 @@ export class WriterController {
 
     public async writer(request: Request, response: Response, next: NextFunction): Promise<void> {
         try {
-            const briefing: JournalisticBriefing = request.body;
-            const result = await this.writerService.writer(briefing);
+            const { briefing: journalisticBriefing, threadId, userId } = request.body;
 
-            response.status(200).json({ result });
+            const result = await this.writerService.writer(journalisticBriefing, threadId, userId);
+
+            response.status(200).json(result);
 
         } catch (error) {
             next(error);

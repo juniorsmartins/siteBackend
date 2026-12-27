@@ -1,13 +1,21 @@
-import { type JournalisticBriefing } from "../validations/writer-validation.ts";
+import { type JournalisticBriefing, type WriterOutput } from "../validations/writer-validation.ts";
 
 export interface IWriterService {
-    writer(briefing: JournalisticBriefing): Promise<JournalisticBriefing>;
+    writer(briefing: JournalisticBriefing, threadId?: string, userId?: string): Promise<WriterOutput>;
 }
 
 export class WriterService implements IWriterService {
 
-    public async writer(briefing: JournalisticBriefing): Promise<JournalisticBriefing> {
+    public async writer(briefing: JournalisticBriefing, threadId?: string, userId?: string): Promise<WriterOutput> {
 
-        return briefing;
+        const thread_id = threadId?.trim() || crypto.randomUUID();
+        const user_id = userId?.trim() || "anonymous";
+        const answer = "Generated answer"; // Replace this with actual logic to generate the answer
+
+        return {
+            userId: user_id,
+            threadId: thread_id,
+            answer
+        }
     }
 }
