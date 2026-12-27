@@ -37,9 +37,9 @@ const MetadataSchema = z.object({
         message: 'A margem entre min e max deve ser de pelo menos 50 palavras',
         path: ['wordCount', 'max'],
     })
-});
+}).strict();
 
-export const TechniquesSchema = z.object({
+const TechniquesSchema = z.object({
     typeProduct: z.enum(Object.values(TYPE_PRODUCT_ENUM))
         .default(TYPE_PRODUCT_ENUM.NEWS),
 
@@ -48,9 +48,9 @@ export const TechniquesSchema = z.object({
 
     typeText: z.enum(Object.values(TYPE_TEXT_ENUM))
         .default(TYPE_TEXT_ENUM.INVERTED_PYRAMID),
-});
+}).strict();
 
-export const FactsSchema = z.object({
+const FactsSchema = z.object({
     who: z.string()
         .min(3, 'Informe quem são os protagonistas da notícia')
         .max(300, 'Campo "who" muito longo. Considere separar em protagonista/oponente.'),
@@ -74,9 +74,9 @@ export const FactsSchema = z.object({
     how: z.string()
         .min(20, 'O "how" precisa detalhar como o fato se desenrolou')
         .max(1500, 'Campo "how" muito longo. Considere estruturar em subcampos.')
-});
+}).strict();
 
-export const CitationSchema = z.object({
+const CitationSchema = z.object({
     sourceName: z
         .string()
         .min(2, 'Informe o nome da fonte')
@@ -101,14 +101,14 @@ export const CitationSchema = z.object({
         .string()
         .min(10, 'Explique por que essa citação é relevante para a matéria')
         .max(300)
-});
+}).strict();
 
-export const AdditionalContextSchema = z.object({
+const AdditionalContextSchema = z.object({
     describe: z
         .string()
         .min(10, 'O contexto adicional precisa ser mais detalhado')
         .max(1000)
-});
+}).strict();
 
 // ============================================
 // SCHEMA RAIZ
@@ -129,7 +129,7 @@ export const JournalisticBriefingSchema = z.object({
         .max(5, 'Muitos contextos adicionais. Foque nos mais relevantes.')
         .optional()
         .default([])
-});
+}).strict() // Garante que nenhum campo extra seja permitido no objeto principal;
 
 // ============================================
 // TIPOS INFERIDOS (TypeScript)

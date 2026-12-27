@@ -10,8 +10,8 @@ import { langchainAgentSchemaValidation } from "../validations/ia-validation.ts"
 import { LangGraphAgentController } from "../controllers/langgraph-agent-controller.ts";
 import { LangGraphAgentService } from "../services/langgraph-agent-service.ts";
 import { langgraphAgentSchemaValidation } from "../validations/ia-validation.ts";
-import { AgentWriterService } from "../services/agent-writer-service.ts";
-import { AgentWriterController } from "../controllers/agent-writer-controller.ts";
+import { WriterService } from "../services/writer-service.ts";
+import { WriterController } from "../controllers/writer-controller.ts";
 import { JournalisticBriefingSchema } from "../validations/writer-validation.ts";
 
 const iaRouter = Router();
@@ -25,13 +25,13 @@ const langchainDeepAgentController = new LangchainDeepAgentController(langchainD
 const langGraphAgentService = new LangGraphAgentService();
 const langGraphAgentController = new LangGraphAgentController(langGraphAgentService);
 
-const agentWriterService = new AgentWriterService();
-const agentWriterController = new AgentWriterController(agentWriterService);
+const writerService = new WriterService();
+const writerController = new WriterController(writerService);
 
 iaRouter.post("/", validateSchemaMiddleware(openrouterChatSchemaValidation), iaController.process.bind(iaController));
 iaRouter.post("/agent", validateSchemaMiddleware(langchainAgentSchemaValidation), langchainDeepAgentController.agentAction.bind(langchainDeepAgentController));
 iaRouter.post("/graph", validateSchemaMiddleware(langgraphAgentSchemaValidation), langGraphAgentController.agentAction.bind(langGraphAgentController));
-iaRouter.post("/journalism/writer", validateSchemaMiddleware(JournalisticBriefingSchema), agentWriterController.writer.bind(agentWriterController));
+iaRouter.post("/journalism/writer", validateSchemaMiddleware(JournalisticBriefingSchema), writerController.writer.bind(writerController));
 // iaRouter.post("/software/coder", );
 
 export { iaRouter };

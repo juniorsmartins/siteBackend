@@ -1,10 +1,10 @@
 import { type JournalisticBriefing } from "../validations/writer-validation.ts";
 
-export interface IAgentWriterService {
+export interface IWriterService {
     writer(briefing: JournalisticBriefing): Promise<JournalisticBriefing>;
 }
 
-export class AgentWriterService implements IAgentWriterService {
+export class WriterService implements IWriterService {
 
     public async writer(briefing: JournalisticBriefing): Promise<JournalisticBriefing> {
 

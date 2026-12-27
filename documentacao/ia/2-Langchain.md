@@ -27,7 +27,6 @@
 
 **LangSmith**: é a plataforma independente de framework para testar, implantar, monitorar e aprimorar seus agentes.
 
-
 ### Comandos
 ```bash
 # Instala as abstrações base e interfaces fundamentais do ecossistema (mensagens, runnables, tools, esquemas e tipos compartilhados entre pacotes).
@@ -94,8 +93,8 @@ npm install @langchain/langgraph-checkpoint-mongodb
 18. [LangGraph - workflows](https://docs.langchain.com/oss/javascript/langgraph/workflows-agents);
 19. [LangGraph - persistência](https://docs.langchain.com/oss/javascript/langgraph/persistence);
 20. [LangGraph - store](https://docs.langchain.com/oss/javascript/langgraph/stores);
+21. [Definir e atualizar estado - StateSchema](https://docs.langchain.com/oss/javascript/langgraph/graph-api-state);
 
-21. []();
 22. []();
 23. []();
 24. []();
