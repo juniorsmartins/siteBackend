@@ -1,7 +1,7 @@
 import { getAgent } from "../agents.ts";
 import { AGENT_ROUTES, type AgentRoute } from "../constants.ts";
 import { routerDecisionSystemPrompt } from "../prompts.ts";
-import { stateSchema } from "../graphs.ts";
+import { stateSchema } from "../orchestrator-graph.ts";
 import { getEnvironmentVariable } from "../configs.ts";
 import { withTimeout } from "../../../utils/general-utils.ts";
 import { z } from "zod";

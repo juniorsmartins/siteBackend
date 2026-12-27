@@ -1,4 +1,4 @@
-import { stateSchema } from "../graphs.ts";
+import { stateSchema } from "../orchestrator-graph.ts";
 import { aboutRepository } from "../../../repositories/about-repository.ts";
 import { MESSAGES_ERROR } from "../../../errors/messages-error.ts";
 

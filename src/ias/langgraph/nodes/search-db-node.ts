@@ -1,6 +1,6 @@
 import { getAgent } from "../agents.ts";
 import { HumanMessage } from "@langchain/core/messages";
-import { stateSchema } from "../graphs.ts";
+import { stateSchema } from "../orchestrator-graph.ts";
 import { escapeRegex, withTimeout } from "../../../utils/general-utils.ts";
 import { newsRepository } from "../../../repositories/news-repository.ts";
 import { keywordSystemPrompt } from "../prompts.ts";
