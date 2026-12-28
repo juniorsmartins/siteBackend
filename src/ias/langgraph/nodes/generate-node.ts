@@ -1,11 +1,11 @@
 import { type LangGraphRunnableConfig } from "@langchain/langgraph";
 import { HumanMessage, AIMessage } from "@langchain/core/messages";
-import { stateSchema } from "../graphs.ts";
+import { stateSchema } from "../orchestrator-graph.ts";
 import { getAgent } from "../agents.ts";
 import { generateSystemPrompt } from "../prompts.ts";
 import { type AgentRoute } from "../constants.ts";
 import { MESSAGES_ERROR } from "../../../errors/messages-error.ts";
-import { getEnvironmentVariable } from "../configs.ts";
+import { getEnvironmentVariable } from "../../configs/configs.ts";
 import { withTimeout } from "../../../utils/general-utils.ts";
 import { loadCustomerMemory, saveCustomerMemory, memoriesSchema } from "../memory-repository.ts";
 import { z } from "zod";

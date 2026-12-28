@@ -1,6 +1,6 @@
 import { MongoClient } from 'mongodb';
 import { MongoDBSaver, MongoDBStore } from '@langchain/langgraph-checkpoint-mongodb';
-import { getEnvironmentVariable } from './configs.ts';
+import { getEnvironmentVariable } from '../configs/configs.ts';
 
 export interface MemoryResources {
     client: MongoClient;

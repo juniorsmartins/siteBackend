@@ -38,6 +38,11 @@ Os principais riscos de segurança listados pela OWASP podem ser agrupados em tr
 15. **Mitigação de Scraping**: o scraping de dados permite que um programa extraia dados de outro programa. A forma mais comum de scraping é o web scraping, que extrai dados de sites. Outras variações envolvem a extração de dados de APIs, aplicativos de desktop ou bancos de dados. Para proteger seu site dos web crawlers mais conhecidos e "bem-comportados", você pode disponibilizar o arquivo robots.txt na raiz do servidor da API. Vale observar que o robots.txt é um padrão voluntário e nem todos os bots o respeitam. Outro padrão utilizado para proteger endpoins públicos de API consiste em evitar o uso de sequências previsíveis para identificadores de recursos. Se estes foram números inteiros, como o 1 em /api/v1/books/1, scrapers podem capturar todos os recursos apenas incrementando o identificador. Se, em vez de números inteiros, utilizarmos identificadores UUIDv4 no formato, os demais scrapers levariam muito tempo para tentar advinhar. (livro1: pág 89) 
 
 
+## Ataques
+
+**Path Traversal ou Zip Bomb**: extração de arquivos .zip ou .tar maliciosos vindos de fontes externas não confiáveis (ataques de Path Traversal ou Zip Bomb). Se a sua API não recebe arquivos .zip/.tar enviados por usuários finais para descompactá-los no servidor, o risco prático em produção é praticamente nulo.
+
+
 ## Implementação
 
 **bcrypt**: é uma biblioteca usada para criptografar senhas (gerar hashes seguros) antes de salvá-las no banco de dados e para comparar a senha digitada pelo usuário no login com a senha salva.

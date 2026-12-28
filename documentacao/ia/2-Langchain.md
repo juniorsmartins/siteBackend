@@ -27,7 +27,6 @@
 
 **LangSmith**: é a plataforma independente de framework para testar, implantar, monitorar e aprimorar seus agentes.
 
-
 ### Comandos
 ```bash
 # Instala as abstrações base e interfaces fundamentais do ecossistema (mensagens, runnables, tools, esquemas e tipos compartilhados entre pacotes).
@@ -51,14 +50,24 @@ npm install @langchain/langgraph-checkpoint-mongodb
 ```
 
 
-## Fluxo do Agente
+## Fluxo de Agentes
 
-START 
--> Nó 1 - Roteador de Intenção: Entender a pergunta e direcionar para pesquisa na Web ou no Banco de Dados
--> DBSearch (consultar no banco de dados) ou -> WebSearch (consultar na internet)
--> Gerar resposta 
--> Persistir resposta no banco de dados do Mongo
--> Responder o usuário
+**CHAT**
+-> START 
+-> Nó 1 - Roteador de Intenção: entende a pergunta e direciona 
+-> Nó 2A - searchDb (consultar no banco de dados) ou 
+-> Nó 2B - searchWeb (consultar na internet) ou 
+-> Nó 2C - searchAbout (consultar RAG)
+-> Nó 3 - Gerar resposta para o usuário
+-> END
+
+**REDATOR**
+-> START 
+-> Nó 1 - Roteador de Intenção: entende o assunto do texto
+-> Nó 2A - searchDb (consultar no banco de dados) ou 
+-> Nó 2B - searchWeb (consultar na internet) ou 
+-> Nó 2C - searchAbout (consultar RAG)
+-> Nó 3 - Gerar resposta para o usuário
 -> END
 
 
@@ -84,8 +93,8 @@ START
 18. [LangGraph - workflows](https://docs.langchain.com/oss/javascript/langgraph/workflows-agents);
 19. [LangGraph - persistência](https://docs.langchain.com/oss/javascript/langgraph/persistence);
 20. [LangGraph - store](https://docs.langchain.com/oss/javascript/langgraph/stores);
+21. [Definir e atualizar estado - StateSchema](https://docs.langchain.com/oss/javascript/langgraph/graph-api-state);
 
-21. []();
 22. []();
 23. []();
 24. []();

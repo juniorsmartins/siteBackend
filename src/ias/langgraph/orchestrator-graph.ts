@@ -8,6 +8,9 @@ import { searchAboutNode } from "./nodes/search-about-node.ts";
 import { generateNode } from "./nodes/generate-node.ts";
 import { z } from "zod";
 
+const checkpointer = await buildCheckpointer();
+const store = await buildStore();
+
 export const stateSchema = new StateSchema({
   userId: z.string().optional(),
   threadId: z.string(), 
@@ -17,9 +20,6 @@ export const stateSchema = new StateSchema({
   context: z.string().default(""),
   messages: MessagesValue
 });
-
-const checkpointer = await buildCheckpointer();
-const store = await buildStore();
 
 export const kortexGraph = new StateGraph(stateSchema)
 

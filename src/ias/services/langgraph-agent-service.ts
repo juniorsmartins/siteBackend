@@ -1,4 +1,4 @@
-import { kortexGraph } from "../langgraph/graphs.ts";
+import { kortexGraph } from "../langgraph/orchestrator-graph.ts";
 import { HumanMessage } from "@langchain/core/messages";
 import { type AgentRoute } from "../langgraph/constants.ts";
 

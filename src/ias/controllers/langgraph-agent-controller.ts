@@ -10,7 +10,7 @@ export class LangGraphAgentController {
         this.langGraphAgentService = langGraphAgentService;
     }
 
-    public async agentAction(request: Request, response: Response, next: Function): Promise<void> {
+    public async agentAction(request: Request, response: Response, next: NextFunction): Promise<void> {
         try {
 
             const { customer_id, thread_id, question } = request.body;
