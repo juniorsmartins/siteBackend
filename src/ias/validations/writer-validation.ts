@@ -147,26 +147,15 @@ export const WriterSchemaOutput = z.object({
     answer: z.string()
 }).strict();
 
-export const SearchWebSchema = z.array(
-    z.object({
-        title: z.string()
-            .min(2, 'O título precisa ter pelo menos 2 caracteres')
-            .max(200, 'O título é muito longo')
-            .optional(),
-
-        content: z.string()
-            .min(5, 'A descrição precisa ter pelo menos 5 caracteres')
-            .max(500, 'A descrição é muito longa')
-            .optional(),
-
-        url: z.string().optional(),
-
-        publishedDate: z.string().optional(),
-        score: z.number().optional()
-    })
-);
-
-export const SearchDbSchema = z.string().optional();
+export const SearchWebResponseFormat = z.object({
+    results: z.array(z.object({
+        title: z.string().describe("Título exato do resultado da busca"),
+        content: z.string().min(1).describe("Conteúdo ou resumo detalhado retornado pela busca (obrigatório, copie do retorno da ferramenta)"),
+        url: z.string().describe("URL exata do resultado"),
+        publishedDate: z.string().optional().describe("Data de publicação, se houver"),
+        score: z.number().optional().describe("Score de relevância retornado pela busca"),
+    }))
+});
 
 // ============================================
 // TIPOS INFERIDOS (TypeScript)
@@ -175,5 +164,4 @@ export const SearchDbSchema = z.string().optional();
 export type JournalisticBriefingType = z.infer<typeof JournalisticBriefingSchema>;
 export type WriterInputType = z.infer<typeof WriterSchemaInput>;
 export type WriterOutputType = z.infer<typeof WriterSchemaOutput>;
-export type SearchWebType = z.infer<typeof SearchWebSchema>;
-export type SearchDbType = z.infer<typeof SearchDbSchema>;
+export type SearchWebType = z.infer<typeof SearchWebResponseFormat>;

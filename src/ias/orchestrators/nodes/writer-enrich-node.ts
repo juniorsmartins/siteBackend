@@ -1,19 +1,14 @@
-import { SearchWebSchema, SearchDbSchema, type SearchWebType, type SearchDbType } from "../../validations/writer-validation.ts";
+import { SearchWebResponseFormat, type SearchWebType } from "../../validations/writer-validation.ts";
 import { enrichNodeSystemPrompt } from "../../prompts/writer-prompt.ts";
 import { searchWebClientTool } from "../../tools/search-web-tool.ts";
 import { writerState } from "../../states/writer-state.ts";
 import { getAgent } from "../../agents/writer-agent.ts";
 import { writerLLM } from "../../llms/writer-llm.ts";
-import { z } from "zod";
-
-const enrichNodeResponseFormat = z.object({
-    searchWeb: SearchWebSchema
-}); 
 
 export async function writerEnrichNode(state: typeof writerState.State): 
     Promise<{ searchWeb: SearchWebType; }> {
 
-    const agent = getAgent("enrich-node", writerLLM, enrichNodeSystemPrompt, enrichNodeResponseFormat, [searchWebClientTool]);
+    const agent = getAgent("enrich-node", writerLLM, enrichNodeSystemPrompt, SearchWebResponseFormat, [searchWebClientTool]);
 
     try {
         const response = await agent.invoke(
@@ -21,11 +16,11 @@ export async function writerEnrichNode(state: typeof writerState.State):
         );
 
         return {
-            searchWeb: response.structuredResponse.searchWeb
+            searchWeb: response.structuredResponse ?? { results: [] }
         };
 
     } catch (error) {
         console.info("writer-enrich-node error:", error);
-        return { searchWeb: [] };
+        return { searchWeb: { results: [] } };
     }
 }

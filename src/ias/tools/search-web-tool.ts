@@ -34,15 +34,15 @@ async function searchWebTool(query: string): Promise<SearchWebType> {
 
         console.info("\n\n\nTavily search response: \n\n", response);
 
-        return response.results.map((item) => (
-            {
+        return {
+            results: response.results.map((item) => ({
                 title: item.title?.slice(0, 250),
-                content: item.content?.slice(0, 500),
+                content: item.content?.slice(0, 1000),
                 url: item.url,
                 publishedDate: item.publishedDate,
                 score: item.score,
-            }
-        ));
+            }))
+        };
 
     } catch (error) {
         if (error instanceof TavilyKeylessLimitError)
