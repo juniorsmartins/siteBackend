@@ -32,23 +32,19 @@ Você deve responder EXCLUSIVAMENTE com um objeto JSON válido, sem markdown, se
 
 Exemplo de estrutura JSON correta:
 {
-  "searchWeb": {
-    "searchWeb": [
-      {
-        "title": "Regras oficiais CBFA 2026 para playoffs",
-        "url": "https://cbfa.com.br/regras",
-        "publicationDate": "2026"
-      },
-      {
-        "title": "Condições climáticas Estádio Eurico Gaspar Dutra 20/12/2026",
-        "url": "https://climatempo.com.br",
-        "publicationDate": "20/12/2026"
-      }
-    ]
-  },
-  "searchDb": {
-    "searchDb": "Histórico de lesões e desempenho de Bruno Loeschk na última temporada"
-  }
+  "searchWeb": [
+    {
+      "title": "Regras oficiais CBFA 2026 para playoffs",
+      "url": "https://cbfa.com.br/regras",
+      "publicationDate": "2026"
+    },
+    {
+      "title": "Condições climáticas Estádio Eurico Gaspar Dutra 20/12/2026",
+      "url": "https://climatempo.com.br",
+      "publicationDate": "20/12/2026"
+    }
+  ],
+  "searchDb": "Histórico de lesões e desempenho de Bruno Loeschk na última temporada"
 }
 
 Se não houver necessidade de busca em uma das ferramentas, retorne o array vazio ou a string vazia/null conforme o schema, mas sempre mantenha a estrutura de objetos aninhados.

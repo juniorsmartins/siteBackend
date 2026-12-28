@@ -1,14 +1,14 @@
 import { HumanMessage } from "langchain";
 import { writerOrchestrator } from "../orchestrators/writer-orchestrator.ts";
-import { type JournalisticBriefing, type WriterOutput } from "../validations/writer-validation.ts";
+import { type JournalisticBriefingType, type WriterOutputType } from "../validations/writer-validation.ts";
 
 export interface IWriterService {
-    writer(briefing: JournalisticBriefing, threadId?: string, userId?: string): Promise<WriterOutput>;
+    writer(briefing: JournalisticBriefingType, threadId?: string, userId?: string): Promise<WriterOutputType>;
 }
 
 export class WriterService implements IWriterService {
 
-    public async writer(briefing: JournalisticBriefing, threadId?: string, userId?: string): Promise<WriterOutput> {
+    public async writer(briefing: JournalisticBriefingType, threadId?: string, userId?: string): Promise<WriterOutputType> {
 
         const thread_id = threadId?.trim() || crypto.randomUUID();
         const user_id = userId?.trim() || "anonymous";
@@ -24,6 +24,8 @@ export class WriterService implements IWriterService {
                 configurable: { thread_id, user_id }
             }
         );
+
+        console.info("\n\n\nResult: \n", result)
 
         return {
             userId: user_id,
