@@ -1,4 +1,4 @@
-import { SearchWebSchema, SearchDbSchema } from "../../validations/writer-validation.ts";
+import { SearchWebSchema, SearchDbSchema, type SearchWebType, type SearchDbType } from "../../validations/writer-validation.ts";
 import { enrichNodeSystemPrompt } from "../../prompts/writer-prompt.ts";
 import { writerState } from "../../states/writer-state.ts";
 import { getAgent } from "../../agents/writer-agent.ts";
@@ -10,7 +10,8 @@ const enrichNodeResponseFormat = z.object({
     searchDb: SearchDbSchema
 }); 
 
-export async function writerEnrichNode(state: typeof writerState.State): Promise<void> {
+export async function writerEnrichNode(state: typeof writerState.State): 
+    Promise<{ searchWeb: SearchWebType; searchDb: SearchDbType; }> {
 
     const agent = getAgent("enrich-node", writerLLM, enrichNodeSystemPrompt, enrichNodeResponseFormat);
 
@@ -19,7 +20,13 @@ export async function writerEnrichNode(state: typeof writerState.State): Promise
             { messages: state.messages.slice(-10) }
         );
 
-    } catch (error) {
+        return {
+            searchWeb: response.structuredResponse.searchWeb,
+            searchDb: response.structuredResponse.searchDb
+        };
 
+    } catch (error) {
+        console.info("writer-enrich-node error:", error);
+        return { searchWeb: [], searchDb: "" };
     }
 }

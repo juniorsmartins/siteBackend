@@ -114,17 +114,6 @@ const AdditionalContextSchema = z.object({
         .max(600)
 }).strict();
 
-const SourcesWebSchema = z.object({
-    publicationDate: z.string().optional(),
-
-    title: z.string()
-        .min(2, 'O título precisa ter pelo menos 2 caracteres')
-        .max(200, 'O título é muito longo')
-        .optional(),
-
-    url: z.string().optional()
-}).strict();
-
 // ============================================
 // SCHEMA RAIZ
 // ============================================
@@ -158,18 +147,25 @@ export const WriterSchemaOutput = z.object({
     answer: z.string()
 }).strict();
 
-export const SearchWebSchema = z.object({
-    searchWeb: z.array(SourcesWebSchema).optional()
-}).strict();
+export const SearchWebSchema = z.array(z.object({
+    publicationDate: z.string().optional(),
 
-export const SearchDbSchema = z.object({
-    searchDb: z.string().optional()
-}).strict();
+    title: z.string()
+        .min(2, 'O título precisa ter pelo menos 2 caracteres')
+        .max(200, 'O título é muito longo')
+        .optional(),
+
+    url: z.string().optional()
+}).strict());
+
+export const SearchDbSchema = z.string().optional();
 
 // ============================================
 // TIPOS INFERIDOS (TypeScript)
 // ============================================
 
-export type JournalisticBriefing = z.infer<typeof JournalisticBriefingSchema>;
-export type WriterInput = z.infer<typeof WriterSchemaInput>;
-export type WriterOutput = z.infer<typeof WriterSchemaOutput>;
+export type JournalisticBriefingType = z.infer<typeof JournalisticBriefingSchema>;
+export type WriterInputType = z.infer<typeof WriterSchemaInput>;
+export type WriterOutputType = z.infer<typeof WriterSchemaOutput>;
+export type SearchWebType = z.infer<typeof SearchWebSchema>;
+export type SearchDbType = z.infer<typeof SearchDbSchema>;
