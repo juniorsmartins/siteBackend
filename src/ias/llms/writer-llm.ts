@@ -3,7 +3,7 @@ import { getEnvironmentVariable } from "../configs/configs.ts";
 
 export const writerLLM = new ChatGoogle(
     {
-        "model": getEnvironmentVariable("GENERAL_AGENT_MODEL_2"), 
+        "model": getEnvironmentVariable("GOOGLE_LLM_FREE"), 
         "apiKey": getEnvironmentVariable("GOOGLE_API_KEY"),
         "maxRetries": 2,
         "temperature": 0.1,
