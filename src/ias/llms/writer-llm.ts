@@ -5,7 +5,7 @@ export const writerLLM = new ChatGoogle(
     {
         "model": getEnvironmentVariable("GOOGLE_LLM_FREE"), 
         "apiKey": getEnvironmentVariable("GOOGLE_API_KEY"),
-        "maxRetries": 2,
+        "maxRetries": 3,
         "temperature": 0.1,
         "store": true
     }

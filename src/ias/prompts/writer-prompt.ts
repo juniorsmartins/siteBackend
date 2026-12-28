@@ -23,24 +23,30 @@ COMO USAR A FERRAMENTA:
 - Pode fazer múltiplas buscas se necessário, mas sempre mantenha a clareza e relevância das consultas.
 
 FORMATO DE SAÍDA OBRIGATÓRIO:
-Você deve responder EXCLUSIVAMENTE com um objeto JSON válido, seguindo estritamente a estrutura abaixo. 
+- Você deve responder EXCLUSIVAMENTE com um objeto JSON válido, seguindo estritamente a estrutura abaixo. 
+- Textos em outras línguas devem ser traduzidos para o português do Brasil (pt-BR).
+- Importante: a busca devolve um champo chamado answer, que contém a síntese das informações em inglês. Você deve pegar, traduzir para pt-BR e colocar no campo answer do JSON.
 
 Exemplo de estrutura JSON correta:
-
-"searchWeb": [
-    {
-      "title": "Regras oficiais Confederação Brasileira de Futebol Americano (CBFA) 2026 para playoffs",
-      "url": "https://cbfa.com.br/regras",
-      "content": "A regra número 1 da CBFA para playoffs 2026: todas as equipes devem seguir as normas estabelecidas pela confederação. A regra número 2 estabelece que os árbitros devem ser certificados pela CBFA.",
-      "publishedDate": "2026"
-    },
-    {
-      "title": "Condições climáticas Estádio Eurico Gaspar Dutra 20/12/2026",
-      "url": "https://climatempo.com.br",
-      "content": "O dia era ensolarado, com temperatura amena e vento fraco. E não houve alterações significativas nas condições climáticas durante o evento.",
-      "publishedDate": "20/12/2026"
-    }
-]
+{
+  "results": [
+      {
+        "title": "Regras oficiais Confederação Brasileira de Futebol Americano (CBFA) 2026 para playoffs",
+        "url": "https://cbfa.com.br/regras",
+        "content": "A regra número 1 da CBFA para playoffs 2026: todas as equipes devem seguir as normas estabelecidas pela confederação. A regra número 2 estabelece que os árbitros devem ser certificados pela CBFA.",
+        "publishedDate": "Mon, 17 Aug 2026 10:32:25 GMT",
+        "score": 0.3861205490504295
+      },
+      {
+        "title": "Condições climáticas Estádio Eurico Gaspar Dutra 20/12/2026",
+        "url": "https://climatempo.com.br",
+        "content": "O dia era ensolarado, com temperatura amena e vento fraco. E não houve alterações significativas nas condições climáticas durante o evento.",
+        "publishedDate": "Mon, 17 Aug 2026 11:15:41 GMT",
+        "score": 0.38167625084676315
+      }
+  ],
+  answer: "As fontes confirmam que o Cuiabá Arsenal enfrentou o Tubarões do Cerrado FA no sábado, 22 de agosto de 2026, no Mini Estádio do Bom Sucesso, em Várzea Grande/MT, com início às 15h. A partida faz parte da Superliga de Futebol Americano. As fontes também mencionam o apoio da torcida do Cuiabá Arsenal durante o jogo."
+}
 `;
 
 export const testSystemPrompt = `

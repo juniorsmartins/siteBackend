@@ -5,6 +5,19 @@ import { AppError } from '../../errors/app-error.ts';
 import { tool } from "@langchain/core/tools";
 import { z } from "zod";
 
+interface SearchWebToolType { 
+    results: [
+        {
+            title: string; 
+            url: string; 
+            content: string; 
+            publishedDate: string; 
+            score: number; 
+        }
+    ]
+    answer: string;
+}
+
 export const searchWebClientTool = tool(
     async ({ query }) => JSON.stringify(await searchWebTool(query)),
     {
@@ -16,14 +29,13 @@ export const searchWebClientTool = tool(
     }
 )
 
-async function searchWebTool(query: string): 
-    Promise<Array<{ title: string; url: string; content: string; publishedDate: string; }>> {
+async function searchWebTool(query: string): Promise<SearchWebToolType> {
 
     const tavilyApiKey = getEnvironmentVariable("TAVILY_API_KEY");
 
     try {
         const clientTavily = tavily({ apiKey: tavilyApiKey });
-        const response = await clientTavily.search(query, {
+        const researched = await clientTavily.search(query, {
             searchDepth: "advanced", // Usei a profundidade avançada para obter resultados mais detalhados
             topic: "general", // Defini o tópico como geral para abranger uma ampla gama de assuntos
             timeRange: "year", // Limitei a busca ao último ano
@@ -34,19 +46,20 @@ async function searchWebTool(query: string):
             // includeRawContent: "markdown" // Incluo o conteúdo bruto em formato Markdown nos resultados - útil para obter o conteúdo completo sem formatação adicional
         });
 
-        console.info("\n\n\nSearchWebTool da Tavily - response: \n", response);
-
-        const searchResult = [] as Array<{ title: string; url: string; content: string; publishedDate: string; }>;
-        response.results.forEach((item) => {
-            searchResult.push({
+        const response: SearchWebToolType = { results: [{ title: '', url: '', content: '', publishedDate: '', score: 0 }], answer: '' };
+        researched.results.forEach((item) => {
+            response.results.push({
                 title: item.title || '',
                 url: item.url || '',
                 content: item.content || '',
-                publishedDate: item.publishedDate || ''
+                publishedDate: item.publishedDate || '',
+                score: item.score || 0
             });
         });
 
-        return searchResult;
+        response.answer = researched.answer || '';
+
+        return response;
 
     } catch (error) {
         if (error instanceof TavilyKeylessLimitError)

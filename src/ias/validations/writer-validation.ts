@@ -147,21 +147,44 @@ export const WriterSchemaOutput = z.object({
     answer: z.string()
 }).strict();
 
-export const SearchWebSchema = z.array(z.object({
-    publishedDate: z.string().optional(),
+export const SearchWebSchema = z.object({
+    results: z.array(z.object({
+        publishedDate: z.string().optional(),
 
-    title: z.string()
-        .min(2, 'O título precisa ter pelo menos 2 caracteres')
-        .max(200, 'O título é muito longo')
-        .optional(),
+        title: z.string()
+            .min(2, 'O título precisa ter pelo menos 2 caracteres')
+            .max(200, 'O título é muito longo')
+            .optional(),
 
-    content: z.string()
-        .min(5, 'A descrição precisa ter pelo menos 5 caracteres')
-        .max(500, 'A descrição é muito longa')
-        .optional(),
+        content: z.string()
+            .min(5, 'A descrição precisa ter pelo menos 5 caracteres')
+            .max(500, 'A descrição é muito longa')
+            .optional(),
 
-    url: z.string().optional()
-}).strict());
+        url: z.string().optional(),
+
+        score: z.number().optional()
+    })),
+    answer: z.string().optional()
+}).strict();
+
+// export const SearchWebSchema = z.array(z.object({
+//     publishedDate: z.string().optional(),
+
+//     title: z.string()
+//         .min(2, 'O título precisa ter pelo menos 2 caracteres')
+//         .max(200, 'O título é muito longo')
+//         .optional(),
+
+//     content: z.string()
+//         .min(5, 'A descrição precisa ter pelo menos 5 caracteres')
+//         .max(500, 'A descrição é muito longa')
+//         .optional(),
+
+//     url: z.string().optional(),
+
+//     score: z.number().optional()
+// }).strict());
 
 export const SearchDbSchema = z.string().optional();
 
