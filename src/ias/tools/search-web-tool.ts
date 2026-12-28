@@ -7,12 +7,12 @@ import { z } from "zod";
 import type { SearchWebType } from '../validations/writer-validation.ts';
 
 export const searchWebClientTool = tool(
-    async ({ query }) => JSON.stringify(await searchWebTool(query)),
+    async ({ query }) => { return await searchWebTool(query); },
     {
         name: "search_web",
-        description: "Pesquisa informações na web (internet).",
+        description: "Pesquisa informações na web (internet). Retorna resultados estruturados com title, url, content, publishedDate e score.",
         schema: z.object({
-            query: z.string().min(2).describe("Termos da busca"),
+            query: z.string().min(2).describe("Termos da busca. Seja específico e direto."),
         }),
     }
 )
@@ -28,24 +28,21 @@ async function searchWebTool(query: string): Promise<SearchWebType> {
             topic: "general", // Defini o tópico como geral para abranger uma ampla gama de assuntos
             // timeRange: "year", // Limitei a busca ao último ano
             includePublishedDate: true, // Incluo a data de publicação nos resultados
-            maxResults: 5, // Limito o número máximo de resultados a 15
+            maxResults: 10, // Limito o número máximo de resultados
             timeout: 12, // Defino o tempo limite da busca para 12 segundos
-            includeAnswer: true, // Incluo a resposta nos resultados - útil para obter uma síntese direta da informação encontrada
-            // includeRawContent: "markdown" // Incluo o conteúdo bruto em formato Markdown nos resultados - útil para obter o conteúdo completo sem formatação adicional
         });
 
         console.info("\n\n\nTavily search response: \n\n", response);
 
-        return {
-            results: response.results.map((item) => ({
+        return response.results.map((item) => (
+            {
                 title: item.title?.slice(0, 250),
-                url: item.url,
                 content: item.content?.slice(0, 500),
+                url: item.url,
                 publishedDate: item.publishedDate,
                 score: item.score,
-            })),
-            answer: response.answer ?? "",
-        }
+            }
+        ));
 
     } catch (error) {
         if (error instanceof TavilyKeylessLimitError)

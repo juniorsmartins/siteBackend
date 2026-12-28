@@ -147,10 +147,8 @@ export const WriterSchemaOutput = z.object({
     answer: z.string()
 }).strict();
 
-export const SearchWebSchema = z.object({
-    results: z.array(z.object({
-        publishedDate: z.string().optional(),
-
+export const SearchWebSchema = z.array(
+    z.object({
         title: z.string()
             .min(2, 'O título precisa ter pelo menos 2 caracteres')
             .max(200, 'O título é muito longo')
@@ -163,10 +161,10 @@ export const SearchWebSchema = z.object({
 
         url: z.string().optional(),
 
+        publishedDate: z.string().optional(),
         score: z.number().optional()
-    })),
-    answer: z.string().optional()
-}).strict();
+    })
+);
 
 export const SearchDbSchema = z.string().optional();
 

@@ -26,6 +26,6 @@ export async function writerEnrichNode(state: typeof writerState.State):
 
     } catch (error) {
         console.info("writer-enrich-node error:", error);
-        return { searchWeb: { results: [], answer: "" } };
+        return { searchWeb: [] };
     }
 }
