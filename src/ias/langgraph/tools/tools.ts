@@ -1,4 +1,4 @@
-import { getEnvironmentVariable } from '../configs.ts';
+import { getEnvironmentVariable } from '../../configs/configs.ts';
 import { AppError } from '../../../errors/app-error.ts';
 import { tavily, TavilyKeylessLimitError } from '@tavily/core';
 import { MESSAGES_ERROR } from '../../../errors/messages-error.ts';

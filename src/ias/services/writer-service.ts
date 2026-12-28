@@ -1,3 +1,5 @@
+import { HumanMessage } from "langchain";
+import { writerOrchestrator } from "../orchestrators/writer-orchestrator.ts";
 import { type JournalisticBriefing, type WriterOutput } from "../validations/writer-validation.ts";
 
 export interface IWriterService {
@@ -10,12 +12,23 @@ export class WriterService implements IWriterService {
 
         const thread_id = threadId?.trim() || crypto.randomUUID();
         const user_id = userId?.trim() || "anonymous";
-        const answer = "Generated answer"; // Replace this with actual logic to generate the answer
+        const result =  await writerOrchestrator.invoke(
+            {
+                userId: user_id,
+                threadId: thread_id,
+                briefing,
+                messages: [new HumanMessage(JSON.stringify(briefing))]
+            },
+            {
+                runName: "kortex-news",
+                configurable: { thread_id, user_id }
+            }
+        );
 
         return {
             userId: user_id,
             threadId: thread_id,
-            answer
+            answer: result.messages.at(-1)?.text || ""
         }
     }
 }
