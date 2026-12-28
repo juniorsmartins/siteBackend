@@ -4,19 +4,7 @@ import { getEnvironmentVariable } from '../configs/configs.ts';
 import { AppError } from '../../errors/app-error.ts';
 import { tool } from "@langchain/core/tools";
 import { z } from "zod";
-
-interface SearchWebToolType { 
-    results: [
-        {
-            title: string; 
-            url: string; 
-            content: string; 
-            publishedDate: string; 
-            score: number; 
-        }
-    ]
-    answer: string;
-}
+import type { SearchWebType } from '../validations/writer-validation.ts';
 
 export const searchWebClientTool = tool(
     async ({ query }) => JSON.stringify(await searchWebTool(query)),
@@ -29,16 +17,16 @@ export const searchWebClientTool = tool(
     }
 )
 
-async function searchWebTool(query: string): Promise<SearchWebToolType> {
+async function searchWebTool(query: string): Promise<SearchWebType> {
 
     const tavilyApiKey = getEnvironmentVariable("TAVILY_API_KEY");
 
     try {
-        const clientTavily = tavily({ apiKey: tavilyApiKey });
-        const researched = await clientTavily.search(query, {
+        const client = tavily({ apiKey: tavilyApiKey });
+        const response = await client.search(query, {
             searchDepth: "advanced", // Usei a profundidade avançada para obter resultados mais detalhados
             topic: "general", // Defini o tópico como geral para abranger uma ampla gama de assuntos
-            timeRange: "year", // Limitei a busca ao último ano
+            // timeRange: "year", // Limitei a busca ao último ano
             includePublishedDate: true, // Incluo a data de publicação nos resultados
             maxResults: 5, // Limito o número máximo de resultados a 15
             timeout: 12, // Defino o tempo limite da busca para 12 segundos
@@ -46,20 +34,18 @@ async function searchWebTool(query: string): Promise<SearchWebToolType> {
             // includeRawContent: "markdown" // Incluo o conteúdo bruto em formato Markdown nos resultados - útil para obter o conteúdo completo sem formatação adicional
         });
 
-        const response: SearchWebToolType = { results: [{ title: '', url: '', content: '', publishedDate: '', score: 0 }], answer: '' };
-        researched.results.forEach((item) => {
-            response.results.push({
-                title: item.title || '',
-                url: item.url || '',
-                content: item.content || '',
-                publishedDate: item.publishedDate || '',
-                score: item.score || 0
-            });
-        });
+        console.info("\n\n\nTavily search response: \n\n", response);
 
-        response.answer = researched.answer || '';
-
-        return response;
+        return {
+            results: response.results.map((item) => ({
+                title: item.title?.slice(0, 250),
+                url: item.url,
+                content: item.content?.slice(0, 500),
+                publishedDate: item.publishedDate,
+                score: item.score,
+            })),
+            answer: response.answer ?? "",
+        }
 
     } catch (error) {
         if (error instanceof TavilyKeylessLimitError)
