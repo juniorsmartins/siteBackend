@@ -7,7 +7,7 @@ import { makeWriteNode } from "./nodes/writer-node.ts";
 
 type State = typeof writerState.State;
 
-// ROTEADOR 1 (nó 0): escolhe o pesquisador pela editoria. Não precisa de LLM.
+// ROTEADOR (nó 0): escolhe o pesquisador pela editoria. Não precisa de LLM.
 function routeSection(state: State) {
     // Remove acentos e maiúsculas: "Política" vira "politica".
     const section = state.briefing.section.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
@@ -16,7 +16,7 @@ function routeSection(state: State) {
     return "researchGeneral";
 }
 
-// ROTEADOR 2 (nó 3): decide se volta a pesquisar ou se já pode escrever.
+// ROTEADOR (nó 3): decide se volta a pesquisar ou se já pode escrever.
 function routeAfterEvaluation(state: State) {
     if (state.sources.length < TARGET_SOURCES && state.iterations < MAX_ITERATIONS) {
         return routeSection(state);  // volta ao mesmo pesquisador

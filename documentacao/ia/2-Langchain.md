@@ -77,7 +77,7 @@ npm install @langchain/langgraph-checkpoint-mongodb
 -> END
 ```
 <img src="../imgs/writer-orchestrator.png" alt="fluxo do writer-orchestrator" width="500" />
-
+<img src="../imgs/writer.png" alt="fluxo do writer-orchestrator" width="500" />
 
 ## Referências
 
