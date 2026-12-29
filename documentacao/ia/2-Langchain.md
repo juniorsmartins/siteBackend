@@ -53,6 +53,7 @@ npm install @langchain/langgraph-checkpoint-mongodb
 ## Fluxo de Agentes
 
 **CHAT**
+```text
 -> START 
 -> Nó 1 - Roteador de Intenção: entende a pergunta e direciona 
 -> Nó 2A - searchDb (consultar no banco de dados) ou 
@@ -60,8 +61,10 @@ npm install @langchain/langgraph-checkpoint-mongodb
 -> Nó 2C - searchAbout (consultar RAG)
 -> Nó 3 - Gerar resposta para o usuário
 -> END
+```
 
 **WRITER AGENT**
+```text
 -> START 
 -> Nó 0 - Roteador de Intenção: direciona conforme a 'section'
 -> Nó 1-geral - Pesquisa web generalizada para 'section' geral (default)
@@ -72,7 +75,7 @@ npm install @langchain/langgraph-checkpoint-mongodb
 -> Nó 4-news - Escreve texto no formato de notícia (default)
 -> Nó 4-opinion - Escreve texto no formato de artigo de opinião
 -> END
-
+```
 <img src="../imgs/writer-orchestrator.png" alt="fluxo do writer-orchestrator" width="500" />
 
 
