@@ -76,9 +76,11 @@ npm install @langchain/langgraph-checkpoint-mongodb
 -> Nó 4-opinion - Escreve texto no formato de artigo de opinião
 -> END
 ```
-Print do LangSmith
+
+Print do LangSmith    
 <img src="../imgs/writer-orchestrator.png" alt="fluxo do writer-orchestrator" width="500" />
-Print do Draw.io
+
+Print do Draw.io  
 <img src="../imgs/writer.png" alt="fluxo do writer-orchestrator" width="500" />
 
 ## Referências
