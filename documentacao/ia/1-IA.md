@@ -210,7 +210,9 @@ npm view deepagents homepage repository
 14. [Visão geral de DeepAgents](https://docs.langchain.com/oss/python/deepagents/overview);
 15. [Repositório DeepAgents Langchain.js - v1.17.3](https://github.com/langchain-ai/deepagentsjs);
 16. [Integrações do Google com Langchain](https://docs.langchain.com/oss/javascript/integrations/providers/google);
-17. [Tavily - Conecte seu agente de IA à Web](https://docs.tavily.com/?ref_domain=www.google.com&landing=www.tavily.com%2F);
-18. [Tavily - Início rápido](https://docs.tavily.com/sdk/javascript/quick-start?ref_domain=www.google.com&landing=www.tavily.com%2F);
+17. [Tavily - Conecte seu agente de IA à Web](https://docs.tavily.com/);
+18. [Tavily - Início rápido](https://docs.tavily.com/sdk/javascript/quick-start);
 19. [Tavily - repositório](https://github.com/tavily-ai/tavily-js);
 20. [Tavily - npm](https://www.npmjs.com/package/tavily-mcp);
+21. [Tavily - habilidades do agente](https://docs.tavily.com/documentation/agent-skills);
+22. [Tavily - pesquisa](https://docs.tavily.com/documentation/api-reference/endpoint/search);

@@ -25,7 +25,7 @@ export class WriterService implements IWriterService {
             }
         );
 
-        console.info("\n\n\nResult: \n", result)
+        console.info("\n\n\nResult: \n", result.searchWeb)
 
         return {
             userId: user_id,
