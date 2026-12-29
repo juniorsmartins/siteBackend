@@ -63,7 +63,7 @@ npm install @langchain/langgraph-checkpoint-mongodb
 -> END
 ```
 
-- Primeiro agente sem fluxogramas
+Primeiro agente sem fluxogramas
 
 **WRITER AGENT**
 ```text
