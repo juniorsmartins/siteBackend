@@ -13,10 +13,7 @@ interface AgentOptions {
 }
 
 export function getAgent(
-    cacheKey: string, 
-    modelLlm: BaseChatModel, 
-    systemPrompt: string, 
-    { responseFormat, tools = [] }: AgentOptions = {}
+    cacheKey: string, modelLlm: BaseChatModel, systemPrompt: string, { responseFormat, tools = [] }: AgentOptions = {}
 ): AgentInstance {
 
     let agent = agentCache.get(cacheKey);

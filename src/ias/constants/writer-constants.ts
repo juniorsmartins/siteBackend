@@ -22,8 +22,8 @@ export const PUBLISHING_PLATFORM_ENUM = Object.freeze({
 });
 
 export const RESEARCH = ["researchGeneral", "researchSports", "researchPolitics"] as const; // opções válidas de nós de pesquisa
-export const TARGET_SOURCES = 10;  // meta de links aprovados
-export const MAX_ITERATIONS = 3;   // limite de rodadas de pesquisa
+export const TARGET_SOURCES = 6;  // meta de links aprovados
+export const MAX_ITERATIONS = 2;   // limite de rodadas de pesquisa
 
 // Traduz as opções do formulário em instruções claras para o modelo.
 export const LEAD = {

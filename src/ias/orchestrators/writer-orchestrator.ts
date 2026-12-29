@@ -28,7 +28,6 @@ export const writerOrchestrator = new StateGraph(writerState)
     .addNode("researchGeneral", makeResearchNode("geral"))
     .addNode("researchSports", makeResearchNode("esportes"))
     .addNode("researchPolitics", makeResearchNode("politica"))
-
     .addNode("evaluate", writerEvaluateNode)
     .addNode("writeNews", makeWriteNode("news"))
     .addNode("writeOpinion", makeWriteNode("opinion"))

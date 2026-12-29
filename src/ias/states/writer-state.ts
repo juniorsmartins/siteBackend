@@ -13,7 +13,4 @@ export const writerState = new StateSchema({
     feedback: z.string().default(""),               // o que ainda falta pesquisar
     iterations: z.number().default(0),
     article: ArticleSchema.optional()
-
-    // searchWeb: SearchWebResponseFormat,
-    // messages: MessagesValue
 });

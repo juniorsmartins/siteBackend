@@ -38,7 +38,6 @@ export const writingPrompts = {
     opinion: `Você é um articulista. Escreva um artigo de opinião com tese clara, argumentos e conclusão, separando fatos de opinião. A tese deve se apoiar no "why" e nas informações apuradas. Evite ataques pessoais.\n${writing}`,
 };
 
-
 // export const enrichNodeSystemPrompt = `
 // Você faz investigação jornalística na internet. Você analisa o briefing fornecido pelo usuário e usa a ferramenta de busca 
 // para coletar informações relacionadas. 

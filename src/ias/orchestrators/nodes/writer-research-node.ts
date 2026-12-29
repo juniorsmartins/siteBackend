@@ -62,23 +62,3 @@ export function makeResearchNode(section: keyof typeof researchPrompts) {
         };
     }
 }
-
-// export async function writerEnrichNode(state: typeof writerState.State): 
-//     Promise<{ searchWeb: SearchWebType; }> {
-
-//     const agent = getAgent("enrich-node", writerLLM, enrichNodeSystemPrompt, SearchWebResponseFormat, [searchWebClientTool]);
-
-//     try {
-//         const response = await agent.invoke(
-//             { messages: state.messages.slice(-1) }
-//         );
-
-//         return {
-//             searchWeb: response.structuredResponse ?? { results: [] }
-//         };
-
-//     } catch (error) {
-//         console.info("writer-enrich-node error:", error);
-//         return { searchWeb: { results: [] } };
-//     }
-// }
