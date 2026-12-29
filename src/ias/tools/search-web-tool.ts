@@ -1,10 +1,10 @@
-import { tavily, TavilyKeylessLimitError } from '@tavily/core';
+import { type SourceType } from '../validations/writer-validation.ts';
 import { MESSAGES_ERROR } from '../../errors/messages-error.ts';
+import { tavily, TavilyKeylessLimitError } from '@tavily/core';
 import { getEnvironmentVariable } from '../configs/configs.ts';
 import { AppError } from '../../errors/app-error.ts';
 import { tool } from "@langchain/core/tools";
 import { z } from "zod";
-import type { SearchWebType } from '../validations/writer-validation.ts';
 
 export const searchWebClientTool = tool(
     async ({ query }) => { return await searchWebTool(query); },
@@ -17,32 +17,36 @@ export const searchWebClientTool = tool(
     }
 )
 
-async function searchWebTool(query: string): Promise<SearchWebType> {
+async function searchWebTool(query: string): Promise<SourceType[]> {
 
     const tavilyApiKey = getEnvironmentVariable("TAVILY_API_KEY");
 
     try {
         const client = tavily({ apiKey: tavilyApiKey });
-        const response = await client.search(query, {
+
+        const response = await client.search(query.slice(0, 400), {
             searchDepth: "advanced", // Usei a profundidade avançada para obter resultados mais detalhados
             topic: "general", // Defini o tópico como geral para abranger uma ampla gama de assuntos
             // timeRange: "year", // Limitei a busca ao último ano
             includePublishedDate: true, // Incluo a data de publicação nos resultados
             maxResults: 10, // Limito o número máximo de resultados
             timeout: 12, // Defino o tempo limite da busca para 12 segundos
+            search_size: false,
+            includeAnswer: false, 
+            includeRawContent: false,
+            includeFavicon: false,
+            includeImages: false,
+            includeUsage: true
         });
 
         console.info("\n\n\nTavily search response: \n\n", response);
 
-        return {
-            results: response.results.map((item) => ({
-                title: item.title?.slice(0, 250),
-                content: item.content?.slice(0, 1000),
+        return response.results.map((item) => ({
+                title: item.title,
                 url: item.url,
-                publishedDate: item.publishedDate,
-                score: item.score,
-            }))
-        };
+                content: item.content.slice(0, 1000),
+                publishedDate: item.publishedDate
+            }));
 
     } catch (error) {
         if (error instanceof TavilyKeylessLimitError)

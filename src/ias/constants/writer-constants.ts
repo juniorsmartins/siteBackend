@@ -20,3 +20,18 @@ export const PUBLISHING_PLATFORM_ENUM = Object.freeze({
     NEWSPAPER: 'newspaper',
     MAGAZINE: 'magazine'
 });
+
+export const RESEARCH = ["researchGeneral", "researchSports", "researchPolitics"] as const; // opções válidas de nós de pesquisa
+export const TARGET_SOURCES = 10;  // meta de links aprovados
+export const MAX_ITERATIONS = 3;   // limite de rodadas de pesquisa
+
+// Traduz as opções do formulário em instruções claras para o modelo.
+export const LEAD = {
+    classic: "Lead clássico: responda o quê, quem, quando, onde, como e por quê.",
+    quote: "Lead de citação: abra com uma das citações do briefing.",
+};
+
+export const STRUCTURE = {
+    inverted_pyramid: "Pirâmide invertida: do mais importante ao menos importante.",
+    pyramid: "Pirâmide normal: construa o contexto e deixe o desfecho para o fim.",
+};
