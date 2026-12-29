@@ -52,7 +52,7 @@ npm install @langchain/langgraph-checkpoint-mongodb
 
 ## Fluxo de Agentes
 
-**CHAT**
+1) **CHAT**
 ```text
 -> START 
 -> Nó 1 - Roteador de Intenção: entende a pergunta e direciona 
@@ -65,7 +65,7 @@ npm install @langchain/langgraph-checkpoint-mongodb
 
 Primeiro agente sem fluxogramas
 
-**WRITER AGENT**
+2) **WRITER AGENT**
 ```text
 -> START 
 -> Nó 0 - Roteador de Intenção: direciona conforme a 'section'
