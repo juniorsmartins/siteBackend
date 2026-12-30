@@ -1,6 +1,6 @@
-import { HumanMessage } from "langchain";
-import { writerOrchestrator } from "../orchestrators/writer-orchestrator.ts";
 import { type JournalisticBriefingType, type WriterOutputType } from "../validations/writer-validation.ts";
+import { writerOrchestrator } from "../orchestrators/writer-orchestrator.ts";
+import { AppError } from "../../errors/app-error.ts";
 
 export interface IWriterService {
     writer(briefing: JournalisticBriefingType, threadId?: string, userId?: string): Promise<WriterOutputType>;
@@ -12,12 +12,12 @@ export class WriterService implements IWriterService {
 
         const thread_id = threadId?.trim() || crypto.randomUUID();
         const user_id = userId?.trim() || "anonymous";
-        const result =  await writerOrchestrator.invoke(
+
+        const { article, sources } =  await writerOrchestrator.invoke(
             {
                 userId: user_id,
                 threadId: thread_id,
-                briefing,
-                messages: [new HumanMessage(JSON.stringify(briefing))]
+                briefing
             },
             {
                 runName: "kortex-news",
@@ -25,12 +25,16 @@ export class WriterService implements IWriterService {
             }
         );
 
-        console.info("\n\n\nResult: \n", result.searchWeb)
+        if (!article) {
+            throw new AppError("Service - O agente não gerou o texto.", 500);
+        }
 
         return {
             userId: user_id,
             threadId: thread_id,
-            answer: result.messages.at(-1)?.text || ""
+            answer: `${article.title}\n\n${article.subtitle}\n\n${article.body}`,
+            editorNotes: article.editorNotes,
+            sources: sources.map(({ title, url }) => ({ title, url }))
         }
     }
 }

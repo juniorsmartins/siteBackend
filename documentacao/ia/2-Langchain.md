@@ -52,7 +52,8 @@ npm install @langchain/langgraph-checkpoint-mongodb
 
 ## Fluxo de Agentes
 
-**CHAT**
+1) **CHAT** (sem fluxograma em anexo)
+```text
 -> START 
 -> Nó 1 - Roteador de Intenção: entende a pergunta e direciona 
 -> Nó 2A - searchDb (consultar no banco de dados) ou 
@@ -60,16 +61,27 @@ npm install @langchain/langgraph-checkpoint-mongodb
 -> Nó 2C - searchAbout (consultar RAG)
 -> Nó 3 - Gerar resposta para o usuário
 -> END
+```
 
-**REDATOR**
+2) **WRITER AGENT**
+```text
 -> START 
--> Nó 1 - Roteador de Intenção: entende o assunto do texto
--> Nó 2A - searchDb (consultar no banco de dados) ou 
--> Nó 2B - searchWeb (consultar na internet) ou 
--> Nó 2C - searchAbout (consultar RAG)
--> Nó 3 - Gerar resposta para o usuário
+-> Nó 0 - Roteador de Intenção: direciona conforme a 'section'
+-> Nó 1-geral - Pesquisa web generalizada para 'section' geral (default)
+-> Nó 1-esportes - Pesquisa web especializada para 'section' esportes
+-> Nó 1-politica - Pesquisa web especializada para 'section' política
+-> Nó 2 - Avaliador de profundidade e relevância da pesquisa. Dirá se os nós de pesquisa fizeram um bom trabalho e direcionar para o próximo nó ou mandar voltar para complementar a pesquisa. Os nós de pesquisa precisam entregar 10 links com informações (há um responseFormat pra isso). O avaliador pegará os 10 e decidirá quais são relevantes e, se algum não for bom, retirará ele e devolverá os 9 para o respectivo nó de pesquisa complementar. Esse loop terá o máximo de 5 interações, caso contrário pode avançar mesmo sem ter atingido a meta de 10 links com informações.  
+-> Nó 3 - Roteador de Intenção: direciona conforme a 'technique' de 'product'
+-> Nó 4-news - Escreve texto no formato de notícia (default)
+-> Nó 4-opinion - Escreve texto no formato de artigo de opinião
 -> END
+```
 
+Print do LangSmith    
+<img src="../imgs/writer-orchestrator.png" alt="fluxo do writer-orchestrator" width="500" />
+
+Print do Draw.io  
+<img src="../imgs/writer.png" alt="fluxo do writer-orchestrator" width="500" />
 
 ## Referências
 

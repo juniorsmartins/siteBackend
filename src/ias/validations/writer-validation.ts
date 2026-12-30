@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import { EDITORIAS } from '../../constants/news-constants.ts';
 import { TYPE_PRODUCT_ENUM, TYPE_LEAD_ENUM, TYPE_TEXT_ENUM, PUBLISHING_PLATFORM_ENUM } from '../constants/writer-constants.ts';
+import { EDITORIAS } from '../../constants/news-constants.ts';
+import { z } from 'zod';
 
 // ============================================
 // SCHEMAs parciais
@@ -29,18 +29,18 @@ const MetadataSchema = z.object({
     
     wordCount: z.object(
         {
-            min: z.number().int().positive(),
-            max: z.number().int().positive(),
+            min: z.number().int().positive().default(400),
+            max: z.number().int().positive().default(600),
+        }
+    ).refine((data) => data.min < data.max, {
+            message: 'O mínimo de palavras deve ser menor que o máximo',
+            path: ['wordCount', 'min']
+        }
+    ).refine((data) => data.max - data.min >= 50, {
+            message: 'A margem entre min e max deve ser de pelo menos 50 palavras',
+            path: ['wordCount', 'max']
         }
     )
-    .refine((data) => data.min < data.max, {
-        message: 'O mínimo de palavras deve ser menor que o máximo',
-        path: ['wordCount', 'min'],
-    })
-    .refine((data) => data.max - data.min >= 50, {
-        message: 'A margem entre min e max deve ser de pelo menos 50 palavras',
-        path: ['wordCount', 'max'],
-    })
 }).strict();
 
 const TechniquesSchema = z.object({
@@ -56,8 +56,8 @@ const TechniquesSchema = z.object({
 
 const FactsSchema = z.object({
     who: z.string()
-        .min(3, 'Informe quem são os protagonistas da notícia')
-        .max(300, 'Campo "who" muito longo. Considere separar em protagonista/oponente.'),
+        .min(2, 'Informe quem são os protagonistas do acontecimento.')
+        .max(300, 'Campo "who" muito longo.'),
 
     what: z.string()
         .min(10, 'O "what" precisa descrever o fato central com mais detalhes')
@@ -88,18 +88,19 @@ const CitationSchema = z.object({
 
     sourceQualification: z
         .string()
-        .min(3, 'Qualifique a fonte (ex: "técnico do Cuiabá Arsenal")')
+        .min(3, 'Qualifique a fonte (ex: "técnico do Cuiabá Arsenal" ou "deputado federal por São Paulo")')
         .max(150),
 
     quote: z
         .string()
         .min(10, 'A citação está muito curta')
-        .max(2000, 'Citação muito longa. Considere recortá-la.'),
+        .max(1000, 'Citação muito longa. Considere recortá-la.'),
 
     context: z
         .string()
         .min(5, 'Descreva o contexto em que a fala foi dada')
-        .max(200),
+        .max(300)
+        .optional(),
 
     relevance: z
         .string()
@@ -135,26 +136,48 @@ export const JournalisticBriefingSchema = z.object({
         .default([])
 }).strict() // Garante que nenhum campo extra seja permitido no objeto principal;
 
-export const WriterSchemaInput = z.object({
+export const WriterInputSchema = z.object({
     userId: z.string().optional(),
     threadId: z.string().optional(), 
     briefing: JournalisticBriefingSchema
 }).strict();
 
-export const WriterSchemaOutput = z.object({
+export const SourceSchema = z.object({
+    title: z.string(),
+    url: z.string(),
+    content: z.string(),
+    publishedDate: z.string().optional(),
+});
+
+export const ArticleSchema = z.object({
+    title: z.string().describe("Título"),
+    subtitle: z.string().describe("Linha fina"),
+    body: z.string().describe("Texto completo, em parágrafos"),
+    editorNotes: z.array(z.string()).describe("Divergências ou pontos que o editor deve checar. Lista vazia se não houver."),
+});
+
+export const WriterOutputSchema = z.object({
     userId: z.string().optional(),
     threadId: z.string().optional(), 
-    answer: z.string()
+    answer: z.string(),
+    editorNotes: z.array(z.string()),
+    sources: z.array(z.object({ title: z.string(), url: z.string() }))
 }).strict();
 
-export const SearchWebResponseFormat = z.object({
-    results: z.array(z.object({
-        title: z.string().describe("Título exato do resultado da busca"),
-        content: z.string().min(1).describe("Conteúdo ou resumo detalhado retornado pela busca (obrigatório, copie do retorno da ferramenta)"),
-        url: z.string().describe("URL exata do resultado"),
-        publishedDate: z.string().optional().describe("Data de publicação, se houver"),
-        score: z.number().optional().describe("Score de relevância retornado pela busca"),
-    }))
+// export const SearchWebResponseFormat = z.object({
+//     results: z.array(z.object({
+//         title: z.string().describe("Título exato do resultado da busca"),
+//         content: z.string().min(1).describe("Conteúdo ou resumo detalhado retornado pela busca (obrigatório, copie do retorno da ferramenta)"),
+//         url: z.string().describe("URL exata do resultado"),
+//         publishedDate: z.string().optional().describe("Data de publicação, se houver"),
+//         score: z.number().optional().describe("Score de relevância retornado pela busca"),
+//     }))
+// });
+
+// O que o avaliador é obrigado a responder.
+export const evaluationSchema = z.object({
+    approvedUrls: z.array(z.string()),  // links que passaram
+    feedback: z.string(),               // o que ainda falta
 });
 
 // ============================================
@@ -162,6 +185,8 @@ export const SearchWebResponseFormat = z.object({
 // ============================================
 
 export type JournalisticBriefingType = z.infer<typeof JournalisticBriefingSchema>;
-export type WriterInputType = z.infer<typeof WriterSchemaInput>;
-export type WriterOutputType = z.infer<typeof WriterSchemaOutput>;
-export type SearchWebType = z.infer<typeof SearchWebResponseFormat>;
+export type WriterInputType = z.infer<typeof WriterInputSchema>;
+export type WriterOutputType = z.infer<typeof WriterOutputSchema>;
+export type SourceType = z.infer<typeof SourceSchema>;
+export type ArticleType = z.infer<typeof ArticleSchema>;
+// export type SearchWebType = z.infer<typeof SearchWebResponseFormat>;
