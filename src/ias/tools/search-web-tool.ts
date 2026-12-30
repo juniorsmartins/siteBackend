@@ -29,7 +29,7 @@ async function searchWebTool(query: string): Promise<SourceType[]> {
             topic: "general", // Defini o tópico como geral para abranger uma ampla gama de assuntos
             // timeRange: "year", // Limitei a busca ao último ano
             includePublishedDate: true, // Incluo a data de publicação nos resultados
-            maxResults: 10, // Limito o número máximo de resultados
+            maxResults: 8, // Limito o número máximo de resultados
             timeout: 12, // Defino o tempo limite da busca para 12 segundos
             search_size: false,
             includeAnswer: false, 

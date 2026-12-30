@@ -53,10 +53,15 @@ export function makeResearchNode(section: keyof typeof researchPrompts) {
         const seen = new Set(state.seenUrls);
         const candidates = [...new Map(found.map((s) => [s.url, s])).values()].filter((s) => !seen.has(s.url));
 
+        console.log(`[research-${section}] queries:`, queries);
+        console.log(`[research-${section}] seen:`, seen);
+        console.log(`[research-${section}] candidates:`, candidates);
+        console.log(`[research-${section}] interactions + 1:`, state.iterations);
+
         // 6. Devolve só o que muda na prancheta
         return {
             candidates,
-            seenUrls: [...state.seenUrls, ...candidates.map((s) => s.url)],
+            seenUrls: [...state.seenUrls, ...candidates.map((s) => s.url)], 
             queries: [...state.queries, ...queries],
             iterations: state.iterations + 1
         };
