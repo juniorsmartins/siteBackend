@@ -1,14 +1,14 @@
-import { type JournalisticBriefingType, type WriterOutputType } from "../validations/writer-validation.ts";
+import { type BriefingType, type WriterOutputType } from "../validations/writer-validation.ts";
 import { writerOrchestrator } from "../orchestrators/writer-orchestrator.ts";
 import { AppError } from "../../errors/app-error.ts";
 
 export interface IWriterService {
-    writer(briefing: JournalisticBriefingType, threadId?: string, userId?: string): Promise<WriterOutputType>;
+    writer(briefing: BriefingType, threadId?: string, userId?: string): Promise<WriterOutputType>;
 }
 
 export class WriterService implements IWriterService {
 
-    public async writer(briefing: JournalisticBriefingType, threadId?: string, userId?: string): Promise<WriterOutputType> {
+    public async writer(briefing: BriefingType, threadId?: string, userId?: string): Promise<WriterOutputType> {
 
         const thread_id = threadId?.trim() || crypto.randomUUID();
         const user_id = userId?.trim() || "anonymous";
@@ -32,9 +32,13 @@ export class WriterService implements IWriterService {
         return {
             userId: user_id,
             threadId: thread_id,
-            answer: `${article.title}\n\n${article.subtitle}\n\n${article.body}`,
-            editorNotes: article.editorNotes,
-            sources: sources.map(({ title, url }) => ({ title, url }))
+            article: {
+                title: article.title,
+                subtitle: article.subtitle,
+                body: article.body,
+                editorNotes: article.editorNotes
+            },
+            sources: sources
         }
     }
 }

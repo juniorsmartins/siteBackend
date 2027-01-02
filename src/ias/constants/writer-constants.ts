@@ -21,7 +21,7 @@ export const PUBLISHING_PLATFORM_ENUM = Object.freeze({
     MAGAZINE: 'magazine'
 });
 
-export const RESEARCH = ["researchGeneral", "researchSports", "researchPolitics"] as const; // opções válidas de nós de pesquisa
+export const RESEARCH_BY_SECTION = ["researchGeneral", "researchSports", "researchPolitics"] as const; // opções válidas de nós de pesquisa
 export const TARGET_SOURCES = 6;  // meta de links aprovados
 export const MAX_ITERATIONS = 2;   // limite de rodadas de pesquisa
 

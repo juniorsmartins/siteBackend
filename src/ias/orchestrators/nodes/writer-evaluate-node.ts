@@ -1,4 +1,4 @@
-import { evaluationSchema } from "../../validations/writer-validation.ts";
+import { EvaluationValidationResponseFormat } from "../../validations/writer-validation.ts";
 import { TARGET_SOURCES } from "../../constants/writer-constants.ts";
 import { type LangGraphRunnableConfig } from "@langchain/langgraph";
 import { evaluatePrompt } from "../../prompts/writer-prompt.ts";
@@ -15,7 +15,7 @@ export async function writerEvaluateNode(state: typeof writerState.State, config
         return { feedback: "Nenhum link novo. Tente outros termos e ângulos." };
     }
 
-    const agent = getAgent("evaluate", writerLLM, evaluatePrompt, { responseFormat: evaluationSchema });
+    const agent = getAgent("evaluate", writerLLM, evaluatePrompt, { responseFormat: EvaluationValidationResponseFormat });
 
     try {
         const { structuredResponse } = await agent.invoke(
@@ -29,7 +29,7 @@ export async function writerEvaluateNode(state: typeof writerState.State, config
             config
         );
 
-        const { approvedUrls, feedback } = evaluationSchema.parse(structuredResponse);
+        const { approvedUrls, feedback } = EvaluationValidationResponseFormat.parse(structuredResponse);
 
         // Filtra a lista real: um link inventado pelo modelo nunca entra.
         const approved = state.candidates.filter((s) => approvedUrls.includes(s.url));

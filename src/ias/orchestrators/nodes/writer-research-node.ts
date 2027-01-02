@@ -17,8 +17,8 @@ export function makeResearchNode(section: keyof typeof researchPrompts) {
         // 1. Monta o agente. 
         const agent = getAgent(`research-${section}`, writerLLM, researchPrompts[section], { tools: [searchWebClientTool] });
 
-        let found: SourceType[] = [];
-        let queries: string[] = [];
+        let found: SourceType[] = []; // links encontrados pelo agente
+        let queries: string[] = []; // consultas feitas pelo agente
         
         try {
             // 2. Entraga a tarefa ao agente. Repassar o 'config' faz herdar a memória.
@@ -53,17 +53,17 @@ export function makeResearchNode(section: keyof typeof researchPrompts) {
         const seen = new Set(state.seenUrls);
         const candidates = [...new Map(found.map((s) => [s.url, s])).values()].filter((s) => !seen.has(s.url));
 
-        console.log(`[research-${section}] queries:`, queries);
-        console.log(`[research-${section}] seen:`, seen);
-        console.log(`[research-${section}] candidates:`, candidates);
-        console.log(`[research-${section}] interactions + 1:`, state.iterations);
-
-        // 6. Devolve só o que muda na prancheta
-        return {
+        const response = {
             candidates,
             seenUrls: [...state.seenUrls, ...candidates.map((s) => s.url)], 
             queries: [...state.queries, ...queries],
             iterations: state.iterations + 1
-        };
+        }
+
+        console.log(`\n\n\n[research-${section}] response: `, response);
+        console.log('\n\n');
+
+        // 6. Devolve só o que muda na prancheta
+        return response;
     }
 }

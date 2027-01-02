@@ -1,4 +1,4 @@
-import { ArticleSchema } from "../../validations/writer-validation.ts";
+import { ArticleValidationResponseFormat } from "../../validations/writer-validation.ts";
 import { LEAD, STRUCTURE } from "../../constants/writer-constants.ts";
 import { type LangGraphRunnableConfig } from "@langchain/langgraph";
 import { writingPrompts } from "../../prompts/writer-prompt.ts";
@@ -12,7 +12,7 @@ export function makeWriteNode(product: keyof typeof writingPrompts) {
 
     return async (state: typeof writerState.State, config: LangGraphRunnableConfig) => {
         
-        const agent = getAgent(`write-${product}`, writerLLM, writingPrompts[product], { responseFormat: ArticleSchema });
+        const agent = getAgent(`write-${product}`, writerLLM, writingPrompts[product], { responseFormat: ArticleValidationResponseFormat });
         const { techniques } = state.briefing;
 
         // Sem try/catch: se a redação falhar, o erro sobe até o controller.
@@ -27,6 +27,6 @@ export function makeWriteNode(product: keyof typeof writingPrompts) {
             config
         );
 
-        return { article: ArticleSchema.parse(structuredResponse) };
+        return { article: ArticleValidationResponseFormat.parse(structuredResponse) };
     }
 }

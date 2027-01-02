@@ -119,7 +119,8 @@ const AdditionalContextSchema = z.object({
 // SCHEMA RAIZ
 // ============================================
 
-export const JournalisticBriefingSchema = z.object({
+// Informações fornecidas pelo cliente
+export const BriefingValidation = z.object({
     section: z.enum(Object.values(EDITORIAS)),
 
     metadata: MetadataSchema,
@@ -136,46 +137,36 @@ export const JournalisticBriefingSchema = z.object({
         .default([])
 }).strict() // Garante que nenhum campo extra seja permitido no objeto principal;
 
-export const WriterInputSchema = z.object({
+// O middleware de validação espera que o corpo da requisição siga este formato:
+export const WriterInputValidation = z.object({
     userId: z.string().optional(),
     threadId: z.string().optional(), 
-    briefing: JournalisticBriefingSchema
+    briefing: BriefingValidation
 }).strict();
 
-export const SourceSchema = z.object({
+export const SourceValidation = z.object({
     title: z.string(),
     url: z.string(),
     content: z.string(),
     publishedDate: z.string().optional(),
-});
+}).strict();
 
-export const ArticleSchema = z.object({
+export const ArticleValidationResponseFormat = z.object({
     title: z.string().describe("Título"),
     subtitle: z.string().describe("Linha fina"),
     body: z.string().describe("Texto completo, em parágrafos"),
     editorNotes: z.array(z.string()).describe("Divergências ou pontos que o editor deve checar. Lista vazia se não houver."),
-});
-
-export const WriterOutputSchema = z.object({
-    userId: z.string().optional(),
-    threadId: z.string().optional(), 
-    answer: z.string(),
-    editorNotes: z.array(z.string()),
-    sources: z.array(z.object({ title: z.string(), url: z.string() }))
 }).strict();
 
-// export const SearchWebResponseFormat = z.object({
-//     results: z.array(z.object({
-//         title: z.string().describe("Título exato do resultado da busca"),
-//         content: z.string().min(1).describe("Conteúdo ou resumo detalhado retornado pela busca (obrigatório, copie do retorno da ferramenta)"),
-//         url: z.string().describe("URL exata do resultado"),
-//         publishedDate: z.string().optional().describe("Data de publicação, se houver"),
-//         score: z.number().optional().describe("Score de relevância retornado pela busca"),
-//     }))
-// });
+export const WriterOutputValidation = z.object({
+    userId: z.string().optional(),
+    threadId: z.string().optional(), 
+    article: ArticleValidationResponseFormat,
+    sources: z.array(SourceValidation)
+}).strict();
 
 // O que o avaliador é obrigado a responder.
-export const evaluationSchema = z.object({
+export const EvaluationValidationResponseFormat = z.object({
     approvedUrls: z.array(z.string()),  // links que passaram
     feedback: z.string(),               // o que ainda falta
 });
@@ -184,9 +175,8 @@ export const evaluationSchema = z.object({
 // TIPOS INFERIDOS (TypeScript)
 // ============================================
 
-export type JournalisticBriefingType = z.infer<typeof JournalisticBriefingSchema>;
-export type WriterInputType = z.infer<typeof WriterInputSchema>;
-export type WriterOutputType = z.infer<typeof WriterOutputSchema>;
-export type SourceType = z.infer<typeof SourceSchema>;
-export type ArticleType = z.infer<typeof ArticleSchema>;
-// export type SearchWebType = z.infer<typeof SearchWebResponseFormat>;
+export type BriefingType = z.infer<typeof BriefingValidation>;
+export type WriterInputType = z.infer<typeof WriterInputValidation>;
+export type WriterOutputType = z.infer<typeof WriterOutputValidation>;
+export type SourceType = z.infer<typeof SourceValidation>;
+export type ArticleType = z.infer<typeof ArticleValidationResponseFormat>;
