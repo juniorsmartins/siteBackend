@@ -28,8 +28,8 @@
     "deepagents": "^1.18.0",
     "express": "^5.3.0",
     "jsonwebtoken": "^9.0.3",
-    "langchain": "^1.6.14",
-    "mongoose": "^9.12.2",
+    "langchain": "^1.6.16",
+    "mongoose": "^9.14.2",
     "multer": "^2.5.0",
     "zod": "^4.6.7"
   },
