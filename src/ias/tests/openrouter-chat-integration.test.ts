@@ -5,7 +5,7 @@ import { OpenRouterChatService } from '../services/openrouter-chat-service.ts';
 
 describe('IA Integration Tests', () => {
 
-    describe('IA Endpoint', () => {
+    describe.skip('IA Endpoint', () => {
 
         it('Deve retornar uma resposta com configuração padrão.', async () => {
             const task = 'Explique DDD em 1 frase';

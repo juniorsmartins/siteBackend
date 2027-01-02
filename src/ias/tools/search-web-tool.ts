@@ -7,13 +7,24 @@ import { tool } from "@langchain/core/tools";
 import { z } from "zod";
 
 export const searchWebClientTool = tool(
-    async ({ query }) => { return await searchWebTool(query); },
+    async ({ query }): Promise<[string, SourceType[]]> => {
+        try {
+            const sources = await searchWebTool(query);
+            const summary = sources.map((s) => ({ title: s.title, url: s.url, content: s.content.slice(0, 300) }));
+            return [JSON.stringify(summary), sources];
+        } catch (error) {
+            // Uma busca com falha não derruba o agente.
+            console.error("[search_web]", error);
+            return ["A busca falhou. Tente outra consulta ou encerre.", []];
+        }
+    },
     {
         name: "search_web",
-        description: "Pesquisa informações na web (internet). Retorna resultados estruturados com title, url, content, publishedDate e score.",
+        description: "Pesquisa informações na web (internet).",
         schema: z.object({
             query: z.string().min(2).describe("Termos da busca. Seja específico e direto."),
         }),
+        responseFormat: "content_and_artifact", // habilita o artifact
     }
 )
 
